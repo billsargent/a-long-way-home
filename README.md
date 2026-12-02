@@ -9,3 +9,7 @@ WASD walk, Shift jog, Space hop, E use, F drive, M map (click to travel), T skip
 - `Interiors.cs` one method per shop type. `Place.cs`, `Streamer` (in `World.cs`) load rooms as you approach.
 - `Drivable.cs` player driving, `Semi.cs` tractor and trailer models. `Traffic.cs` signals, cars, pedestrians. `World.cs` sun, sky, lights, audio. `GameUI.cs` menus, quality tiers.
 - Menu **CityWalk** in the editor: rebuild catalog, preview the city without playing, build for Windows.
+
+## Jobs and money
+Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance. Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
+Earnings buy things at shop counters, an apartment (look inside any apartment building), and vehicles. At home, place belongings from the phone; **X** picks them up again. Progress saves automatically.
