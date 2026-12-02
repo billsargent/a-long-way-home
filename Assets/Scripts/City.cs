@@ -3,7 +3,7 @@ using System.Collections; using System.Collections.Generic; using UnityEngine;
 public class City : MonoBehaviour {
     public const int N=4; public const float Pitch=78, Half=Pitch*N/2, RoadH=7, Walk=4, CurbH=.15f;
     public static City I; public List<Place> places=new(); public float progress; public string status="";
-    public List<Vector3> lamps=new(); public List<Vector3[]> parked=new();
+    public List<Vector3> lamps=new(); public List<Vector3[]> parked=new(); public List<(string kind,Vector3 pos,Vector3 dir)> bigParked=new();
     public static float Street(int i)=>i*Pitch-Half;
     Transform root; System.Random rng=new(20261);
     float F(float a,float b)=>a+(float)rng.NextDouble()*(b-a); int Rn(int a,int b)=>rng.Next(a,b); T Pick<T>(params T[] a)=>a[rng.Next(a.Length)];
@@ -25,6 +25,7 @@ public class City : MonoBehaviour {
             if(x==1&&z==2) Park(cx,cz); else if(x==2&&z==1) Plaza(cx,cz); else Block(cx,cz,x,z,ref k,used);
             yield return null; }
         status="Distant skyline"; Skyline(); StreetFurniture(); yield return null;
+        string[] big={"Semi","Bus","Semi","Firetruck","Semi","Ambulance","Bus","Semi"}; for(int i=0;i<8;i++){ int e=i/2; float u=i%2==0?-39:39; Vector3 d=e==0?Vector3.right:e==1?Vector3.forward:e==2?Vector3.left:Vector3.back, o=new Vector3(d.z,0,-d.x); var bp=d*(u+(big[i]=="Semi"?5:0))+o*(Half+5.6f); bigParked.Add((big[i],bp,d)); } parked.RemoveAll(q=>bigParked.Exists(b=>(b.pos-q[0]).sqrMagnitude<19*19));
         status="Furnishing the shops";
         for(int i=0;i<places.Count;i++){ Interiors.Build(places[i]); progress=.5f+.5f*i/places.Count; if(i%3==0) yield return null; }
         progress=1; MeshKit.ClearCache();

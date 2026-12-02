@@ -33,6 +33,6 @@ public static class MatLib {
         L("i_emis",null,1,W,true,.2f,0,0,false,1.6f); L("i_screen",null,1,W,true,.8f,.3f,0,false,1.0f,0,G("screens"));
         L("i_books",null,1,W,true,.3f,.12f,0,false,0,0,G("books")); L("i_goods",null,1,W,true,.5f,.25f,0,false,.08f,0,G("goods")); L("i_art",null,1,W,true,.3f,.1f,0,false,.15f,0,G("art")); L("i_menu",null,1,W,true,.2f,.05f,0,false,.35f,0,G("menus")); L("i_signs",null,1,W,true,.4f,.1f,0,false,.5f,0,G("signs"));
         void Sh(string n,string sh,Action<Material> f=null){ var m=new Material(Shader.Find(sh)); f?.Invoke(m); m.enableInstancing=true; Add(n,m); }
-        Sh("window","City/Window"); Sh("shopwin","City/Window",m=>{m.SetFloat("_Shop",1);m.SetFloat("_RoomDepth",1.6f);}); Sh("tower","City/Window",m=>m.SetFloat("_Tower",1)); Sh("beam","City/Beam"); Sh("glass","City/Glass"); Sh("blob","City/Blob"); Sh("sky","City/Sky");
+        Sh("window","City/Window"); Sh("shopwin","City/Window",m=>{m.SetFloat("_Shop",1);m.SetFloat("_RoomDepth",1.6f);}); Sh("tower","City/Window",m=>m.SetFloat("_Tower",1)); L("xtyre",null,1,W,false,.2f,.06f); L("xpaint",null,1,W,false,.85f,.4f,.8f); L("xglass",null,1,W,false,.95f,.7f,1f); Sh("beam","City/Beam"); Sh("glass","City/Glass"); Sh("blob","City/Blob"); Sh("sky","City/Sky");
     }
 }

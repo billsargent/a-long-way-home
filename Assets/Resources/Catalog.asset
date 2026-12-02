@@ -908,6 +908,12 @@ MonoBehaviour:
     mat: {fileID: 2100000, guid: a08713bf15633f74fbc9037ae7b407a0, type: 2}
   - name: tower
     mat: {fileID: 2100000, guid: 227224ef6d09fd545882c9971eea01e0, type: 2}
+  - name: xtyre
+    mat: {fileID: 2100000, guid: 45a5f4274f8564544b4d007138a5928e, type: 2}
+  - name: xpaint
+    mat: {fileID: 2100000, guid: 39228832126b42049a0d05756543afd5, type: 2}
+  - name: xglass
+    mat: {fileID: 2100000, guid: 24786d7f75319c04c9b851f5fbce7019, type: 2}
   - name: beam
     mat: {fileID: 2100000, guid: f331668dbd8e57140bc9140876d160d7, type: 2}
   - name: glass
@@ -1190,6 +1196,14 @@ MonoBehaviour:
     rear: {x: 0.8792899, y: 1.0258789, z: -2.8299086}
     paints:
     - {fileID: 2100000, guid: 87c32fba0f3739d45b46c00f76e1bd43, type: 2}
+    taxi: {fileID: 0}
+  - name: Firetruck
+    prefab: {fileID: 2321260769240163070, guid: 857cccb980d16ea49a2def62d9bf1c34, type: 3}
+    size: {x: 2.4538438, y: 2.3215122, z: 8.600001}
+    front: {x: 0.883384, y: 0.94970703, z: 3.88055}
+    rear: {x: 0.883384, y: 1.0258789, z: -3.9481907}
+    paints:
+    - {fileID: 2100000, guid: b1a5e3bbf806ce947aeb87b7e772149b, type: 2}
     taxi: {fileID: 0}
   peopleAnim: {fileID: 9100000, guid: 52151f067602be640bb41402eb0d74b2, type: 2}
   uiFont: {fileID: 12800000, guid: 908a7e43df82e994b8de36fa7b0ec81c, type: 3}
