@@ -72,10 +72,10 @@ Shader "City/Lit"
                 half3 bt=cross(n,i.t.xyz)*i.t.w;
                 n=normalize(tn.x*i.t.xyz+tn.y*bt+tn.z*n);
                 #endif
-                half3 v=GetWorldSpaceNormalizeViewDir(i.wp);
+                half3 v=GetWorldSpaceNormalizeViewDir(i.wp); half ug=saturate(-i.wp.y*.8-.05); half indoor=max(_Indoor,ug);
                 half smo=_Smoothness; half lum=dot(b.rgb,half3(.3,.6,.1)); half spec=_Spec*(0.4+lum); half wet=0,pud=0;
                 bool hard=_Spec>.03;
-                if(_CityWet>.01&&_Indoor<.5){
+                if(_CityWet>.01&&indoor<.5){
                     half flat=smoothstep(.8,.97,gn.y); wet=_CityWet*lerp(.5,1,flat);
                     #ifndef _ALPHATEST_ON
                     if(hard&&_Emission+_NightEmission<.01&&_Snow>.75) pud=flat*saturate(smoothstep(.50,.68,ValueNoise(i.wp.xz*.22)*.65+ValueNoise(i.wp.xz*.9)*.35+_CityWet*.12-.12))*_CityWet;
@@ -84,16 +84,16 @@ Shader "City/Lit"
                     n=normalize(lerp(n,gn,max(pud*.95,wet*.35)));
                     if(flat>.5&&_CityRain>.02&&_Snow>.75){ float dd=distance(i.wp,_WorldSpaceCameraPos); if(dd<20){ float2 rp=i.wp.xz*2.2; float2 off=0; for(int q=0;q<2;q++){ float2 ce=floor(rp),fr=frac(rp)-.5; float hs=Hash21(ce+q*17.3); float tt=frac(_Time.y*(.9+hs*.5)+hs*7); float2 pp=fr-(float2(hs,frac(hs*13.7))-.5)*.5; float L=length(pp); float ring=sin(saturate(1-abs(L-tt*.42)*14)*3.1416)*(1-tt)*step(hs,_CityRain+.15); off+=pp/max(L,.01)*ring; rp=rp*1.37+4.1; } n.xz+=off*.34*saturate(1.6-dd*.08)*lerp(.45,1,pud); n=normalize(n); } }
                 }
-                if(_CitySnow>.01&&_Indoor<.5&&_Snow>.01){
+                if(_CitySnow>.01&&indoor<.5&&_Snow>.01){
                     float nz=_Snow>.9?ValueNoise(i.wp.xz*.8)*.6+ValueNoise(i.wp.xz*3.1)*.4:.5; half cov=smoothstep(.45,.8,gn.y+(nz-.5)*.35)*saturate(_CitySnow*1.7-(1-nz)*.6)*_Snow;
                     if(_Snow>.9&&gn.y>.9&&i.wp.y<.1){ float2 g=abs(frac(i.wp.xz/78+.5)-.5)*78; bool onX=g.x<7,onZ=g.y<7; float tr=0; float2 w=abs(abs(g-1.9)-.78); if(onX) tr=max(tr,smoothstep(.42,.12,w.x)); if(onZ) tr=max(tr,smoothstep(.42,.12,w.y)); if(onX&&onZ) tr=max(tr,.55); cov*=1-tr*.8; alb=lerp(alb,half3(.42,.42,.43),tr*_CitySnow*.35*(onX||onZ)); }
                     alb=lerp(alb,half3(.60,.63,.69)*lerp(.86,1.08,nz),cov); spec=lerp(spec,.05,cov); smo=lerp(smo,.3,cov); n=normalize(lerp(n,gn,cov*.6)); pud*=1-cov; wet*=1-cov;
                 }
                 half gloss=exp2(smo*9+1);
                 float4 sc=TransformWorldToShadowCoord(i.wp);
-                Light m=GetMainLight(sc);
+                Light m=GetMainLight(sc); m.shadowAttenuation*=1-ug;
                 half indoorUp=n.y*0.5+0.5;
-                half3 amb=lerp(SampleSH(n),_CityIndoorAmb.rgb*lerp(0.72,1.12,indoorUp)*(1+0.10*n.x-0.07*n.z),_Indoor);
+                half3 amb=lerp(SampleSH(n),_CityIndoorAmb.rgb*lerp(0.72,1.12,indoorUp)*(1+0.10*n.x-0.07*n.z),_Indoor); amb=lerp(amb,half3(.40,.405,.40)*lerp(.66,1.08,indoorUp)*(1+.10*n.x-.07*n.z),ug);
                 half3 col=alb*amb;
                 half ndl=saturate(dot(n,m.direction));
                 half3 lc=m.color*(m.shadowAttenuation*ndl);
@@ -115,12 +115,12 @@ Shader "City/Lit"
                 if(_Refl>0){
                     half fr=0.06+0.94*pow(max(1-saturate(dot(n,v)),1e-4),5);
                     half3 rd=reflect(-v,n);
-                    col=lerp(col,lerp(CitySky(rd),_CityIndoorAmb.rgb,_Indoor),_Refl*fr);
+                    col=lerp(col,lerp(CitySky(rd),lerp(_CityIndoorAmb.rgb,half3(.3,.3,.3),ug),indoor),_Refl*fr);
                 }
                 if(wet>.01&&hard&&gn.y>.6&&_Refl<.01){ half fw=.04+.96*pow(max(1-saturate(dot(n,v)),1e-4),4); float3 rr=reflect(-v,n); col=lerp(col,StreetMirror(i.wp,rr),min(.62,saturate(fw*lerp(.42,1.0,pud)*wet))); }
                 col+=alb*(_Emission+_NightEmission*_CityNight);
                 col=min(max(col,0),24); // keeps one bad normal from blowing up bloom
-                col=MixFog(col,i.fog);
+                col=lerp(MixFog(col,i.fog),col,ug);
                 return half4(col,1);
             }
             ENDHLSL

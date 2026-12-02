@@ -21,10 +21,10 @@ Shader "City/Glass"
                 half fr=pow(max(1-saturate(dot(n,v)),1e-4),4);
                 half3 rd=reflect(-v,n);
                 half3 sky=CitySky(rd);
-                half outside=ff?1:0.25;
+                half outside=ff?1:0.25; half ug=saturate(-i.wp.y*.8); sky=lerp(sky,half3(.10,.11,.12),ug);
                 half a=saturate(_Tint.a+fr*.6*outside);
-                half3 col=lerp(_Tint.rgb*(0.25+0.5*(1-_CityNight)),sky,saturate(fr*1.2+.35)*outside);
-                return half4(min(max(MixFog(col,i.fog),0),24),saturate(a));
+                half3 col=lerp(_Tint.rgb*lerp(0.25+0.5*(1-_CityNight),.2,ug),sky,saturate(fr*1.2+.35)*outside);
+                return half4(min(max(lerp(MixFog(col,i.fog),col,ug),0),24),saturate(a));
             }
             ENDHLSL
         }

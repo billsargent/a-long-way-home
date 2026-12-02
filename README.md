@@ -16,3 +16,6 @@ Earnings buy things at shop counters, an apartment (look inside any apartment bu
 
 ## Weather
 Clear, cloudy, rain, storm, fog and snow, changing on their own every few game hours. Press **Y** for the next kind, or pick one (or Auto) in Settings; the choice is remembered. Roads get wet and slippery, snow builds up, traffic slows down and leaves more room, and people put up umbrellas.
+
+## Subway
+Six stations on a loop under the city, marked by SUBWAY signs and on the map (**M**). A ride costs $2 at the fare gates. Inner loop trains run clockwise and outer loop trains run anticlockwise, about 70 seconds apart; each station entrance serves one direction. Walk on board, move between cars or sit down, and get off at any stop.
