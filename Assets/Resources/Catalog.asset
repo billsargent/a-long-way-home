@@ -57,98 +57,6 @@ MonoBehaviour:
     prefab: {fileID: 5235087654602607048, guid: b394664d35fecd44cb302ff5aacf2fa1, type: 3}
     size: {x: 0.5000305, y: 0.7500305, z: 0.4750305}
     tris: 176
-  - name: Ambulance
-    prefab: {fileID: 1920675229406405778, guid: f27e33adde76bf74a9231d7fbb8d9d5c, type: 3}
-    size: {x: 2.8381317, y: 2.9140995, z: 5.7169933}
-    tris: 1634
-  - name: BasicCar
-    prefab: {fileID: 4640888541672551541, guid: 6b8a59b70e576e94ab951fbdf0e9c417, type: 3}
-    size: {x: 2.0114985, y: 1.581041, z: 4.2029433}
-    tris: 1868
-  - name: Bicycle
-    prefab: {fileID: 7190766617352447109, guid: 0293bfecb0951314badfea7c721aaefa, type: 3}
-    size: {x: 1.4937714, y: 3.2955184, z: 5.8278127}
-    tris: 2962
-  - name: Bus
-    prefab: {fileID: 1646328026730569214, guid: 08d14cf92e89be14d86d9f4364827ca5, type: 3}
-    size: {x: 4.086541, y: 1.6760892, z: 1.7447793}
-    tris: 1530
-  - name: CopCar
-    prefab: {fileID: 1031284437450821612, guid: bc12d5fe8a775fb418d527b1c76a505d, type: 3}
-    size: {x: 1.8564731, y: 1.759848, z: 3.9917233}
-    tris: 1718
-  - name: k_delivery
-    prefab: {fileID: 6012964962355150839, guid: e368942656fda79478db6ae81c93d980, type: 3}
-    size: {x: 1.5000992, y: 1.6500585, z: 3.2500987}
-    tris: 2476
-  - name: k_garbage-truck
-    prefab: {fileID: 7084224106956924576, guid: 63c1d353ee3a60344b8db008fc68f850, type: 3}
-    size: {x: 1.6000633, y: 1.6000617, z: 3.450105}
-    tris: 3124
-  - name: k_hatchback-sports
-    prefab: {fileID: 4463179504780809736, guid: 9d649ad5d204dd0428d706a371e522bc, type: 3}
-    size: {x: 1.300087, y: 1.1000526, z: 2.850087}
-    tris: 2088
-  - name: k_police
-    prefab: {fileID: 999564945447469113, guid: fa4d6fba677433b4b8876e38e2455cea, type: 3}
-    size: {x: 1.5000885, y: 1.3000534, z: 3.100059}
-    tris: 2304
-  - name: k_sedan-sports
-    prefab: {fileID: 6947489443195198415, guid: abfce92dfc13a0e4da5631fa9765bd59, type: 3}
-    size: {x: 1.3000778, y: 1.1000481, z: 2.5500777}
-    tris: 2088
-  - name: k_sedan
-    prefab: {fileID: 8531630862897184290, guid: a023245d9a02e2248b984b9443e3b4b7, type: 3}
-    size: {x: 1.5000778, y: 1.3000481, z: 2.5500777}
-    tris: 2032
-  - name: k_suv-luxury
-    prefab: {fileID: 8180985572750425582, guid: 4ac5f45f5e0938c46a89f8e8f821f273, type: 3}
-    size: {x: 1.500087, y: 1.3000526, z: 2.850087}
-    tris: 2086
-  - name: k_suv
-    prefab: {fileID: 1011692694529973079, guid: dbecd996fcfb0ff4cb4f33cf4f4e4b78, type: 3}
-    size: {x: 1.5000778, y: 1.3000481, z: 2.700048}
-    tris: 2474
-  - name: k_taxi
-    prefab: {fileID: 7952750185784311642, guid: 08a7751806ec70f418a92bbc5c7b9c58, type: 3}
-    size: {x: 1.5000839, y: 1.5000508, z: 2.7500834}
-    tris: 2072
-  - name: k_truck
-    prefab: {fileID: 5912649454004705884, guid: b6483052563a5f04a89312fdc1b15888, type: 3}
-    size: {x: 1.50009, y: 1.3000541, z: 2.9500897}
-    tris: 2082
-  - name: k_van
-    prefab: {fileID: 8721009859036253843, guid: 86ef3da8189297d4ebe34ff3d9dc43d3, type: 3}
-    size: {x: 1.5000839, y: 1.3500509, z: 2.7500842}
-    tris: 2082
-  - name: RaceCar
-    prefab: {fileID: 3708947659126132985, guid: 47960f31957cd894c8e71c6bcadebcae, type: 3}
-    size: {x: 2.6275458, y: 1.4531856, z: 4.914786}
-    tris: 1856
-  - name: SchoolBus
-    prefab: {fileID: 4015120808587306903, guid: e30ade357ed66e24aaee5b4153741358, type: 3}
-    size: {x: 4.607839, y: 2.192697, z: 1.8786777}
-    tris: 1782
-  - name: SimpleCarHigh
-    prefab: {fileID: 1218284113228531897, guid: 9304a7fc40cfdb14680640d47321ddcb, type: 3}
-    size: {x: 2.1364217, y: 1.6017977, z: 4.0298443}
-    tris: 1480
-  - name: SimpleCarShort
-    prefab: {fileID: 1595432416836314450, guid: 5bf9e31bb01a15e4382e8c8c79ecab3a, type: 3}
-    size: {x: 2.1892118, y: 1.5688064, z: 4.0298443}
-    tris: 1480
-  - name: Taxi
-    prefab: {fileID: 6243257377256102233, guid: 698789c091120ac46906dffad87c09b2, type: 3}
-    size: {x: 1.8356467, y: 1.689322, z: 3.9688668}
-    tris: 1568
-  - name: TrafficCone
-    prefab: {fileID: 9187844949134465925, guid: 352b8917db1cd2d4d9e5d15c61119cec, type: 3}
-    size: {x: 0.9996398, y: 1.2622502, z: 0.9996399}
-    tris: 124
-  - name: TrafficLight
-    prefab: {fileID: 2845456257547029365, guid: 44134ae3c242adf498787bcc1e133da8, type: 3}
-    size: {x: 0.20749888, y: 1.8682603, z: 0.1452755}
-    tris: 842
   - name: f_apple
     prefab: {fileID: 3120864255250394287, guid: f3c5de2d2af72ef47be44756fc72301e, type: 3}
     size: {x: 0.19630337, y: 0.19076224, z: 0.19630337}
@@ -401,38 +309,6 @@ MonoBehaviour:
     prefab: {fileID: 4967518913839916917, guid: 56b04576486c2ac47b080e0782cf3812, type: 3}
     size: {x: 0.20282242, y: 0.65562254, z: 0.1756524}
     tris: 124
-  - name: Female_Sitting
-    prefab: {fileID: 2041233114453421352, guid: d9c2b08307dfcf147b814c4cba284237, type: 3}
-    size: {x: 1.019145, y: 2.9695168, z: 1.4091729}
-    tris: 1356
-  - name: Female_Standing
-    prefab: {fileID: 5089533983853053892, guid: 7b238edb4a3d6514b91bbfef412e4580, type: 3}
-    size: {x: 1.0136814, y: 3.7017324, z: 0.69951385}
-    tris: 1356
-  - name: Female_Standing_Hips
-    prefab: {fileID: 894753441543936597, guid: d04cfa5f4a82929489e7923547c8fd40, type: 3}
-    size: {x: 1.4414722, y: 3.7239034, z: 0.69735086}
-    tris: 1304
-  - name: Female_Walking
-    prefab: {fileID: 5529916684043932859, guid: c379c1a62bed0344d8158433c12ef655, type: 3}
-    size: {x: 1.0588878, y: 3.707568, z: 1.3529518}
-    tris: 1356
-  - name: Male_Sitting
-    prefab: {fileID: 7748104072211601959, guid: 07c2bbe463f28ab45831ce6d57781146, type: 3}
-    size: {x: 1.2525063, y: 3.0994306, z: 1.4228052}
-    tris: 888
-  - name: Male_Standing
-    prefab: {fileID: 2380541799167272584, guid: 06a8fb3adf9f4a744a410557dc6eb3b5, type: 3}
-    size: {x: 1.2396252, y: 3.8319879, z: 0.69244486}
-    tris: 888
-  - name: Male_Standing_Hips
-    prefab: {fileID: 7690571652779100524, guid: 88ea8c09d6400074da3b81099ab5d491, type: 3}
-    size: {x: 1.9840622, y: 3.8204284, z: 0.7208675}
-    tris: 888
-  - name: Male_Walking
-    prefab: {fileID: 4884012502623291262, guid: ed5baf27e1fa69a4fac754fd6c339266, type: 3}
-    size: {x: 1.2172493, y: 3.8429937, z: 1.459273}
-    tris: 888
   - name: alarm_clock_01
     prefab: {fileID: 2234285046257088746, guid: 148282c6db1b3bc409284c0b46d93183, type: 3}
     size: {x: 0.13165785, y: 0.17416272, z: 0.06675504}
@@ -1032,70 +908,8 @@ MonoBehaviour:
     mat: {fileID: 2100000, guid: a08713bf15633f74fbc9037ae7b407a0, type: 2}
   - name: tower
     mat: {fileID: 2100000, guid: 227224ef6d09fd545882c9971eea01e0, type: 2}
-  - name: car0
-    mat: {fileID: 2100000, guid: 7b1e873ed5ddabf48b9d471c345bd589, type: 2}
-  - name: car1
-    mat: {fileID: 2100000, guid: a2b1220700356324aa7cdf084b23581a, type: 2}
-  - name: car2
-    mat: {fileID: 2100000, guid: 4386049f559f0f7459c60bc371876fd9, type: 2}
-  - name: car3
-    mat: {fileID: 2100000, guid: 6c2fc13c631a10c4ca46f3c84b2b060d, type: 2}
-  - name: car4
-    mat: {fileID: 2100000, guid: 7a748c20a1a33aa4aab86c6b8760ce37, type: 2}
-  - name: car5
-    mat: {fileID: 2100000, guid: 3f5c3f3f7560d6f40b2cf20c3a86200b, type: 2}
-  - name: car6
-    mat: {fileID: 2100000, guid: 2ad77352933b33142be156b56d1e5251, type: 2}
-  - name: car7
-    mat: {fileID: 2100000, guid: 4eb851e158e6c3a4f8991cdc6533c7d6, type: 2}
-  - name: ped0
-    mat: {fileID: 2100000, guid: 2072f47d74bd02547a468201ab25e744, type: 2}
-  - name: pedi0
-    mat: {fileID: 2100000, guid: 094343e4494055541ad08a8a3bf80246, type: 2}
-  - name: ped1
-    mat: {fileID: 2100000, guid: 995caa9134a357c49973022c5766e283, type: 2}
-  - name: pedi1
-    mat: {fileID: 2100000, guid: 35e807930b9c5214fb37bd18d364d7a3, type: 2}
-  - name: ped2
-    mat: {fileID: 2100000, guid: 3aafdd63422654a40bdfcf90dca10c40, type: 2}
-  - name: pedi2
-    mat: {fileID: 2100000, guid: 823b5643af6d1be48a5e236491af8eef, type: 2}
-  - name: ped3
-    mat: {fileID: 2100000, guid: 5d5773b6571b67c41b020c014609821a, type: 2}
-  - name: pedi3
-    mat: {fileID: 2100000, guid: 08a210d14e904f04ea007618ac3cce02, type: 2}
-  - name: ped4
-    mat: {fileID: 2100000, guid: ffc6459379b0fc342b1d91d42ec6f34d, type: 2}
-  - name: pedi4
-    mat: {fileID: 2100000, guid: 4c26b886033e3f942b8bac8b011c0780, type: 2}
-  - name: ped5
-    mat: {fileID: 2100000, guid: 489f6f6868f7804408de11ff62b4d1c5, type: 2}
-  - name: pedi5
-    mat: {fileID: 2100000, guid: c400c1c4912da9f4f9755fc8e5937b16, type: 2}
-  - name: ped6
-    mat: {fileID: 2100000, guid: d7b6a00955089304db8dfda8b66e0986, type: 2}
-  - name: pedi6
-    mat: {fileID: 2100000, guid: a939bed57de2b884eb0921560a83bb63, type: 2}
-  - name: ped7
-    mat: {fileID: 2100000, guid: a6b1bab1faf1cb04e92329b9fc028dc1, type: 2}
-  - name: pedi7
-    mat: {fileID: 2100000, guid: bb7d27e644ab9084ab5b16787b6c77bc, type: 2}
-  - name: ped8
-    mat: {fileID: 2100000, guid: f7b2e3d5fb285a24888110bc32617aa1, type: 2}
-  - name: pedi8
-    mat: {fileID: 2100000, guid: 6bea49edd7f4182489ce7a2a328bb70f, type: 2}
-  - name: ped9
-    mat: {fileID: 2100000, guid: cf9b5a6d4fe24184e98d857cdf4a42d5, type: 2}
-  - name: pedi9
-    mat: {fileID: 2100000, guid: 288d075fdbf305549903bf6883e4830f, type: 2}
-  - name: ped10
-    mat: {fileID: 2100000, guid: db2897b01fc436244bac74d493e959a6, type: 2}
-  - name: pedi10
-    mat: {fileID: 2100000, guid: fd1749a1789be6f40ad8bb4a6f3c8d22, type: 2}
-  - name: ped11
-    mat: {fileID: 2100000, guid: 78391613208f0f047b12f350565610d7, type: 2}
-  - name: pedi11
-    mat: {fileID: 2100000, guid: 28b965452a5d685459d82f854b13f106, type: 2}
+  - name: beam
+    mat: {fileID: 2100000, guid: f331668dbd8e57140bc9140876d160d7, type: 2}
   - name: glass
     mat: {fileID: 2100000, guid: ba40e295d6091d247a9fb036d28cff7e, type: 2}
   - name: blob
@@ -1133,8 +947,250 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 2d79f2325cb5d924480aa92206bba1be, type: 3}
   - {fileID: 8300000, guid: 12f04bdcb8cf90943bfe3e1dfa26f6c2, type: 3}
   people:
-  - {fileID: 2984149013193437709, guid: af152a77ba6682049bc3d744fd1f6583, type: 3}
-  - {fileID: 4620517675573834952, guid: ebe6147a5e3915f40a30e705d18fd149, type: 3}
+  - prefab: {fileID: 6809241719204494300, guid: 6934d6e90454c0d4c864bf17f9f047ca, type: 3}
+    female: 1
+    indoor:
+    - {fileID: 2100000, guid: ee4b5d922f08ec04c9ec3fb2efc1fbe5, type: 2}
+    - {fileID: 2100000, guid: 73a8a99e0e215e745a42f7b0d5b47311, type: 2}
+    - {fileID: 2100000, guid: c8faf75e63b79e0469468fe8bc220e22, type: 2}
+  - prefab: {fileID: 8143590713974870562, guid: 7cf725aa443450f4aadb02c58e9d514c, type: 3}
+    female: 1
+    indoor:
+    - {fileID: 2100000, guid: 8e22597fecde74942bf340b8cad33524, type: 2}
+    - {fileID: 2100000, guid: 7a76011511784a24c823ba52f3ca68b6, type: 2}
+    - {fileID: 2100000, guid: 5f3eb0a11c8562b4fae9a2d126b69e7b, type: 2}
+  - prefab: {fileID: 2194258783441201009, guid: 2f41cee622e6c74408c253829f880e4b, type: 3}
+    female: 1
+    indoor:
+    - {fileID: 2100000, guid: 5db959ca4c8b19d4abf3adef724edae7, type: 2}
+    - {fileID: 2100000, guid: 7ac7e12c0fd79dc4ea565a63c2dc1c64, type: 2}
+    - {fileID: 2100000, guid: 813f3b6ee5ede1649ad2639aa63c75a6, type: 2}
+  - prefab: {fileID: 759561469194601386, guid: 49a750060a5ee754aa049e25293172c1, type: 3}
+    female: 1
+    indoor:
+    - {fileID: 2100000, guid: 39dce4002374795419e7a76193b44a9a, type: 2}
+    - {fileID: 2100000, guid: 716870dda81feb44181d613d8ffcaf61, type: 2}
+    - {fileID: 2100000, guid: 91f517b5a33c89f42a35ef5af83f83cf, type: 2}
+  - prefab: {fileID: 1637592473952873498, guid: 064050636f6ea1e4ea85404e10326218, type: 3}
+    female: 1
+    indoor:
+    - {fileID: 2100000, guid: bd6afcc98b7651b43a5bae5d15321ce2, type: 2}
+    - {fileID: 2100000, guid: a1d63689a8312bb4a9c49d5a83e8231a, type: 2}
+    - {fileID: 2100000, guid: b89f3c6b9561a3840af32182804eb533, type: 2}
+  - prefab: {fileID: 2895954257099848845, guid: 054f40359e088ad4887d197d9876be1a, type: 3}
+    female: 1
+    indoor:
+    - {fileID: 2100000, guid: 3aa80fcbcb054bd41a802862a3843623, type: 2}
+    - {fileID: 2100000, guid: 5f64fff600933514cb356c0fae729c76, type: 2}
+    - {fileID: 2100000, guid: 12e53f27db527ac4da64d5455113bdbc, type: 2}
+  - prefab: {fileID: 678787340103787195, guid: 6593a903cd6714740bcd0c008110f991, type: 3}
+    female: 1
+    indoor:
+    - {fileID: 2100000, guid: 22abadfdd6390ec4b8368f751332ffda, type: 2}
+    - {fileID: 2100000, guid: 92d959204dd19604ea468ffd0d867f43, type: 2}
+    - {fileID: 2100000, guid: 2669e9b6239796c4590b7c0329d7de0c, type: 2}
+  - prefab: {fileID: 5877442069273869933, guid: 48e3cfbf3d9b03a41a18e45bf077b474, type: 3}
+    female: 1
+    indoor:
+    - {fileID: 2100000, guid: 71209caf7ce590a498510cf49c0a396f, type: 2}
+    - {fileID: 2100000, guid: 24c310cad007ae84e90e9d874c4a3689, type: 2}
+    - {fileID: 2100000, guid: ecc90face68be7d4caebbe347ece66c8, type: 2}
+  - prefab: {fileID: 6043500115925919876, guid: 19d4e913db342f54e866975b72c2274a, type: 3}
+    female: 1
+    indoor:
+    - {fileID: 2100000, guid: 4fb7cce0d0a1d534b957e8d90c3f8a77, type: 2}
+  - prefab: {fileID: 7560228982032514270, guid: d63ab648afb67e14e9196cb9ff4af0e6, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: cbbc77a9b4079b84e990059a2bea7cf2, type: 2}
+    - {fileID: 2100000, guid: f5f73d63495a43444a88d745e33885f7, type: 2}
+    - {fileID: 2100000, guid: 1b80e430ad17cc54d99b56c6fd226e2c, type: 2}
+  - prefab: {fileID: 462818210725656294, guid: d46f44e7629b2e444902a0a026abf35d, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: 01c63edee58b73d40a205b602cb6dfeb, type: 2}
+    - {fileID: 2100000, guid: 68d077070385b8445ac523942786aad8, type: 2}
+    - {fileID: 2100000, guid: d3bb604cc7593f542a68e9838b133d47, type: 2}
+  - prefab: {fileID: 2659051969344996810, guid: 9184a61bee826714d8518c64a517af78, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: 394cdf77fc728ea4eadfb9b6bc774971, type: 2}
+    - {fileID: 2100000, guid: 4565918b248c6f843b562a86ef7de93e, type: 2}
+    - {fileID: 2100000, guid: eb8401d12c4ff214898759d6163ee149, type: 2}
+  - prefab: {fileID: 4696635221717716955, guid: 26ed3e43bcfa87f4292ea9b7b0a75224, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: 9fbb3ddde583bfe48873aa501b3db5b8, type: 2}
+    - {fileID: 2100000, guid: 7e9ad77d7b6b9684da2d4297a890e88f, type: 2}
+    - {fileID: 2100000, guid: c1e277fdd38528648bf37cf93692de8d, type: 2}
+  - prefab: {fileID: 670268424946607422, guid: e5c00ee749b941540974005fed2bc541, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: cc8ef7d81146e7143881c5679620cecf, type: 2}
+    - {fileID: 2100000, guid: c97b0945ef7f22f4d88a48927c86ff0e, type: 2}
+    - {fileID: 2100000, guid: 22e87e263d7a81040b0ce3aba400c256, type: 2}
+  - prefab: {fileID: 5193268686452970733, guid: ac56dbe0bbe11b04e84eea349a8e032e, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: 5551f0e8a6b5c53438873cfc122c5069, type: 2}
+    - {fileID: 2100000, guid: d833b059d3e595c4bb26399bef8847a8, type: 2}
+    - {fileID: 2100000, guid: c2d3f8fe3a4b0224399ca232cbde9d91, type: 2}
+  - prefab: {fileID: 8702600829855099626, guid: be9a46e8502e23b4299c3f59dfa486da, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: bbf26649e047db845af1da59cc63eb65, type: 2}
+    - {fileID: 2100000, guid: 156098fbab0cb784ea057422519b8fc1, type: 2}
+  - prefab: {fileID: 2243238952762307275, guid: 5dc2087c69d826844aa11425e685870c, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: 2c13352653e6c9144a23304e4d23a4d5, type: 2}
+    - {fileID: 2100000, guid: 1f1e8b7a2daeb62409e89935087f6e61, type: 2}
+  - prefab: {fileID: 3344332695999550376, guid: 9de05d0808b51d0458a9beb822075767, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: 9c89332d118ff19418eaea20b4fd909e, type: 2}
+    - {fileID: 2100000, guid: 7f4a12a8056041e46b58839e24fac7c5, type: 2}
+  - prefab: {fileID: 3623404342488006118, guid: 01898ea2e2911ed4cafc06b5869d0d1a, type: 3}
+    female: 0
+    indoor:
+    - {fileID: 2100000, guid: 99e7381d63aafd44ca22e75a7272f24e, type: 2}
+    - {fileID: 2100000, guid: 5e30fa03cdfdbc247bfa4fc111c7a802, type: 2}
+  motions:
+  - name: f_idle_breathe_01
+    speed: 0
+    walk: 0
+  - name: f_idle_neutral_01
+    speed: 0
+    walk: 0
+  - name: f_idle_neutral_02
+    speed: 0
+    walk: 0
+  - name: f_sit_chair_idle_neutral_01
+    speed: 0
+    walk: 0
+  - name: f_sit_chair_idle_relaxed_01
+    speed: 0
+    walk: 0
+  - name: f_walk_neutral_01
+    speed: 1.1611931
+    walk: 1
+  - name: f_walk_neutral_02
+    speed: 1.2488699
+    walk: 1
+  - name: f_walk_stroll_01
+    speed: 0.87907475
+    walk: 1
+  - name: m_idle_breathe_01
+    speed: 0
+    walk: 0
+  - name: m_idle_neutral_01
+    speed: 0
+    walk: 0
+  - name: m_idle_neutral_02
+    speed: 0
+    walk: 0
+  - name: m_sit_chair_idle_neutral_01
+    speed: 0
+    walk: 0
+  - name: m_sit_chair_idle_relaxed_01
+    speed: 0
+    walk: 0
+  - name: m_walk_neutral_01
+    speed: 0.9969398
+    walk: 1
+  - name: m_walk_neutral_02
+    speed: 1.3482995
+    walk: 1
+  - name: m_walk_stroll_01
+    speed: 0.681658
+    walk: 1
+  vehicles:
+  - name: Hatchback
+    prefab: {fileID: 7902643336751705626, guid: f44f2863ee0b2324bab5496a123740bc, type: 3}
+    size: {x: 2.1666794, y: 1.5871093, z: 4.05}
+    front: {x: 0.71500444, y: 0.72998047, z: 1.7859483}
+    rear: {x: 0.71500444, y: 0.7883301, z: -1.8948181}
+    paints:
+    - {fileID: 2100000, guid: 525c8523cb53c8a43bbf15c9319615ab, type: 2}
+    - {fileID: 2100000, guid: 52a5babeca120364dab0baba1b25033e, type: 2}
+    - {fileID: 2100000, guid: 7370c9adaeb05fd46b6dc9792920e28a, type: 2}
+    - {fileID: 2100000, guid: 4cfcb1a3027655444b4f45bf7455bde5, type: 2}
+    - {fileID: 2100000, guid: 5725f3029f149504d8c50aad8684d8b7, type: 2}
+    - {fileID: 2100000, guid: 6ee98d3b11c4a9848902b92a2006c276, type: 2}
+    - {fileID: 2100000, guid: d2f4f12844747c84ca4dced21c29c619, type: 2}
+    - {fileID: 2100000, guid: a820e644d6c2e12498a76ed2b944bf37, type: 2}
+    - {fileID: 2100000, guid: 3a3a33b63823aaa4db894bec335e3e80, type: 2}
+    - {fileID: 2100000, guid: 4b285a1e9de3dbb498af3cb4f5487ac7, type: 2}
+    taxi: {fileID: 0}
+  - name: SUV
+    prefab: {fileID: 1693857993664071111, guid: bf62ed77a6bb7d54e81ccb96bad5cae8, type: 3}
+    size: {x: 2.4636984, y: 2.0405498, z: 4.7500005}
+    front: {x: 0.8869316, y: 0.93859863, z: 2.3000247}
+    rear: {x: 0.8869317, y: 1.0140381, z: -2.212702}
+    paints:
+    - {fileID: 2100000, guid: c01ca2ad0392aff498c7f2530354d2d7, type: 2}
+    - {fileID: 2100000, guid: 4320d01e4c21e044b9e98e184297227d, type: 2}
+    - {fileID: 2100000, guid: 39805d5dd1cfe0a4fa6b65b5ec633a2a, type: 2}
+    - {fileID: 2100000, guid: fed5ea841be25404091d024961b0574f, type: 2}
+    - {fileID: 2100000, guid: 679fbea156a472040b1fe1d5023b6cfe, type: 2}
+    - {fileID: 2100000, guid: 0afc4f0032fede044805856f2e502a32, type: 2}
+    - {fileID: 2100000, guid: ac612713619d8f540b0b37c9b16cffc8, type: 2}
+    - {fileID: 2100000, guid: 841205a19121a6c458db9f101a26f29a, type: 2}
+    - {fileID: 2100000, guid: fe45785c91c3373488d1281f782bfb98, type: 2}
+    - {fileID: 2100000, guid: c38a38053463f244dbd3638fbb51e617, type: 2}
+    taxi: {fileID: 0}
+  - name: Pickup
+    prefab: {fileID: 1456211162213385211, guid: 4fb7501fd3513c14fbc1797a17fa2f55, type: 3}
+    size: {x: 2.4011045, y: 1.8114214, z: 5.4999995}
+    front: {x: 0.8643978, y: 0.8330078, z: 2.5416005}
+    rear: {x: 0.86439776, y: 0.8997803, z: -2.6664145}
+    paints:
+    - {fileID: 2100000, guid: b4f4afa165ce60241a5be20d56ad1611, type: 2}
+    - {fileID: 2100000, guid: 8539b7401cf655d438a05f97f213135f, type: 2}
+    - {fileID: 2100000, guid: 1aa8531ca01d62b4bbca25680122185a, type: 2}
+    - {fileID: 2100000, guid: f62a5769d211f994bae34791ea605e7a, type: 2}
+    - {fileID: 2100000, guid: 82bd5921b9d2e554b8ae32d65ee4839e, type: 2}
+    - {fileID: 2100000, guid: cfe691b813f14b347ae4079b0c1fe769, type: 2}
+    - {fileID: 2100000, guid: 7adeb591a12f5de499ae4c719a7d9904, type: 2}
+    - {fileID: 2100000, guid: 7db6012acb054084b8f6ecdb844c36a5, type: 2}
+    - {fileID: 2100000, guid: 66debbe1f7dca064db35749f93446715, type: 2}
+    - {fileID: 2100000, guid: 44ddb4556fdebb8419a19125c477f31f, type: 2}
+    taxi: {fileID: 0}
+  - name: Prius_Hybrid
+    prefab: {fileID: 1925892770515157376, guid: 0806a90d10c8a7f478d7d1fe3602e08d, type: 3}
+    size: {x: 1.9608767, y: 1.4976523, z: 4.4999995}
+    front: {x: 0.6470894, y: 0.689209, z: 2.0173044}
+    rear: {x: 0.6470894, y: 0.7441406, z: -2.1724212}
+    paints:
+    - {fileID: 2100000, guid: 5db915b64c6083944a46636c7152afdc, type: 2}
+    - {fileID: 2100000, guid: 07d76e9e8e7caa040a35233988426872, type: 2}
+    - {fileID: 2100000, guid: 957128fd27d53c242ac607adb801c533, type: 2}
+    - {fileID: 2100000, guid: b35a8b4d34d009447ab33a77688b9d2a, type: 2}
+    - {fileID: 2100000, guid: 944eac3c577b60b4e845638128220f63, type: 2}
+    - {fileID: 2100000, guid: 726c0c7a91d9b324db84e84a9a1c8165, type: 2}
+    - {fileID: 2100000, guid: 06ccecc2f0e0b6e43864a83adda4339f, type: 2}
+    - {fileID: 2100000, guid: 7ae107dc3fb93824ca4d18590cb37c87, type: 2}
+    - {fileID: 2100000, guid: c46cb2e42c367614080bc8218b1a596f, type: 2}
+    - {fileID: 2100000, guid: 3633660e328cd1b4b963ed6eb06cd909, type: 2}
+    taxi: {fileID: 2100000, guid: c668959ecc3da1a40a7ae0433a77db6e, type: 2}
+  - name: Bus
+    prefab: {fileID: 5817886913523682181, guid: 097a4d34ac896994f8b5775b5bf9ec5e, type: 3}
+    size: {x: 2.3856466, y: 3.2582545, z: 10.999999}
+    front: {x: 0.858833, y: 0.8498535, z: 5.202786}
+    rear: {x: 0.8588331, y: 0.9178467, z: -5.439764}
+    paints:
+    - {fileID: 2100000, guid: a65e1985efa0fa746a03da07f5a82b0e, type: 2}
+    - {fileID: 2100000, guid: 902f74c84b0e59c49bc41895372fe0b7, type: 2}
+    - {fileID: 2100000, guid: 61f3c76cd6d60a244a4815dfb15cdc86, type: 2}
+    taxi: {fileID: 0}
+  - name: Ambulance
+    prefab: {fileID: 3860716592085754401, guid: 4243ace724175fc4ba58a60c8ff72aff, type: 3}
+    size: {x: 2.4424713, y: 2.381372, z: 6.2000003}
+    front: {x: 0.87929, y: 0.9498291, z: 2.9148185}
+    rear: {x: 0.8792899, y: 1.0258789, z: -2.8299086}
+    paints:
+    - {fileID: 2100000, guid: 87c32fba0f3739d45b46c00f76e1bd43, type: 2}
+    taxi: {fileID: 0}
   peopleAnim: {fileID: 9100000, guid: 52151f067602be640bb41402eb0d74b2, type: 2}
   uiFont: {fileID: 12800000, guid: 908a7e43df82e994b8de36fa7b0ec81c, type: 3}
   titleFont: {fileID: 12800000, guid: 79c8518d97394da4190294eca758d3d8, type: 3}

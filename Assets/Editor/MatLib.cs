@@ -33,8 +33,6 @@ public static class MatLib {
         L("i_emis",null,1,W,true,.2f,0,0,false,1.6f); L("i_screen",null,1,W,true,.8f,.3f,0,false,1.0f,0,G("screens"));
         L("i_books",null,1,W,true,.3f,.12f,0,false,0,0,G("books")); L("i_goods",null,1,W,true,.5f,.25f,0,false,.08f,0,G("goods")); L("i_art",null,1,W,true,.3f,.1f,0,false,.15f,0,G("art")); L("i_menu",null,1,W,true,.2f,.05f,0,false,.35f,0,G("menus")); L("i_signs",null,1,W,true,.4f,.1f,0,false,.5f,0,G("signs"));
         void Sh(string n,string sh,Action<Material> f=null){ var m=new Material(Shader.Find(sh)); f?.Invoke(m); m.enableInstancing=true; Add(n,m); }
-        Sh("window","City/Window"); Sh("shopwin","City/Window",m=>{m.SetFloat("_Shop",1);m.SetFloat("_RoomDepth",1.6f);}); Sh("tower","City/Window",m=>m.SetFloat("_Tower",1)); for(int i=0;i<8;i++){ int k=i; var m2=new Material(lit); m2.SetTexture("_BaseMap",G("car"+i)); m2.SetFloat("_Smoothness",.8f); m2.SetFloat("_Spec",.4f); m2.SetFloat("_Refl",.75f); m2.enableInstancing=true; Add("car"+i,m2); }
-        for(int i=0;i<12;i++){ var m2=new Material(lit); m2.SetTexture("_BaseMap",G("ped"+i)); m2.SetFloat("_Spec",.04f); m2.enableInstancing=true; Add("ped"+i,m2); var m3=new Material(m2); m3.SetFloat("_Indoor",1); Add("pedi"+i,m3); }
-        Sh("glass","City/Glass"); Sh("blob","City/Blob"); Sh("sky","City/Sky");
+        Sh("window","City/Window"); Sh("shopwin","City/Window",m=>{m.SetFloat("_Shop",1);m.SetFloat("_RoomDepth",1.6f);}); Sh("tower","City/Window",m=>m.SetFloat("_Tower",1)); Sh("beam","City/Beam"); Sh("glass","City/Glass"); Sh("blob","City/Blob"); Sh("sky","City/Sky");
     }
 }

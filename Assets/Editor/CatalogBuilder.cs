@@ -10,11 +10,11 @@ public static class CatalogBuilder {
         cat.items.Clear(); cat.mats.Clear(); cat.clips.Clear();
         var log=new System.Text.StringBuilder();
         foreach(var g in AssetDatabase.FindAssets("t:Model",new[]{"Assets/Art"})){
-            var p=AssetDatabase.GUIDToAssetPath(g); if(p.Contains("/People/")&&!p.Contains("/Posed/")) continue;
+            var p=AssetDatabase.GUIDToAssetPath(g); if(p.Contains("/Humans/")||p.Contains("/HumanAnim/")||p.Contains("/Vehicles/")) continue;
             var it=MakePrefab(p); if(it==null) continue; cat.items.Add(it);
             log.Append($"{it.name} {it.size.x:F2}x{it.size.y:F2}x{it.size.z:F2} t{it.tris}\n");
         }
-        BuildMaterials(cat); People(cat);
+        BuildMaterials(cat); ActorBuilder.Build(cat,Save);
         foreach(var g in AssetDatabase.FindAssets("t:AudioClip",new[]{"Assets/Art"})) cat.clips.Add(AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(g)));
         EditorUtility.SetDirty(cat); AssetDatabase.SaveAssets();
         File.WriteAllText("Logs/catalog.txt",log.ToString());
@@ -76,33 +76,6 @@ public static class CatalogBuilder {
         if(dir.Contains("/Cars")){ m.SetFloat("_Smoothness",.75f); m.SetFloat("_Spec",.35f); m.SetFloat("_Refl",.7f); }
         m.SetFloat("_Indoor",indoor?1:0); m.enableInstancing=true;
         r=Save(m,key); made[key]=r; return r;
-    }
-    /// The pack's idle is a fighting stance, so build a relaxed one from the bind pose: arms down, slow breathing.
-    static AnimationClip MakeIdle(AnimationClip pose){
-        var g=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/People/character-large.fbx")); var rt=g.GetComponentsInChildren<Transform>().First(x=>x.name=="Root"); pose.SampleAnimation(rt.gameObject,0);
-        Transform B(string n)=>rt.GetComponentsInChildren<Transform>().FirstOrDefault(x=>x.name==n);
-        foreach(var s in new[]{"Left","Right"}){ var a=B(s+"Arm"); var fa=B(s+"ForeArm"); if(a&&fa){ var dir=(fa.position-a.position).normalized; var want=(Vector3.down+(s=="Left"?1:-1)*new Vector3(Mathf.Sign(dir.x)*(s=="Left"?1:-1)*.28f,0,0)).normalized; a.rotation=Quaternion.FromToRotation(dir,want)*a.rotation; var h=B(s+"Hand"); if(h){ var d2=(h.position-fa.position).normalized; fa.rotation=Quaternion.FromToRotation(d2,(Vector3.down+g.transform.forward*.22f).normalized)*fa.rotation; } } }
-        var clip=new AnimationClip{name="RelaxedIdle"}; 
-        foreach(var t in rt.GetComponentsInChildren<Transform>()){ if(t==rt) continue; var path=AnimationUtility.CalculateTransformPath(t,rt); var q=t.localRotation; bool br=t.name is "Spine" or "Chest" or "Head" or "Neck"; var q2=br?q*Quaternion.Euler(1.6f,0,t.name=="Head"?2f:0):q;
-            void C(string prop,float v,float v2){ var cv=new AnimationCurve(new Keyframe(0,v),new Keyframe(1.6f,v2),new Keyframe(3.2f,v)); clip.SetCurve(path,typeof(Transform),prop,cv); }
-            C("localRotation.x",q.x,q2.x); C("localRotation.y",q.y,q2.y); C("localRotation.z",q.z,q2.z); C("localRotation.w",q.w,q2.w); C("localPosition.x",t.localPosition.x,t.localPosition.x); C("localPosition.y",t.localPosition.y,t.localPosition.y); C("localPosition.z",t.localPosition.z,t.localPosition.z); }
-        var st=AnimationUtility.GetAnimationClipSettings(clip); st.loopTime=true; AnimationUtility.SetAnimationClipSettings(clip,st); Object.DestroyImmediate(g);
-        AssetDatabase.DeleteAsset("Assets/Gen/RelaxedIdle.anim"); AssetDatabase.CreateAsset(clip,"Assets/Gen/RelaxedIdle.anim"); return clip; }
-    static void People(Catalog c){
-        c.people.Clear();
-        var ac=UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath("Assets/Gen/People.controller");
-        ac.AddParameter("speed",AnimatorControllerParameterType.Float);
-        AnimationClip Clip(string f,string n){ var p="Assets/Art/People/"+f+".fbx"; var mi=(ModelImporter)AssetImporter.GetAtPath(p); var cl=mi.defaultClipAnimations; foreach(var x in cl){ x.loopTime=true; } mi.clipAnimations=cl; mi.SaveAndReimport(); return AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>().First(x=>x.name.EndsWith(n)&&!x.name.StartsWith("__")); }
-        var sm=ac.layers[0].stateMachine; var idle=sm.AddState("Idle"); idle.motion=MakeIdle(Clip("idle","Targeting Pose")); var walk=sm.AddState("Walk"); walk.motion=Clip("walk","Walk"); walk.speedParameterActive=true; ac.AddParameter("rate",AnimatorControllerParameterType.Float); walk.speedParameter="rate";
-        var t1=idle.AddTransition(walk); t1.AddCondition(UnityEditor.Animations.AnimatorConditionMode.Greater,.1f,"speed"); t1.hasExitTime=false; t1.duration=.2f; var t2=walk.AddTransition(idle); t2.AddCondition(UnityEditor.Animations.AnimatorConditionMode.Less,.1f,"speed"); t2.hasExitTime=false; t2.duration=.2f;
-        c.peopleAnim=ac;
-        foreach(var n in new[]{"character-large","character-feminine"}){
-            var root=new GameObject(n); var g=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/People/"+n+".fbx"),root.transform); g.name="m";
-            foreach(var a in root.GetComponentsInChildren<Animator>()) Object.DestroyImmediate(a);
-            var rt=root.GetComponentsInChildren<Transform>().First(x=>x.name=="Root"); var an=rt.gameObject.AddComponent<Animator>(); an.runtimeAnimatorController=ac; an.applyRootMotion=false; an.cullingMode=AnimatorCullingMode.AlwaysAnimate;
-            var sr=root.GetComponentInChildren<SkinnedMeshRenderer>(); float h=sr.bounds.size.y; root.transform.localScale=Vector3.one; g.transform.localScale*=1.74f/h; sr.quality=SkinQuality.Bone2; sr.sharedMaterial=c.mats.First(x=>x.name=="ped0").mat;
-            c.people.Add(PrefabUtility.SaveAsPrefabAsset(root,"Assets/Gen/Prefabs/"+n+".prefab")); Object.DestroyImmediate(root); }
-        c.uiFont=AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Poppins-Medium.ttf"); c.titleFont=AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Pacifico-Regular.ttf");
     }
     static void BuildMaterials(Catalog c){ MatLib.Build(c,Save); }
 }
