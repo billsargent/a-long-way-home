@@ -1,0 +1,1140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5903f73da283c99468f168ea0cd70e25, type: 3}
+  m_Name: Catalog
+  m_EditorClassIdentifier: Assembly-CSharp::Catalog
+  items:
+  - name: a_air-hockey
+    prefab: {fileID: 4559613334524703052, guid: 7ea0b75d0fedf4c449272558debec362, type: 3}
+    size: {x: 1.0000305, y: 0.5000305, z: 0.7000305}
+    tris: 438
+  - name: a_arcade-machine
+    prefab: {fileID: 3669365086455787900, guid: 0a4ba8953ce9d944c8a77b0b4833aa1d, type: 3}
+    size: {x: 0.40002954, y: 0.7250295, z: 0.5375295}
+    tris: 392
+  - name: a_basketball-game
+    prefab: {fileID: 5496159414206180059, guid: 1f9f24452c6307e4a9522ecea4f2c213, type: 3}
+    size: {x: 0.6500397, y: 0.80003965, z: 1.0125397}
+    tris: 526
+  - name: a_claw-machine
+    prefab: {fileID: 2305671957560165496, guid: e94a51f38f967d348bac10518fb6cb40, type: 3}
+    size: {x: 0.6530304, y: 0.9500224, z: 0.69321555}
+    tris: 730
+  - name: a_dance-machine
+    prefab: {fileID: 8079606912124195945, guid: 53faf914cbcadca49bdcd06c74574dd4, type: 3}
+    size: {x: 0.72324896, y: 0.95004386, z: 1.0250299}
+    tris: 654
+  - name: a_gambling-machine
+    prefab: {fileID: 6671228525289419642, guid: 6aa01dafd7f1ea840ab338d290a5b44d, type: 3}
+    size: {x: 0.52453285, y: 0.7759147, z: 0.4875328}
+    tris: 626
+  - name: a_pinball
+    prefab: {fileID: 548835266035153622, guid: 51c07439d19ce2546b5052bf6008caa6, type: 3}
+    size: {x: 0.50003254, y: 0.74169916, z: 0.75003254}
+    tris: 592
+  - name: a_prize-wheel
+    prefab: {fileID: 6467849586559642543, guid: f0644e23b49bf224ba0a1f69af15ebf7, type: 3}
+    size: {x: 0.6000183, y: 0.8500236, z: 0.3015289}
+    tris: 224
+  - name: a_prizes
+    prefab: {fileID: 6441371349862204183, guid: 55d3bcb76ac8cc444afeb6ebbf68b85b, type: 3}
+    size: {x: 0.80003655, y: 0.80003667, z: 0.4000366}
+    tris: 464
+  - name: a_ticket-machine
+    prefab: {fileID: 687623249461934898, guid: 3b5fae303f9883c48a358a42163a6e38, type: 3}
+    size: {x: 0.4000282, y: 0.9250194, z: 0.39586052}
+    tris: 277
+  - name: a_vending-machine
+    prefab: {fileID: 5235087654602607048, guid: b394664d35fecd44cb302ff5aacf2fa1, type: 3}
+    size: {x: 0.5000305, y: 0.7500305, z: 0.4750305}
+    tris: 176
+  - name: Ambulance
+    prefab: {fileID: 1920675229406405778, guid: f27e33adde76bf74a9231d7fbb8d9d5c, type: 3}
+    size: {x: 2.8381317, y: 2.9140995, z: 5.7169933}
+    tris: 1634
+  - name: BasicCar
+    prefab: {fileID: 4640888541672551541, guid: 6b8a59b70e576e94ab951fbdf0e9c417, type: 3}
+    size: {x: 2.0114985, y: 1.581041, z: 4.2029433}
+    tris: 1868
+  - name: Bicycle
+    prefab: {fileID: 7190766617352447109, guid: 0293bfecb0951314badfea7c721aaefa, type: 3}
+    size: {x: 1.4937714, y: 3.2955184, z: 5.8278127}
+    tris: 2962
+  - name: Bus
+    prefab: {fileID: 1646328026730569214, guid: 08d14cf92e89be14d86d9f4364827ca5, type: 3}
+    size: {x: 4.086541, y: 1.6760892, z: 1.7447793}
+    tris: 1530
+  - name: CopCar
+    prefab: {fileID: 1031284437450821612, guid: bc12d5fe8a775fb418d527b1c76a505d, type: 3}
+    size: {x: 1.8564731, y: 1.759848, z: 3.9917233}
+    tris: 1718
+  - name: k_delivery
+    prefab: {fileID: 6012964962355150839, guid: e368942656fda79478db6ae81c93d980, type: 3}
+    size: {x: 1.5000992, y: 1.6500585, z: 3.2500987}
+    tris: 2476
+  - name: k_garbage-truck
+    prefab: {fileID: 7084224106956924576, guid: 63c1d353ee3a60344b8db008fc68f850, type: 3}
+    size: {x: 1.6000633, y: 1.6000617, z: 3.450105}
+    tris: 3124
+  - name: k_hatchback-sports
+    prefab: {fileID: 4463179504780809736, guid: 9d649ad5d204dd0428d706a371e522bc, type: 3}
+    size: {x: 1.300087, y: 1.1000526, z: 2.850087}
+    tris: 2088
+  - name: k_police
+    prefab: {fileID: 999564945447469113, guid: fa4d6fba677433b4b8876e38e2455cea, type: 3}
+    size: {x: 1.5000885, y: 1.3000534, z: 3.100059}
+    tris: 2304
+  - name: k_sedan-sports
+    prefab: {fileID: 6947489443195198415, guid: abfce92dfc13a0e4da5631fa9765bd59, type: 3}
+    size: {x: 1.3000778, y: 1.1000481, z: 2.5500777}
+    tris: 2088
+  - name: k_sedan
+    prefab: {fileID: 8531630862897184290, guid: a023245d9a02e2248b984b9443e3b4b7, type: 3}
+    size: {x: 1.5000778, y: 1.3000481, z: 2.5500777}
+    tris: 2032
+  - name: k_suv-luxury
+    prefab: {fileID: 8180985572750425582, guid: 4ac5f45f5e0938c46a89f8e8f821f273, type: 3}
+    size: {x: 1.500087, y: 1.3000526, z: 2.850087}
+    tris: 2086
+  - name: k_suv
+    prefab: {fileID: 1011692694529973079, guid: dbecd996fcfb0ff4cb4f33cf4f4e4b78, type: 3}
+    size: {x: 1.5000778, y: 1.3000481, z: 2.700048}
+    tris: 2474
+  - name: k_taxi
+    prefab: {fileID: 7952750185784311642, guid: 08a7751806ec70f418a92bbc5c7b9c58, type: 3}
+    size: {x: 1.5000839, y: 1.5000508, z: 2.7500834}
+    tris: 2072
+  - name: k_truck
+    prefab: {fileID: 5912649454004705884, guid: b6483052563a5f04a89312fdc1b15888, type: 3}
+    size: {x: 1.50009, y: 1.3000541, z: 2.9500897}
+    tris: 2082
+  - name: k_van
+    prefab: {fileID: 8721009859036253843, guid: 86ef3da8189297d4ebe34ff3d9dc43d3, type: 3}
+    size: {x: 1.5000839, y: 1.3500509, z: 2.7500842}
+    tris: 2082
+  - name: RaceCar
+    prefab: {fileID: 3708947659126132985, guid: 47960f31957cd894c8e71c6bcadebcae, type: 3}
+    size: {x: 2.6275458, y: 1.4531856, z: 4.914786}
+    tris: 1856
+  - name: SchoolBus
+    prefab: {fileID: 4015120808587306903, guid: e30ade357ed66e24aaee5b4153741358, type: 3}
+    size: {x: 4.607839, y: 2.192697, z: 1.8786777}
+    tris: 1782
+  - name: SimpleCarHigh
+    prefab: {fileID: 1218284113228531897, guid: 9304a7fc40cfdb14680640d47321ddcb, type: 3}
+    size: {x: 2.1364217, y: 1.6017977, z: 4.0298443}
+    tris: 1480
+  - name: SimpleCarShort
+    prefab: {fileID: 1595432416836314450, guid: 5bf9e31bb01a15e4382e8c8c79ecab3a, type: 3}
+    size: {x: 2.1892118, y: 1.5688064, z: 4.0298443}
+    tris: 1480
+  - name: Taxi
+    prefab: {fileID: 6243257377256102233, guid: 698789c091120ac46906dffad87c09b2, type: 3}
+    size: {x: 1.8356467, y: 1.689322, z: 3.9688668}
+    tris: 1568
+  - name: TrafficCone
+    prefab: {fileID: 9187844949134465925, guid: 352b8917db1cd2d4d9e5d15c61119cec, type: 3}
+    size: {x: 0.9996398, y: 1.2622502, z: 0.9996399}
+    tris: 124
+  - name: TrafficLight
+    prefab: {fileID: 2845456257547029365, guid: 44134ae3c242adf498787bcc1e133da8, type: 3}
+    size: {x: 0.20749888, y: 1.8682603, z: 0.1452755}
+    tris: 842
+  - name: f_apple
+    prefab: {fileID: 3120864255250394287, guid: f3c5de2d2af72ef47be44756fc72301e, type: 3}
+    size: {x: 0.19630337, y: 0.19076224, z: 0.19630337}
+    tris: 136
+  - name: f_avocado
+    prefab: {fileID: 2573807104440322147, guid: 9f000268dd352d443b9fc2c6dd15b48f, type: 3}
+    size: {x: 0.15020786, y: 0.21374889, z: 0.17344369}
+    tris: 44
+  - name: f_banana
+    prefab: {fileID: 1776558399113018808, guid: 7d07b4959fa4edf4192af08e22a8f00e, type: 3}
+    size: {x: 0.13761921, y: 0.19581962, z: 0.62989044}
+    tris: 104
+  - name: f_bottle-ketchup
+    prefab: {fileID: 5467336985245188426, guid: fdf5a469f92dc784e8c7a66097d30b96, type: 3}
+    size: {x: 0.14412114, y: 0.39313447, z: 0.16641453}
+    tris: 96
+  - name: f_bottle-oil
+    prefab: {fileID: 4326171133359458648, guid: 5c9f560f6a1512e448ff88db5205f940, type: 3}
+    size: {x: 0.14002112, y: 0.6218211, z: 0.14002112}
+    tris: 96
+  - name: f_bread
+    prefab: {fileID: 1341351121494537659, guid: bc19714b711fdd547a26018dbd4b1892, type: 3}
+    size: {x: 0.44233412, y: 0.039757505, z: 0.3659175}
+    tris: 116
+  - name: f_broccoli
+    prefab: {fileID: 7429397511733119883, guid: 349e758b5bd15e743bdef548afeba9bd, type: 3}
+    size: {x: 0.37519833, y: 0.42168656, z: 0.37519833}
+    tris: 220
+  - name: f_burger-cheese
+    prefab: {fileID: 5611151650576399198, guid: 0db3fc4a996ac364c8673b191fe6923a, type: 3}
+    size: {x: 0.37801152, y: 0.2200112, z: 0.37801152}
+    tris: 226
+  - name: f_cabbage
+    prefab: {fileID: 3867816241861064575, guid: b6c87f4956231c143977f77af46a4d90, type: 3}
+    size: {x: 0.37946558, y: 0.30740702, z: 0.40362895}
+    tris: 140
+  - name: f_cake-birthday
+    prefab: {fileID: 2148482938246041367, guid: 3f37729b659eb544f9ce8e236a3a9e92, type: 3}
+    size: {x: 0.6392205, y: 0.3637974, z: 0.63922226}
+    tris: 1146
+  - name: f_cake
+    prefab: {fileID: 7591766491015500157, guid: 6252d0d0baa6af24684ba6a97d883f54, type: 3}
+    size: {x: 0.63921905, y: 0.27309817, z: 0.6392209}
+    tris: 750
+  - name: f_can-small
+    prefab: {fileID: 6185018487905849165, guid: be42920fa8e5f644bb7facfd3275336d, type: 3}
+    size: {x: 0.30000916, y: 0.16112763, z: 0.30000916}
+    tris: 154
+  - name: f_can
+    prefab: {fileID: 8400476205999298108, guid: 7a8b3e27507ca15429dd685c9ad4d814, type: 3}
+    size: {x: 0.30001435, y: 0.32001433, z: 0.30001435}
+    tris: 156
+  - name: f_carrot
+    prefab: {fileID: 1071979373840470509, guid: 91fbba9378799454e8888f838fa70283, type: 3}
+    size: {x: 0.34316906, y: 0.7163308, z: 0.34316906}
+    tris: 148
+  - name: f_carton-small
+    prefab: {fileID: 4060721199264739873, guid: 1cac688592b677c429938ad74509eb6c, type: 3}
+    size: {x: 0.23001541, y: 0.39056173, z: 0.23001541}
+    tris: 74
+  - name: f_carton
+    prefab: {fileID: 6427679303815946640, guid: 80d35da4c0d5ba94f82357769c9fc0f7, type: 3}
+    size: {x: 0.23002152, y: 0.59056777, z: 0.23002152}
+    tris: 94
+  - name: f_cauliflower
+    prefab: {fileID: 8260269859434239161, guid: 396791969e983b24292ac55fdd6e3feb, type: 3}
+    size: {x: 0.37946558, y: 0.30740702, z: 0.40362895}
+    tris: 152
+  - name: f_cheese
+    prefab: {fileID: 5206943613270296200, guid: 0e6cb8e0cc5de6e469a8869109954218, type: 3}
+    size: {x: 0.68001634, y: 0.22001794, z: 0.68001634}
+    tris: 576
+  - name: f_chocolate
+    prefab: {fileID: 2172498481502454550, guid: 8081fba7074a0254d808857d31bc4113, type: 3}
+    size: {x: 0.2924569, y: 0.033752926, z: 0.14623292}
+    tris: 140
+  - name: f_cookie
+    prefab: {fileID: 970928041799383882, guid: 7b7a4da6f4ffe344a82d27a4d2720ab0, type: 3}
+    size: {x: 0.2197507, y: 0.049776703, z: 0.1903106}
+    tris: 68
+  - name: f_croissant
+    prefab: {fileID: 4139421674974430420, guid: 6c225e330f78e7a4b996520f804ef707, type: 3}
+    size: {x: 0.34610462, y: 0.19362321, z: 0.4776713}
+    tris: 162
+  - name: f_cup-coffee
+    prefab: {fileID: 393616578946610359, guid: 19622994b0428524e98021ffc0693b9e, type: 3}
+    size: {x: 0.21629912, y: 0.14000928, z: 0.28665876}
+    tris: 108
+  - name: f_cupcake
+    prefab: {fileID: 2427605446053037870, guid: 921aae80c4ca2254984a910de4e428f0, type: 3}
+    size: {x: 0.35517365, y: 0.42380762, z: 0.30759087}
+    tris: 204
+  - name: f_donut-chocolate
+    prefab: {fileID: 314269123585148751, guid: cf8e972207d6f0742b3ba11a930ae938, type: 3}
+    size: {x: 0.24506718, y: 0.08890089, z: 0.28297788}
+    tris: 120
+  - name: f_donut-sprinkles
+    prefab: {fileID: 250586988050553853, guid: ebac9670c4916d24d8aa4fdf2d112f38, type: 3}
+    size: {x: 0.24506718, y: 0.09500088, z: 0.28297788}
+    tris: 180
+  - name: f_donut
+    prefab: {fileID: 3694196368884100678, guid: 77cd5f7193d2e084c876bbeeadbec8ce, type: 3}
+    size: {x: 0.24506718, y: 0.08890087, z: 0.28297788}
+    tris: 108
+  - name: f_eggplant
+    prefab: {fileID: 5707239908177929540, guid: e623bda445ad31f48acfaa117983c45b, type: 3}
+    size: {x: 0.20405139, y: 0.40521395, z: 0.2155723}
+    tris: 124
+  - name: f_fish
+    prefab: {fileID: 3364406939144847944, guid: da298dcc4bae27847a096370e0ac18cd, type: 3}
+    size: {x: 0.19785114, y: 0.3222204, z: 0.620802}
+    tris: 233
+  - name: f_frappe
+    prefab: {fileID: 5288330295797240167, guid: 3fb7b0e209ea31d488bc97d6eb57d8e3, type: 3}
+    size: {x: 0.25408792, y: 0.4993181, z: 0.25408792}
+    tris: 320
+  - name: f_glass-wine
+    prefab: {fileID: 3928881024976590328, guid: fbf61b007ad473f4c912c95c043bacaa, type: 3}
+    size: {x: 0.22678408, y: 0.49988103, z: 0.19694833}
+    tris: 232
+  - name: f_grapes
+    prefab: {fileID: 5004565947618659558, guid: 30c2514d3726ee34c9141eb817d0a0b4, type: 3}
+    size: {x: 0.27901173, y: 0.4226351, z: 0.23861629}
+    tris: 592
+  - name: f_honey
+    prefab: {fileID: 37906087649558125, guid: 112835da0fe95e34e84e29efff871eae, type: 3}
+    size: {x: 0.32605463, y: 0.31603262, z: 0.32605463}
+    tris: 140
+  - name: f_ice-cream
+    prefab: {fileID: 3555230378569665516, guid: 4cfb728e20fb17e4d83e93b9bb981a9d, type: 3}
+    size: {x: 0.23525447, y: 0.46322998, z: 0.27164719}
+    tris: 80
+  - name: f_leek
+    prefab: {fileID: 1800187437352212198, guid: ada554a4853518c4da388f220c383220, type: 3}
+    size: {x: 0.2729707, y: 0.8474599, z: 0.2729707}
+    tris: 172
+  - name: f_lemon
+    prefab: {fileID: 7557934505350784063, guid: 41a7f05a6c6cb86449a5f9568a2e12ce, type: 3}
+    size: {x: 0.17321496, y: 0.22400989, z: 0.20000988}
+    tris: 104
+  - name: f_loaf-baguette
+    prefab: {fileID: 3843920794390407833, guid: 1f294ba15503baa4e815ccc34772a0b3, type: 3}
+    size: {x: 0.8300253, y: 0.25002533, z: 0.25002533}
+    tris: 122
+  - name: f_loaf-round
+    prefab: {fileID: 2767043530333316599, guid: ec7852b74fe0ff345bfc79817761f739, type: 3}
+    size: {x: 0.7717332, y: 0.29320315, z: 0.5144966}
+    tris: 116
+  - name: f_loaf
+    prefab: {fileID: 4594641688250858280, guid: 187b36308e6b5424ba4947cc308a8ffb, type: 3}
+    size: {x: 0.5797664, y: 0.44234297, z: 0.36592636}
+    tris: 116
+  - name: f_meat-raw
+    prefab: {fileID: 6063919109547393940, guid: 36e575592492e9844939485bee3e7827, type: 3}
+    size: {x: 0.47851178, y: 0.06451756, z: 0.5753909}
+    tris: 110
+  - name: f_muffin
+    prefab: {fileID: 2448491736039590269, guid: af85feb35c75aac43a2600fb9c8eab52, type: 3}
+    size: {x: 0.30472904, y: 0.24861221, z: 0.26390472}
+    tris: 84
+  - name: f_mug
+    prefab: {fileID: 5298074128675966530, guid: db5fd090271c3d14ea2b1fb3192d9699, type: 3}
+    size: {x: 0.34368438, y: 0.27337506, z: 0.28513506}
+    tris: 232
+  - name: f_onion
+    prefab: {fileID: 871845052058830405, guid: a137647cc43b9cb45ba024bec095eb8a, type: 3}
+    size: {x: 0.21305361, y: 0.25001138, z: 0.24601138}
+    tris: 68
+  - name: f_orange
+    prefab: {fileID: 4702149486497704634, guid: 97933b39ae1c27f4b8544654e65c1210, type: 3}
+    size: {x: 0.16969968, y: 0.16720767, z: 0.16969968}
+    tris: 120
+  - name: f_pan
+    prefab: {fileID: 3601454292888479980, guid: 21f0577436857e64b8b3fff5894ab04f, type: 3}
+    size: {x: 0.65747267, y: 0.17537025, z: 0.76209486}
+    tris: 236
+  - name: f_paprika
+    prefab: {fileID: 3182728403570043020, guid: caf3fa36869567046bc6223b05bc6b0b, type: 3}
+    size: {x: 0.16807358, y: 0.1993576, z: 0.16807358}
+    tris: 132
+  - name: f_peanut-butter
+    prefab: {fileID: 1811199410877782606, guid: c2b07d0fd10933e468875780628bd4f4, type: 3}
+    size: {x: 0.23595662, y: 0.29581264, z: 0.23595662}
+    tris: 172
+  - name: f_pear
+    prefab: {fileID: 7150645999603782640, guid: 9d45eae82ef39b84ca5a69107ade81e8, type: 3}
+    size: {x: 0.19630581, y: 0.27076465, z: 0.19630581}
+    tris: 136
+  - name: f_pie
+    prefab: {fileID: 7598849367526371308, guid: ac8a1299d503caa4ab9485bc69852db6, type: 3}
+    size: {x: 0.950429, y: 0.149717, z: 0.950429}
+    tris: 292
+  - name: f_pineapple
+    prefab: {fileID: 2540260661231520111, guid: b0304e1c1a62bd74dab1e58a6d415e7e, type: 3}
+    size: {x: 0.24118273, y: 0.47160938, z: 0.24478166}
+    tris: 196
+  - name: f_pizza
+    prefab: {fileID: 624282696877867037, guid: 76a2d477963eb78469c8fc5005ec6a7d, type: 3}
+    size: {x: 0.8418219, y: 0.043491926, z: 0.8418219}
+    tris: 1208
+  - name: f_plate-dinner
+    prefab: {fileID: 2327995137819395020, guid: e15b0e29c9fea4348b0e3d8e01c75582, type: 3}
+    size: {x: 0.8918011, y: 0.2213862, z: 0.8918011}
+    tris: 354
+  - name: f_plate
+    prefab: {fileID: 8436432548033029305, guid: 8a4c1863fb7ed474bbf8b7de216440b8, type: 3}
+    size: {x: 0.8918011, y: 0.09002721, z: 0.8918011}
+    tris: 140
+  - name: f_pot
+    prefab: {fileID: 3445212455552086192, guid: d2d0a8aa2b8df2d4394ffb4c9657d499, type: 3}
+    size: {x: 0.6574745, y: 0.36082506, z: 0.8220967}
+    tris: 228
+  - name: f_pudding
+    prefab: {fileID: 7485237047335204471, guid: 03bc5f6f9342aa34aad0b1f800047bad, type: 3}
+    size: {x: 0.24994545, y: 0.19981048, z: 0.2886105}
+    tris: 56
+  - name: f_pumpkin
+    prefab: {fileID: 2736919944655349696, guid: 0be0c618ec12a0948a895e06ef82b5f3, type: 3}
+    size: {x: 0.41889036, y: 0.22915626, z: 0.41889036}
+    tris: 188
+  - name: f_soda-bottle
+    prefab: {fileID: 390342269880820918, guid: dc72d5767955150459337ffe875e4ca6, type: 3}
+    size: {x: 0.18051247, y: 0.5804325, z: 0.15633114}
+    tris: 100
+  - name: f_soda-can
+    prefab: {fileID: 608307456400140331, guid: 331e6cad999081745bacab1c50301b73, type: 3}
+    size: {x: 0.22465411, y: 0.35061112, z: 0.22465411}
+    tris: 164
+  - name: f_sundae
+    prefab: {fileID: 7991985557189924893, guid: e1d71384f4a57bc4cb2cbc0cf4c293ed, type: 3}
+    size: {x: 0.22321142, y: 0.6678964, z: 0.25773883}
+    tris: 316
+  - name: f_tomato
+    prefab: {fileID: 4044170973272857031, guid: b472bd24fe6976344ac4a0f72bf3ec9d, type: 3}
+    size: {x: 0.16969894, y: 0.14267123, z: 0.16969894}
+    tris: 132
+  - name: f_waffle
+    prefab: {fileID: 3757881058571167491, guid: f6642d263e2f801458deea2915249892, type: 3}
+    size: {x: 0.32040977, y: 0.04005978, z: 0.32040977}
+    tris: 588
+  - name: f_watermelon
+    prefab: {fileID: 5432787501749350499, guid: 596208c761c813a4ea33c3ae8837acd7, type: 3}
+    size: {x: 0.45541835, y: 0.4761187, z: 0.45541877}
+    tris: 1376
+  - name: f_wine-red
+    prefab: {fileID: 4699672277860529421, guid: c545021e937ed9d468ccbdb1b5e862cc, type: 3}
+    size: {x: 0.19081847, y: 0.69890416, z: 0.1652569}
+    tris: 132
+  - name: f_wine-white
+    prefab: {fileID: 4967518913839916917, guid: 56b04576486c2ac47b080e0782cf3812, type: 3}
+    size: {x: 0.20282242, y: 0.65562254, z: 0.1756524}
+    tris: 124
+  - name: Female_Sitting
+    prefab: {fileID: 2041233114453421352, guid: d9c2b08307dfcf147b814c4cba284237, type: 3}
+    size: {x: 1.019145, y: 2.9695168, z: 1.4091729}
+    tris: 1356
+  - name: Female_Standing
+    prefab: {fileID: 5089533983853053892, guid: 7b238edb4a3d6514b91bbfef412e4580, type: 3}
+    size: {x: 1.0136814, y: 3.7017324, z: 0.69951385}
+    tris: 1356
+  - name: Female_Standing_Hips
+    prefab: {fileID: 894753441543936597, guid: d04cfa5f4a82929489e7923547c8fd40, type: 3}
+    size: {x: 1.4414722, y: 3.7239034, z: 0.69735086}
+    tris: 1304
+  - name: Female_Walking
+    prefab: {fileID: 5529916684043932859, guid: c379c1a62bed0344d8158433c12ef655, type: 3}
+    size: {x: 1.0588878, y: 3.707568, z: 1.3529518}
+    tris: 1356
+  - name: Male_Sitting
+    prefab: {fileID: 7748104072211601959, guid: 07c2bbe463f28ab45831ce6d57781146, type: 3}
+    size: {x: 1.2525063, y: 3.0994306, z: 1.4228052}
+    tris: 888
+  - name: Male_Standing
+    prefab: {fileID: 2380541799167272584, guid: 06a8fb3adf9f4a744a410557dc6eb3b5, type: 3}
+    size: {x: 1.2396252, y: 3.8319879, z: 0.69244486}
+    tris: 888
+  - name: Male_Standing_Hips
+    prefab: {fileID: 7690571652779100524, guid: 88ea8c09d6400074da3b81099ab5d491, type: 3}
+    size: {x: 1.9840622, y: 3.8204284, z: 0.7208675}
+    tris: 888
+  - name: Male_Walking
+    prefab: {fileID: 4884012502623291262, guid: ed5baf27e1fa69a4fac754fd6c339266, type: 3}
+    size: {x: 1.2172493, y: 3.8429937, z: 1.459273}
+    tris: 888
+  - name: alarm_clock_01
+    prefab: {fileID: 2234285046257088746, guid: 148282c6db1b3bc409284c0b46d93183, type: 3}
+    size: {x: 0.13165785, y: 0.17416272, z: 0.06675504}
+    tris: 8985
+  - name: anthurium_botany_01
+    prefab: {fileID: 554913664992100237, guid: 3824b92ee8a5ce245b4599fb7834cbb4, type: 3}
+    size: {x: 2.7950628, y: 0.49074814, z: 1.7976464}
+    tris: 67152
+  - name: ArmChair_01
+    prefab: {fileID: 3754953089980342671, guid: 63bdda92f690407429790a4c2fd6644b, type: 3}
+    size: {x: 0.8484764, y: 1.0651331, z: 0.7658058}
+    tris: 5625
+  - name: BarberShopChair_01
+    prefab: {fileID: 4342710066416910127, guid: 296944709647ac64a887ebf6f1b7eb7f, type: 3}
+    size: {x: 0.756588, y: 1.4890777, z: 1.3279788}
+    tris: 4280
+  - name: baseball_01
+    prefab: {fileID: 148651999323927470, guid: 764397d5540b2fb45a246fe6eea8db11, type: 3}
+    size: {x: 0.07352017, y: 0.075331815, z: 0.07517131}
+    tris: 10848
+  - name: boombox
+    prefab: {fileID: 5288372750933760877, guid: 587407d85e4f603499ea968b5749b9fe, type: 3}
+    size: {x: 0.723805, y: 0.4701261, z: 0.18649013}
+    tris: 10168
+  - name: brass_vase_03
+    prefab: {fileID: 4433757562556309139, guid: f96646af605a2af459c43238ffa6004e, type: 3}
+    size: {x: 0.08250929, y: 0.20037653, z: 0.08250939}
+    tris: 2616
+  - name: brass_vase_04
+    prefab: {fileID: 2316451245344644830, guid: ba7e9e34055834844b69b479bfc78a4d, type: 3}
+    size: {x: 0.08197024, y: 0.17027888, z: 0.061055303}
+    tris: 2760
+  - name: bronze_whale_statue
+    prefab: {fileID: 5543194652308397097, guid: 4670ade1e1e6b4f499731e930a2cf8f2, type: 3}
+    size: {x: 0.93205273, y: 1.072969, z: 1.3658999}
+    tris: 3816
+  - name: cardboard_box_01
+    prefab: {fileID: 8496651645886694962, guid: fdbc49e809c994f44a0fed1329b1e93f, type: 3}
+    size: {x: 0.3870393, y: 0.3418154, z: 0.51588625}
+    tris: 16952
+  - name: carrot_cake
+    prefab: {fileID: 6414631994221614942, guid: a6d8c56d30cb46c45827cf0c828d7f60, type: 3}
+    size: {x: 0.22542828, y: 0.09757992, z: 0.2253905}
+    tris: 13790
+  - name: CashRegister_01
+    prefab: {fileID: 4778160365755721563, guid: f65c88d8c65b80a42954e65a13e36b32, type: 3}
+    size: {x: 0.6005212, y: 0.62138623, z: 0.6242274}
+    tris: 9927
+  - name: ceramic_vase_01
+    prefab: {fileID: 7453452115703382688, guid: 49b8bf4ba04f2034983397f9b7a77872, type: 3}
+    size: {x: 0.20364983, y: 0.40028366, z: 0.20365173}
+    tris: 10296
+  - name: ceramic_vase_02
+    prefab: {fileID: 4347918788294709850, guid: 84ff7d596fed2fe42a7bdb93655f60a3, type: 3}
+    size: {x: 0.21839254, y: 0.3091976, z: 0.21839453}
+    tris: 11128
+  - name: ceramic_vase_03
+    prefab: {fileID: 6023181825182549098, guid: 929e7414708aa6f43bf3a1e4da4f3c74, type: 3}
+    size: {x: 0.11225486, y: 0.41438612, z: 0.11225401}
+    tris: 11136
+  - name: ceramic_vase_04
+    prefab: {fileID: 7570578381439364623, guid: f33c2156444d52448a297ee1876f1710, type: 3}
+    size: {x: 0.18113476, y: 0.34195742, z: 0.18113312}
+    tris: 9000
+  - name: CheeseBox_01
+    prefab: {fileID: 2614103512889132733, guid: 6f6ab0cbd4803ad4a97fb9ff76a34fe4, type: 3}
+    size: {x: 0.2404029, y: 0.09269087, z: 0.13558792}
+    tris: 884
+  - name: chess_set
+    prefab: {fileID: 7618827826040417581, guid: 60b4fcfd259f11c488810c032d0a8ca8, type: 3}
+    size: {x: 0.5532549, y: 0.112363204, z: 0.55325496}
+    tris: 76920
+  - name: chinese_armchair
+    prefab: {fileID: 3443942354319693133, guid: 3f98857399e23c14d8b8110241298e75, type: 3}
+    size: {x: 0.84833616, y: 1.5875446, z: 0.7887244}
+    tris: 2675
+  - name: chinese_commode
+    prefab: {fileID: 6107064836015440714, guid: d8b0cbfe39ef1f54aab58403fff9721d, type: 3}
+    size: {x: 4.4906235, y: 2.0200117, z: 1.1700376}
+    tris: 6775
+  - name: chinese_screen_panels
+    prefab: {fileID: 4148235072207406106, guid: e3d8008cd62542147a04ccf5633aa435, type: 3}
+    size: {x: 1.2940278, y: 1.6031959, z: 0.37695143}
+    tris: 784
+  - name: chinese_sofa
+    prefab: {fileID: 1617013625718842759, guid: a0af02de398e45b48a516d4b9313186c, type: 3}
+    size: {x: 2.2855024, y: 0.86008906, z: 0.96892136}
+    tris: 704
+  - name: chinese_tea_table
+    prefab: {fileID: 8351906269612429401, guid: 23339f4d41980c84d82d689a6bf8e538, type: 3}
+    size: {x: 0.8413429, y: 0.49866924, z: 0.83565015}
+    tris: 2508
+  - name: classic_laptop
+    prefab: {fileID: 1147356612360471590, guid: 84c4d8be2db72274281a227538be1384, type: 3}
+    size: {x: 0.65195453, y: 0.54283273, z: 0.48596218}
+    tris: 14448
+  - name: ClassicConsole_01
+    prefab: {fileID: 627242783602052508, guid: fc0a28f27a7c8214ab7e4e03889d9cdf, type: 3}
+    size: {x: 1.5430728, y: 0.949124, z: 0.589328}
+    tris: 7566
+  - name: ClassicNightstand_01
+    prefab: {fileID: 1962018219974647074, guid: 645efac2b4dcbd747afc590a79093510, type: 3}
+    size: {x: 0.5677823, y: 0.699995, z: 0.42422295}
+    tris: 2002
+  - name: coffee_table_round_01
+    prefab: {fileID: 5676550954110177322, guid: 5d327370d1d01784d936f06cfdfd04e8, type: 3}
+    size: {x: 1.3013406, y: 0.49104926, z: 1.3013412}
+    tris: 4044
+  - name: concrete_cat_statue
+    prefab: {fileID: 4470791715302426689, guid: b77153e3a0588e14db910267db6a8182, type: 3}
+    size: {x: 0.15298353, y: 0.28302133, z: 0.25001174}
+    tris: 11950
+  - name: croissant
+    prefab: {fileID: 8237550500336712999, guid: b32f5f0ff91c9e2459bd2ac937cc685a, type: 3}
+    size: {x: 0.20000608, y: 0.062001795, z: 0.07551764}
+    tris: 1990
+  - name: dining_table
+    prefab: {fileID: 2584746434214513879, guid: 258b9fbf7bffe5449b44b23745dfa30e, type: 3}
+    size: {x: 2.2559648, y: 0.87705517, z: 1.390305}
+    tris: 1048
+  - name: drawer_cabinet
+    prefab: {fileID: 1509932658619163484, guid: 98ebfeac36605bd4c9e366e34f88136e, type: 3}
+    size: {x: 1.1411526, y: 1.8813286, z: 0.48813784}
+    tris: 26406
+  - name: fancy_picture_frame_01
+    prefab: {fileID: 58597678024233548, guid: 3d5a41ab9e422c945bda111265a29298, type: 3}
+    size: {x: 0.6030486, y: 0.46414483, z: 0.020011531}
+    tris: 938
+  - name: fern_02
+    prefab: {fileID: 5685469719568960897, guid: c0e062a6e246bd44080f14e7beb55a7f, type: 3}
+    size: {x: 1.9725587, y: 0.42772537, z: 1.7240529}
+    tris: 6232
+  - name: fire_alarm
+    prefab: {fileID: 5217393140872088005, guid: 18d3299d265860e4ab698edd2efd7ab2, type: 3}
+    size: {x: 0.09945313, y: 0.14364696, z: 0.026379118}
+    tris: 2705
+  - name: food_apple_01
+    prefab: {fileID: 7907912710622095710, guid: 367d41099b754e54fb8b51f22ccaef4f, type: 3}
+    size: {x: 0.097565316, y: 0.085394084, z: 0.09590584}
+    tris: 7012
+  - name: football
+    prefab: {fileID: 74087235084260366, guid: 8a75c27801e4162488d1b3944438625e, type: 3}
+    size: {x: 0.50888586, y: 0.22189152, z: 0.22216709}
+    tris: 4296
+  - name: gamepad
+    prefab: {fileID: 3056509580513095180, guid: 30c83c9b470a59944834ebf01dee20c2, type: 3}
+    size: {x: 0.40406504, y: 0.01893765, z: 0.4349748}
+    tris: 9546
+  - name: GothicCommode_01
+    prefab: {fileID: 6056326355841192464, guid: 17d813595596a074e8b142c2f49b9ac6, type: 3}
+    size: {x: 1.201458, y: 1.2120979, z: 0.58071494}
+    tris: 3897
+  - name: GreenChair_01
+    prefab: {fileID: 3179443378693759573, guid: b79b7c233f310da48b922e8992f0be55, type: 3}
+    size: {x: 0.673137, y: 1.0585544, z: 0.66443}
+    tris: 4213
+  - name: hanging_industrial_lamp
+    prefab: {fileID: 4938359980876028608, guid: 679a6bd164ede3d469dbf5e1ea408f6c, type: 3}
+    size: {x: 0.5496558, y: 1.3553997, z: 0.549656}
+    tris: 9530
+  - name: hanging_picture_frame_01
+    prefab: {fileID: 7347960040757912975, guid: 37e2fc2d9ab05d74eaa9792844f9cda7, type: 3}
+    size: {x: 0.5940256, y: 0.8410256, z: 0.015775079}
+    tris: 2586
+  - name: hanging_picture_frame_02
+    prefab: {fileID: 842754762145585377, guid: 32716d7b3a0df1143baf4d0d20e97692, type: 3}
+    size: {x: 0.75183636, y: 0.5000229, z: 0.033098143}
+    tris: 3678
+  - name: horse_statue_01
+    prefab: {fileID: 1012672248527152595, guid: d4cf1c9cd0ce29f4199f4b3bfbfefb18, type: 3}
+    size: {x: 0.16381276, y: 0.21998799, z: 0.10779997}
+    tris: 22388
+  - name: industrial_wall_lamp
+    prefab: {fileID: 4302118565734934141, guid: 90016c9fa2647014195e7f9e13a2f5e7, type: 3}
+    size: {x: 0.27347392, y: 0.42991984, z: 0.14039163}
+    tris: 4446
+  - name: ladder_sectioned_01
+    prefab: {fileID: 2734829859808542764, guid: 499145f90c64c6e4882e9a639799ec79, type: 3}
+    size: {x: 0.6615779, y: 2.1346333, z: 0.17769377}
+    tris: 29139
+  - name: lemon
+    prefab: {fileID: 9071614734428263864, guid: 7e83931807f6ac245ac47e2bdd644f88, type: 3}
+    size: {x: 0.06868484, y: 0.09537224, z: 0.06826302}
+    tris: 4012
+  - name: long_life_food
+    prefab: {fileID: 6411581387710573852, guid: 8e225e050d0bffe49ad8f252399bf1e8, type: 3}
+    size: {x: 0.52376974, y: 0.23758331, z: 0.11356194}
+    tris: 4712
+  - name: marble_bust_01
+    prefab: {fileID: 8153895178317123248, guid: b840a06616f99004aa814d6284024e6f, type: 3}
+    size: {x: 0.2717692, y: 0.51496285, z: 0.29973328}
+    tris: 17456
+  - name: metal_office_desk
+    prefab: {fileID: 8996530259540518918, guid: 20b7de3269abed946ae8d7404ae3ec96, type: 3}
+    size: {x: 2.0000615, y: 0.7875612, z: 0.9472691}
+    tris: 6898
+  - name: metal_stool_02
+    prefab: {fileID: 6146558680827502213, guid: 490515c79257ccf479dae680c77b7d17, type: 3}
+    size: {x: 0.44812098, y: 0.45814392, z: 0.4731114}
+    tris: 6532
+  - name: metal_trash_can
+    prefab: {fileID: 2293193331568126441, guid: d04bf960fb3b5ca4da5a9f18082f125b, type: 3}
+    size: {x: 1.8469489, y: 0.90620685, z: 0.5563069}
+    tris: 13960
+  - name: mid_century_lounge_chair
+    prefab: {fileID: 113236326887626500, guid: e8bb02001154b444e963980b9ee0b4b0, type: 3}
+    size: {x: 1.0086662, y: 1.1691369, z: 1.1903628}
+    tris: 6148
+  - name: modern_ceiling_lamp_01
+    prefab: {fileID: 1941796550542437278, guid: 8462957e488be0544a741ffb59b8416e, type: 3}
+    size: {x: 0.4316917, y: 0.9515938, z: 0.43170327}
+    tris: 5602
+  - name: modern_coffee_table_01
+    prefab: {fileID: 5798688692189364183, guid: 350abb69079a47249abb172967987224, type: 3}
+    size: {x: 1.2018667, y: 0.3900367, z: 0.6000368}
+    tris: 4504
+  - name: modular_street_seating
+    prefab: {fileID: 5276008703055954856, guid: 506a4aaed2a92b74694204f42cfce3c4, type: 3}
+    size: {x: 4.3400397, y: 0.95002234, z: 0.77038854}
+    tris: 25156
+  - name: office_notepads
+    prefab: {fileID: 7673225054781577859, guid: 8d1991963438a1f4683a9903ccedffa9, type: 3}
+    size: {x: 1.1027975, y: 0.022005811, z: 0.6598453}
+    tris: 666
+  - name: Ottoman_01
+    prefab: {fileID: 4086579617153563029, guid: 2b8971b2a0763d94bbc7e34e92bf978f, type: 3}
+    size: {x: 0.88459027, y: 0.6243565, z: 0.6211811}
+    tris: 4240
+  - name: outdoor_table_chair_set_01
+    prefab: {fileID: 557813280643292261, guid: de9d5554fc5a67d4e8b31a6be087aac6, type: 3}
+    size: {x: 0.7760592, y: 0.8586341, z: 1.8311019}
+    tris: 9828
+  - name: painted_wooden_bench
+    prefab: {fileID: 8449299927431574188, guid: 5a095e4741300e8448322865d056becf, type: 3}
+    size: {x: 1.1649886, y: 0.8893367, z: 0.49658838}
+    tris: 630
+  - name: painted_wooden_cabinet
+    prefab: {fileID: 2582888370650793384, guid: 090ed058f3a7e5844b1da536f6efd458, type: 3}
+    size: {x: 1.1947289, y: 1.1819243, z: 0.61667275}
+    tris: 2227
+  - name: painted_wooden_cabinet_02
+    prefab: {fileID: 210172243056515007, guid: ba25c6de7ea34f54cacb541c7eb545ee, type: 3}
+    size: {x: 0.9970271, y: 2.5686665, z: 0.7294934}
+    tris: 966
+  - name: painted_wooden_chair_01
+    prefab: {fileID: 1343566785873873352, guid: d8588edd544ac0c489fca5cfb64cb605, type: 3}
+    size: {x: 0.4317879, y: 0.9565186, z: 0.5398607}
+    tris: 724
+  - name: painted_wooden_chair_02
+    prefab: {fileID: 235490377675872729, guid: 8c8b6e5399db6084caf3ba21e70481ae, type: 3}
+    size: {x: 0.6394384, y: 1.2638198, z: 0.66214645}
+    tris: 1246
+  - name: painted_wooden_nightstand
+    prefab: {fileID: 5924905331117187629, guid: ef9ec83571c13d142b0574d4c08a7b4e, type: 3}
+    size: {x: 0.5045911, y: 0.61554766, z: 0.50873774}
+    tris: 470
+  - name: painted_wooden_shelves
+    prefab: {fileID: 136530909401096120, guid: 069258fa3a6adf344a492e0e1e95286d, type: 3}
+    size: {x: 0.5111612, y: 1.1251179, z: 0.36714062}
+    tris: 524
+  - name: painted_wooden_stool
+    prefab: {fileID: 5339123081554257599, guid: c0a6b9c4e1fafdc43a2c3b8cc504dc4b, type: 3}
+    size: {x: 0.38486165, y: 0.57893944, z: 0.40609863}
+    tris: 676
+  - name: painted_wooden_table
+    prefab: {fileID: 9019735678499941759, guid: ed3dccdd18d8ca445baf8c1b1e7eb16a, type: 3}
+    size: {x: 2.405677, y: 0.9587108, z: 1.1370577}
+    tris: 600
+  - name: planter_box_01
+    prefab: {fileID: 4199872316353552828, guid: ff635fa6800a59d4b9052fb08b7ec3cf, type: 3}
+    size: {x: 0.9126392, y: 0.4249962, z: 0.41369593}
+    tris: 8094
+  - name: planter_pot_clay
+    prefab: {fileID: 186754420862348923, guid: ae309e567e924184ebf7c26091318531, type: 3}
+    size: {x: 0.26600787, y: 0.22188154, z: 0.2634743}
+    tris: 3080
+  - name: plastic_monobloc_chair_01
+    prefab: {fileID: 5057384428110176242, guid: 5f13b3dfe466a8f4f8d50d6a0ecbe0fe, type: 3}
+    size: {x: 0.6418978, y: 0.879878, z: 0.6276288}
+    tris: 3356
+  - name: postcard_set_01
+    prefab: {fileID: 744739795853905013, guid: 4857f13c2ff3f77429b7a93b39a532dc, type: 3}
+    size: {x: 0.67668366, y: 0.545005, z: 0.00014162064}
+    tris: 2720
+  - name: potted_plant_04
+    prefab: {fileID: 4369962598793542179, guid: feef4bc72a1a4e0459ed79d5246a2e7e, type: 3}
+    size: {x: 0.16789363, y: 0.26746696, z: 0.18476072}
+    tris: 8929
+  - name: round_wooden_table_02
+    prefab: {fileID: 6146564677199611809, guid: 7bfbfeb86474a7e4883adb9a1eb2df99, type: 3}
+    size: {x: 0.7962129, y: 0.7460618, z: 0.7962131}
+    tris: 4254
+  - name: rubber_duck_toy
+    prefab: {fileID: 8156210385108850282, guid: 2c71706df27106b48969b7303b6426d4, type: 3}
+    size: {x: 0.21351823, y: 0.28553632, z: 0.3000157}
+    tris: 4288
+  - name: shrub_03
+    prefab: {fileID: 6937565516313331616, guid: 0795a4ef2f6899e4c9ffef37c59bc8ed, type: 3}
+    size: {x: 1.3669324, y: 0.4028, z: 0.1512192}
+    tris: 8287
+  - name: side_table_01
+    prefab: {fileID: 532284394271517819, guid: 51722c1d1ff90704e88263f72f185f2d, type: 3}
+    size: {x: 0.55002517, y: 0.55068743, z: 0.4500252}
+    tris: 2756
+  - name: side_table_tall_01
+    prefab: {fileID: 8187374536162223729, guid: c7ea73b1b0ffc3f4386ef0bc061ac6b2, type: 3}
+    size: {x: 0.3840118, y: 0.76118076, z: 0.38401195}
+    tris: 6408
+  - name: Sofa_01
+    prefab: {fileID: 5076590407735745700, guid: 55f83797b79f65944bc444ae6e6e76f5, type: 3}
+    size: {x: 1.5715159, y: 0.79656357, z: 0.6580631}
+    tris: 4101
+  - name: sofa_02
+    prefab: {fileID: 596576948890100183, guid: 2f52b358e51d0a646878b34d578dddc6, type: 3}
+    size: {x: 1.8072225, y: 0.7095441, z: 0.8178005}
+    tris: 2728
+  - name: sofa_03
+    prefab: {fileID: 3833824852317403550, guid: 7f36846cb9c89754c80497c91e95c06b, type: 3}
+    size: {x: 2.7312605, y: 1.1183474, z: 0.9251676}
+    tris: 8004
+  - name: spray_paint_bottles
+    prefab: {fileID: 2998490701962561997, guid: d11608920a8179949a312a6f01609e5a, type: 3}
+    size: {x: 0.15817416, y: 0.22864777, z: 0.06565164}
+    tris: 5040
+  - name: standing_chalkboard_01
+    prefab: {fileID: 3998098586818354931, guid: 9882a8a63f864c44a9b87bef1afdaf12, type: 3}
+    size: {x: 0.9195874, y: 1.5090933, z: 0.7587654}
+    tris: 1988
+  - name: standing_picture_frame_01
+    prefab: {fileID: 5995512718484261329, guid: 25f5238d15379624ca4da8f22b2f9dc6, type: 3}
+    size: {x: 0.20081052, y: 0.24966876, z: 0.100287564}
+    tris: 1634
+  - name: stationery_supplies
+    prefab: {fileID: 2000131857955537638, guid: 093dd7046b8b0e24d902102336c73056, type: 3}
+    size: {x: 0.30186632, y: 0.1643505, z: 0.083664805}
+    tris: 4412
+  - name: steel_frame_shelves_01
+    prefab: {fileID: 6107270732448716973, guid: bf2f46c214493a349984eff8c2eb8965, type: 3}
+    size: {x: 1.0974969, y: 2.1405833, z: 0.5022}
+    tris: 4348
+  - name: steel_frame_shelves_03
+    prefab: {fileID: 2373440064983963517, guid: e246803ae9c3bc043acdb3c20e4f770d, type: 3}
+    size: {x: 2.3511875, y: 2.3119435, z: 0.7213184}
+    tris: 8396
+  - name: tea_set_01
+    prefab: {fileID: 4334484119213549018, guid: 8e707c93954892d4296fe9a2d58cfaf8, type: 3}
+    size: {x: 0.9184874, y: 0.1649994, z: 0.4838835}
+    tris: 40296
+  - name: Television_01
+    prefab: {fileID: 4819219941768965781, guid: 37198e26d0fbef0488554e80a5fde24b, type: 3}
+    size: {x: 0.60002303, y: 0.45687205, z: 0.47083378}
+    tris: 1918
+  - name: television_02
+    prefab: {fileID: 6148889828585665070, guid: 29899160612eacd438b7ea691b0ebd32, type: 3}
+    size: {x: 0.39976704, y: 0.41143346, z: 0.35021263}
+    tris: 2310
+  - name: throw_pillows_01
+    prefab: {fileID: 1459126316249664855, guid: 6bbe584d99a0b5740b82b316a84036f6, type: 3}
+    size: {x: 1.0215977, y: 0.45018286, z: 0.6275258}
+    tris: 6362
+  - name: trashbag
+    prefab: {fileID: 3725341764179985783, guid: 063cb2ffb22040d41b75decf421faf1f, type: 3}
+    size: {x: 0.5280957, y: 0.57502514, z: 0.46291882}
+    tris: 4482
+  - name: Ukulele_01
+    prefab: {fileID: 8750688527699755566, guid: b205331d4defa7e45b377eaac9d8c947, type: 3}
+    size: {x: 0.17787987, y: 0.5269814, z: 0.050781082}
+    tris: 8912
+  - name: utility_box_01
+    prefab: {fileID: 4376332973416506950, guid: e80aa0bd2ed61b344a15ccd3b16937d8, type: 3}
+    size: {x: 0.5200423, y: 1.1203756, z: 0.4320423}
+    tris: 4404
+  - name: vintage_day_bed
+    prefab: {fileID: 3525556171158855179, guid: 0db852ba762da864989f735f19a93908, type: 3}
+    size: {x: 1.9726197, y: 1.1274114, z: 0.85484093}
+    tris: 2715
+  - name: vintage_grandfather_clock_01
+    prefab: {fileID: 76408608274028644, guid: 6e3fc4072e1e6fe498a92365226c87a1, type: 3}
+    size: {x: 0.6257011, y: 2.1906686, z: 0.42669326}
+    tris: 8582
+  - name: vintage_microwave
+    prefab: {fileID: 4158058751527229451, guid: e38edc10280fa784baf13d4de827c493, type: 3}
+    size: {x: 1.0737447, y: 0.5258597, z: 0.7455889}
+    tris: 8120
+  - name: vintage_suitcase
+    prefab: {fileID: 4919180603302484577, guid: b5ba1015ccc4f3d4097c1775ac084e1f, type: 3}
+    size: {x: 1.6082101, y: 0.56792176, z: 0.2392026}
+    tris: 16474
+  - name: wall_clock
+    prefab: {fileID: 6202530455811734492, guid: 9cc88e07e32039a4d92aa68bffd229bc, type: 3}
+    size: {x: 0.32050076, y: 0.32050082, z: 0.04723292}
+    tris: 3658
+  - name: WetFloorSign_01
+    prefab: {fileID: 8137129040487117446, guid: 5b4e9a184e7a08e4f8587e8456e3ed8b, type: 3}
+    size: {x: 0.3000792, y: 0.6295683, z: 0.35853368}
+    tris: 228
+  - name: wicker_basket_02
+    prefab: {fileID: 3529293971505346576, guid: 88fd5ad990ea5e041a9a0162e163482f, type: 3}
+    size: {x: 0.37467524, y: 0.21816176, z: 0.27068204}
+    tris: 17850
+  - name: wooden_crate_02
+    prefab: {fileID: 7741767805541977, guid: 092c4a34b8251834ab04fe312f855536, type: 3}
+    size: {x: 1.1663613, y: 0.46398818, z: 0.5291366}
+    tris: 5176
+  - name: wooden_display_shelves_01
+    prefab: {fileID: 8799817388528993126, guid: 43a82e13a28aacf4cb46e8c3026f32bc, type: 3}
+    size: {x: 1.077825, y: 1.5562476, z: 0.3715738}
+    tris: 3174
+  - name: wooden_picnic_table
+    prefab: {fileID: 443451413381934847, guid: 8afb072134ce4d24582fdf86b5313f5a, type: 3}
+    size: {x: 2.2410681, y: 0.74607956, z: 3.022422}
+    tris: 10210
+  - name: WoodenTable_01
+    prefab: {fileID: 4702846186144129452, guid: ee62f71070195f44ca89ff7efd375645, type: 3}
+    size: {x: 1.7997029, y: 0.5489042, z: 0.65722954}
+    tris: 952
+  - name: WoodenTable_02
+    prefab: {fileID: 1827329498288746588, guid: 37bd7837e47b2de4cb04bd91d5f9d50d, type: 3}
+    size: {x: 0.30069378, y: 0.41767436, z: 0.30069384}
+    tris: 1514
+  - name: WoodenTable_03
+    prefab: {fileID: 481891600537743968, guid: 297c484f67459c14fbd229ea55d92afc, type: 3}
+    size: {x: 1.3268986, y: 0.83012736, z: 0.5617551}
+    tris: 2298
+  - name: s_Sign_NoParking
+    prefab: {fileID: 2628623191781983619, guid: 6d7b6f0d8a4c4f74688cd32cbe6b28f9, type: 3}
+    size: {x: 0.02690372, y: 0.53885436, z: 0.13941346}
+    tris: 244
+  - name: s_Sign_Stop
+    prefab: {fileID: 986979772407064520, guid: f61b9020467b8804b8a56f8ed43341b5, type: 3}
+    size: {x: 0.023289753, y: 0.5377277, z: 0.13844399}
+    tris: 300
+  - name: s_Streetlight_Double
+    prefab: {fileID: 8787130584415249029, guid: 6e2dadea8e8bef94e989794876a845c7, type: 3}
+    size: {x: 0.13174956, y: 1.100312, z: 0.3157711}
+    tris: 2486
+  - name: s_Streetlight_Single
+    prefab: {fileID: 6538233389660223980, guid: 25c9b1bb4ed57ce459f8e1f512bf0aee, type: 3}
+    size: {x: 0.13174646, y: 1.0904164, z: 0.13174658}
+    tris: 1028
+  - name: s_TrafficLight
+    prefab: {fileID: 3192075001622141469, guid: e775a413c8082fa439160ed180ef928e, type: 3}
+    size: {x: 0.12300514, y: 0.87092716, z: 0.08964523}
+    tris: 352
+  - name: s_TrafficLight_2
+    prefab: {fileID: 4430872323263724784, guid: b345b604da5204342ba378b8a1020314, type: 3}
+    size: {x: 0.1230301, y: 1.1339555, z: 0.67081964}
+    tris: 398
+  - name: Birch_1
+    prefab: {fileID: 687267994784507016, guid: fef5593e7f35fe44d9b89c181417ce50, type: 3}
+    size: {x: 4.893742, y: 9.476794, z: 4.4624977}
+    tris: 2308
+  - name: Birch_4
+    prefab: {fileID: 597758921144015491, guid: aacc4fdae6a09684a87ec4fa16a11f87, type: 3}
+    size: {x: 5.172186, y: 9.992821, z: 4.5022416}
+    tris: 1516
+  - name: Pine_2
+    prefab: {fileID: 8706156198735040978, guid: b7707d916201896459854337c1d244c9, type: 3}
+    size: {x: 6.6129274, y: 8.344154, z: 6.785066}
+    tris: 608
+  - name: Tree_1
+    prefab: {fileID: 2777895523245730750, guid: fab4e49f549e60f4081b9efb65421c32, type: 3}
+    size: {x: 4.1382127, y: 5.5444965, z: 4.130582}
+    tris: 804
+  - name: Tree_3
+    prefab: {fileID: 6683857353828145144, guid: 47b36c2dca4a517408b4cbf8708c5ab8, type: 3}
+    size: {x: 5.782052, y: 5.7233133, z: 5.1712127}
+    tris: 2088
+  - name: Tree_5
+    prefab: {fileID: 2537592573842667152, guid: 50da3712b8d52894fa2650befe844d3a, type: 3}
+    size: {x: 6.737002, y: 6.359805, z: 4.984993}
+    tris: 1856
+  - name: Tree_8
+    prefab: {fileID: 4793440615347482751, guid: 1a6b1dcc3399c1c4686ed52d10168324, type: 3}
+    size: {x: 6.9446793, y: 5.5195856, z: 4.3938127}
+    tris: 1464
+  mats:
+  - name: x_brick1
+    mat: {fileID: 2100000, guid: 4f1319ce684a15848b99006d728bd7df, type: 2}
+  - name: x_brick2
+    mat: {fileID: 2100000, guid: 08b02c330b7c3a843811b87cdf4269c4, type: 2}
+  - name: x_brick3
+    mat: {fileID: 2100000, guid: a4cf62e124627e44f80c05e9b51ea823, type: 2}
+  - name: x_brick4
+    mat: {fileID: 2100000, guid: d981818fc8775cb478713fbff42f2886, type: 2}
+  - name: x_plaster1
+    mat: {fileID: 2100000, guid: fbcb4bc5b0271a94c91199c49438a204, type: 2}
+  - name: x_plaster2
+    mat: {fileID: 2100000, guid: 9f07dc49062c71143aceef2e637b3e17, type: 2}
+  - name: x_stone
+    mat: {fileID: 2100000, guid: 8f617746eea8e77429e37639877add8e, type: 2}
+  - name: x_conc
+    mat: {fileID: 2100000, guid: 4c46942e9611ab941a7c302fdf0c4c04, type: 2}
+  - name: x_tile
+    mat: {fileID: 2100000, guid: 62af5ee3a53d35e419fa08e510cead75, type: 2}
+  - name: x_facade
+    mat: {fileID: 2100000, guid: 333ee1b1591ed1b4aaeded339bf889dc, type: 2}
+  - name: asphalt
+    mat: {fileID: 2100000, guid: f62b5aac390895541bd37401fcc4be9d, type: 2}
+  - name: sidewalk
+    mat: {fileID: 2100000, guid: 3432eb0c75234ae46bd28961bb2339aa, type: 2}
+  - name: plaza
+    mat: {fileID: 2100000, guid: 7e37f9791362bc243b22be2b2b19725c, type: 2}
+  - name: curb
+    mat: {fileID: 2100000, guid: b9624eee540951d43bd7c3a26a74ac74, type: 2}
+  - name: grass
+    mat: {fileID: 2100000, guid: 14a0b41d7a9619a4b86b5c30c05dd16c, type: 2}
+  - name: roof
+    mat: {fileID: 2100000, guid: b3141797ae7ac9043af5b64129e1eba6, type: 2}
+  - name: paint
+    mat: {fileID: 2100000, guid: 99bebec281a68414991d0925ff2ce0a6, type: 2}
+  - name: paintY
+    mat: {fileID: 2100000, guid: a43da89431cc8d345b32c7be51460a55, type: 2}
+  - name: xwhite
+    mat: {fileID: 2100000, guid: bc24cc72c2a079643a22ac5f8d398acf, type: 2}
+  - name: xmetal
+    mat: {fileID: 2100000, guid: 700f21528c5bfe44da18cc671c5b5c6c, type: 2}
+  - name: xwood
+    mat: {fileID: 2100000, guid: eba232ef35b227546bd2311a06a7dd52, type: 2}
+  - name: xemis
+    mat: {fileID: 2100000, guid: 3cfab64425e4522459e071407ebf5078, type: 2}
+  - name: xtrunk
+    mat: {fileID: 2100000, guid: e44370ec2f9cb884581d54e3e7f10990, type: 2}
+  - name: water
+    mat: {fileID: 2100000, guid: affa1fac101256c4c8fbe1e22769064c, type: 2}
+  - name: sign
+    mat: {fileID: 2100000, guid: 4b71fecea3d10724d989b494b9336df3, type: 2}
+  - name: sky_tower
+    mat: {fileID: 2100000, guid: 2601505b84fba16459bc8b1ac8ce0839, type: 2}
+  - name: i_wood
+    mat: {fileID: 2100000, guid: dc6f59a2d8481b14c9e765d5b2771c50, type: 2}
+  - name: i_lam
+    mat: {fileID: 2100000, guid: d6161c6cfc894654f851c7a89800d0bd, type: 2}
+  - name: i_herr
+    mat: {fileID: 2100000, guid: 6a9ef98accd73c14698810557d5d437b, type: 2}
+  - name: i_diag
+    mat: {fileID: 2100000, guid: 8fa8e368e4d986741894c14e16fb04a4, type: 2}
+  - name: i_marble
+    mat: {fileID: 2100000, guid: 3e93b5e3940c5164b8ec63cb34ff4a8e, type: 2}
+  - name: i_tile
+    mat: {fileID: 2100000, guid: fb3a4dc935281d24c9a2480a1eefdb44, type: 2}
+  - name: i_white
+    mat: {fileID: 2100000, guid: 7628edd8b255bfd4a98339238f379d96, type: 2}
+  - name: i_granite
+    mat: {fileID: 2100000, guid: 912304b1bb5695e4fb55e5b301a053e9, type: 2}
+  - name: i_carpet
+    mat: {fileID: 2100000, guid: ea1d2bc76a0b5b24f9c32524c33343a5, type: 2}
+  - name: i_conc
+    mat: {fileID: 2100000, guid: 1bbb551e8130b7b42be2df8ca6674434, type: 2}
+  - name: i_check
+    mat: {fileID: 2100000, guid: 954a84f1c071a294dbcbf98f845897b9, type: 2}
+  - name: i_plaster
+    mat: {fileID: 2100000, guid: 4727dac4a8d394e479021e7de982e9e2, type: 2}
+  - name: i_paint
+    mat: {fileID: 2100000, guid: a6be4868e5f8e6c47adfac2098dc2f2b, type: 2}
+  - name: i_brick
+    mat: {fileID: 2100000, guid: 718b305486335634cbdb3783772db1cf, type: 2}
+  - name: i_wbrick
+    mat: {fileID: 2100000, guid: 5c4414afc5c01594cb0b49e96402b39a, type: 2}
+  - name: i_ctile
+    mat: {fileID: 2100000, guid: b6b32ee452f83504693be3cfe6880118, type: 2}
+  - name: i_oak
+    mat: {fileID: 2100000, guid: 670917b9e0f37e842ba5fa09efff8336, type: 2}
+  - name: i_walnut
+    mat: {fileID: 2100000, guid: d8ca2bd9290a28646815a9618bafc4e2, type: 2}
+  - name: i_dark
+    mat: {fileID: 2100000, guid: 89b6d5d1f539f7e4c8da08bac709dcee, type: 2}
+  - name: i_grain
+    mat: {fileID: 2100000, guid: 0964712eb781f32408c5c6b2edc86d85, type: 2}
+  - name: i_gloss
+    mat: {fileID: 2100000, guid: a83c9d20e0abab243a411bf03d2bc8a5, type: 2}
+  - name: i_metal
+    mat: {fileID: 2100000, guid: c0a30299cfb10ba43a96a889e1cd978c, type: 2}
+  - name: i_leather
+    mat: {fileID: 2100000, guid: 28744fc8ff65ad542b6015b33dcadb00, type: 2}
+  - name: i_fabric
+    mat: {fileID: 2100000, guid: 4fa27d5cc3ca40741b813b769f139f14, type: 2}
+  - name: i_rug
+    mat: {fileID: 2100000, guid: 8437721398774514d9474ddfb6b9d519, type: 2}
+  - name: i_emis
+    mat: {fileID: 2100000, guid: 05dadc892672fdf46b58ca4be33d1006, type: 2}
+  - name: i_screen
+    mat: {fileID: 2100000, guid: 735df4b7dc3e54842b63a394a5890e16, type: 2}
+  - name: i_books
+    mat: {fileID: 2100000, guid: 68561d9aa8783ec4ab84741ab733c4c9, type: 2}
+  - name: i_goods
+    mat: {fileID: 2100000, guid: 191e8f1e14038924eb464d22b6cdbc7c, type: 2}
+  - name: i_art
+    mat: {fileID: 2100000, guid: d93a8f6b94a59c5498dcca771ca7155c, type: 2}
+  - name: i_menu
+    mat: {fileID: 2100000, guid: c43d1ef5aebb8bb4bb4f07f5db4e19e2, type: 2}
+  - name: i_signs
+    mat: {fileID: 2100000, guid: 495b7d1040d1c404a9a4ce221f29edd4, type: 2}
+  - name: window
+    mat: {fileID: 2100000, guid: e9ecc19b04d85d84b950de34a15f7cd3, type: 2}
+  - name: shopwin
+    mat: {fileID: 2100000, guid: a08713bf15633f74fbc9037ae7b407a0, type: 2}
+  - name: tower
+    mat: {fileID: 2100000, guid: 227224ef6d09fd545882c9971eea01e0, type: 2}
+  - name: car0
+    mat: {fileID: 2100000, guid: 7b1e873ed5ddabf48b9d471c345bd589, type: 2}
+  - name: car1
+    mat: {fileID: 2100000, guid: a2b1220700356324aa7cdf084b23581a, type: 2}
+  - name: car2
+    mat: {fileID: 2100000, guid: 4386049f559f0f7459c60bc371876fd9, type: 2}
+  - name: car3
+    mat: {fileID: 2100000, guid: 6c2fc13c631a10c4ca46f3c84b2b060d, type: 2}
+  - name: car4
+    mat: {fileID: 2100000, guid: 7a748c20a1a33aa4aab86c6b8760ce37, type: 2}
+  - name: car5
+    mat: {fileID: 2100000, guid: 3f5c3f3f7560d6f40b2cf20c3a86200b, type: 2}
+  - name: car6
+    mat: {fileID: 2100000, guid: 2ad77352933b33142be156b56d1e5251, type: 2}
+  - name: car7
+    mat: {fileID: 2100000, guid: 4eb851e158e6c3a4f8991cdc6533c7d6, type: 2}
+  - name: ped0
+    mat: {fileID: 2100000, guid: 2072f47d74bd02547a468201ab25e744, type: 2}
+  - name: pedi0
+    mat: {fileID: 2100000, guid: 094343e4494055541ad08a8a3bf80246, type: 2}
+  - name: ped1
+    mat: {fileID: 2100000, guid: 995caa9134a357c49973022c5766e283, type: 2}
+  - name: pedi1
+    mat: {fileID: 2100000, guid: 35e807930b9c5214fb37bd18d364d7a3, type: 2}
+  - name: ped2
+    mat: {fileID: 2100000, guid: 3aafdd63422654a40bdfcf90dca10c40, type: 2}
+  - name: pedi2
+    mat: {fileID: 2100000, guid: 823b5643af6d1be48a5e236491af8eef, type: 2}
+  - name: ped3
+    mat: {fileID: 2100000, guid: 5d5773b6571b67c41b020c014609821a, type: 2}
+  - name: pedi3
+    mat: {fileID: 2100000, guid: 08a210d14e904f04ea007618ac3cce02, type: 2}
+  - name: ped4
+    mat: {fileID: 2100000, guid: ffc6459379b0fc342b1d91d42ec6f34d, type: 2}
+  - name: pedi4
+    mat: {fileID: 2100000, guid: 4c26b886033e3f942b8bac8b011c0780, type: 2}
+  - name: ped5
+    mat: {fileID: 2100000, guid: 489f6f6868f7804408de11ff62b4d1c5, type: 2}
+  - name: pedi5
+    mat: {fileID: 2100000, guid: c400c1c4912da9f4f9755fc8e5937b16, type: 2}
+  - name: ped6
+    mat: {fileID: 2100000, guid: d7b6a00955089304db8dfda8b66e0986, type: 2}
+  - name: pedi6
+    mat: {fileID: 2100000, guid: a939bed57de2b884eb0921560a83bb63, type: 2}
+  - name: ped7
+    mat: {fileID: 2100000, guid: a6b1bab1faf1cb04e92329b9fc028dc1, type: 2}
+  - name: pedi7
+    mat: {fileID: 2100000, guid: bb7d27e644ab9084ab5b16787b6c77bc, type: 2}
+  - name: ped8
+    mat: {fileID: 2100000, guid: f7b2e3d5fb285a24888110bc32617aa1, type: 2}
+  - name: pedi8
+    mat: {fileID: 2100000, guid: 6bea49edd7f4182489ce7a2a328bb70f, type: 2}
+  - name: ped9
+    mat: {fileID: 2100000, guid: cf9b5a6d4fe24184e98d857cdf4a42d5, type: 2}
+  - name: pedi9
+    mat: {fileID: 2100000, guid: 288d075fdbf305549903bf6883e4830f, type: 2}
+  - name: ped10
+    mat: {fileID: 2100000, guid: db2897b01fc436244bac74d493e959a6, type: 2}
+  - name: pedi10
+    mat: {fileID: 2100000, guid: fd1749a1789be6f40ad8bb4a6f3c8d22, type: 2}
+  - name: ped11
+    mat: {fileID: 2100000, guid: 78391613208f0f047b12f350565610d7, type: 2}
+  - name: pedi11
+    mat: {fileID: 2100000, guid: 28b965452a5d685459d82f854b13f106, type: 2}
+  - name: glass
+    mat: {fileID: 2100000, guid: ba40e295d6091d247a9fb036d28cff7e, type: 2}
+  - name: blob
+    mat: {fileID: 2100000, guid: 95bc4febf3e389a448c445809a607fc1, type: 2}
+  - name: sky
+    mat: {fileID: 2100000, guid: 1d3b5582b4aec9043b57d895b8f3c08a, type: 2}
+  clips:
+  - {fileID: 8300000, guid: 53faff3b92816a841aa7ea4bac9883fa, type: 3}
+  - {fileID: 8300000, guid: 2a11731e38e72424c86bcf745d42eea8, type: 3}
+  - {fileID: 8300000, guid: d61d819a8593db34e95b32d6bca5424c, type: 3}
+  - {fileID: 8300000, guid: 422bd14f787521e4da8d45b6239a442a, type: 3}
+  - {fileID: 8300000, guid: 794b936fc757368419351a5707e6eadc, type: 3}
+  - {fileID: 8300000, guid: 6ad8d5d22dc16764c80741956db26ae1, type: 3}
+  - {fileID: 8300000, guid: daa2a930024048e4fa75b66cd12e7f8e, type: 3}
+  - {fileID: 8300000, guid: 2c57e1908a3609348b813b14e2aa32d8, type: 3}
+  - {fileID: 8300000, guid: 43a7cacf1f18d254f8ef67f26d3913b0, type: 3}
+  - {fileID: 8300000, guid: 14a105d3d876f56439fda79e90972542, type: 3}
+  - {fileID: 8300000, guid: 8a703ac23d397b34a864cb877799c81e, type: 3}
+  - {fileID: 8300000, guid: d5d8b4e692126ed429d2a557404c644e, type: 3}
+  - {fileID: 8300000, guid: e1212c5b71e7f7c49a654f7aa8bc3b9d, type: 3}
+  - {fileID: 8300000, guid: 4e8a9c92eeb9c34429901c4927aac96c, type: 3}
+  - {fileID: 8300000, guid: 5517c174bae2ee640870898547b2dc26, type: 3}
+  - {fileID: 8300000, guid: fa109896d99294349bc7b7738d22ffa5, type: 3}
+  - {fileID: 8300000, guid: 7cf9ef1481089b5449bf4606e47891a6, type: 3}
+  - {fileID: 8300000, guid: 80666ff7572bb2c4a9e10d4b3edd199a, type: 3}
+  - {fileID: 8300000, guid: 0d91ca72fcc28324c8efb2c7fca685c4, type: 3}
+  - {fileID: 8300000, guid: 1b9bdb3c038bc504998e59a88ae05d8c, type: 3}
+  - {fileID: 8300000, guid: 7aa2367060d1b294cb184b61d481f278, type: 3}
+  - {fileID: 8300000, guid: 9b2fef9bf361c4a4791655bf7b0f7c31, type: 3}
+  - {fileID: 8300000, guid: 18d393db00ea6de40acf1a6a96abba34, type: 3}
+  - {fileID: 8300000, guid: 85fc4feafa27c6547a8c839a71045cbf, type: 3}
+  - {fileID: 8300000, guid: 3bea3fceb6ca0ca41b237214caae18cf, type: 3}
+  - {fileID: 8300000, guid: 8e852fcfba92c8c41ba13f3db748bb9c, type: 3}
+  - {fileID: 8300000, guid: 778d618785b8eba48b64667b327d7166, type: 3}
+  - {fileID: 8300000, guid: 2d79f2325cb5d924480aa92206bba1be, type: 3}
+  - {fileID: 8300000, guid: 12f04bdcb8cf90943bfe3e1dfa26f6c2, type: 3}
+  people:
+  - {fileID: 2984149013193437709, guid: af152a77ba6682049bc3d744fd1f6583, type: 3}
+  - {fileID: 4620517675573834952, guid: ebe6147a5e3915f40a30e705d18fd149, type: 3}
+  peopleAnim: {fileID: 9100000, guid: 52151f067602be640bb41402eb0d74b2, type: 2}
+  uiFont: {fileID: 12800000, guid: 908a7e43df82e994b8de36fa7b0ec81c, type: 3}
+  titleFont: {fileID: 12800000, guid: 79c8518d97394da4190294eca758d3d8, type: 3}
