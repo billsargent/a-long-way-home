@@ -33,7 +33,7 @@ public class Jobs : MonoBehaviour {
     public void Stop(string why){ bool was=active>=0; StopAllCoroutines(); if(Drivable.Current) Drivable.Current.Turret(false,default); foreach(var g in temp) if(g) Destroy(g); temp.Clear(); active=pending=-1; target=null; visiting=null; timer=-1; objective=detail=""; if(was&&why!=null) GameUI.I.Toast(shift>0?$"{why}  You made ${shift:N0}.":why); shift=0; }
     public bool Busy=>active>=0;
     GameObject Keep(GameObject g){ temp.RemoveAll(x=>!x); temp.Add(g); return g; }
-    void Earn(int n){ shift+=n; Save.Earn(n); }
+    void Earn(int n){ n+=Mathf.RoundToInt(n*Save.D.rest*.01f); shift+=n; Save.Earn(n); }
     void Done(int k){ int l=Level(k); Save.D.done[k]++; Save.Write(); promo=Level(k)>l?$"  You are now rated {Rank(k)}: pay up 10%.":""; } string promo="";
     void Say(string s){ GameUI.I.Toast(s+promo); promo=""; }
     bool InVeh=>active<0||All[active].need==null||(Drivable.Current&&Drivable.Current.label==All[active].need);
