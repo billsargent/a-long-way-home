@@ -3,7 +3,7 @@ using System; using System.Collections.Generic; using System.IO; using System.Li
 public static class ActorBuilder {
     static Func<Material,string,Material> save; static Shader lit;
     public static void Build(Catalog c,Func<Material,string,Material> s){ save=s; lit=Shader.Find("City/Lit"); People(c); Cars(c); c.uiFont=AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Poppins-Medium.ttf"); c.titleFont=AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Pacifico-Regular.ttf"); }
-    static Material Mat(string name,Texture t,bool indoor,bool clip,float spec){ var m=new Material(lit); if(t) m.SetTexture("_BaseMap",t); m.SetFloat("_Spec",spec); m.SetFloat("_Smoothness",.3f); m.SetFloat("_Indoor",indoor?1:0); if(clip){ m.EnableKeyword("_ALPHATEST_ON"); m.SetFloat("_AlphaTest",1); m.SetFloat("_Cull",0); m.SetFloat("_Cutoff",.35f); m.renderQueue=2450; } m.enableInstancing=true; return save(m,name); }
+    static Material Mat(string name,Texture t,bool indoor,bool clip,float spec){ var m=new Material(lit); if(t) m.SetTexture("_BaseMap",t); m.SetFloat("_Spec",spec); m.SetFloat("_Snow",0); m.SetFloat("_Smoothness",.3f); m.SetFloat("_Indoor",indoor?1:0); if(clip){ m.EnableKeyword("_ALPHATEST_ON"); m.SetFloat("_AlphaTest",1); m.SetFloat("_Cull",0); m.SetFloat("_Cutoff",.35f); m.renderQueue=2450; } m.enableInstancing=true; return save(m,name); }
     static void People(Catalog c){
         c.people.Clear(); c.motions.Clear();
         AssetDatabase.DeleteAsset("Assets/Gen/People.controller"); var ac=AnimatorController.CreateAnimatorControllerAtPath("Assets/Gen/People.controller"); ac.AddParameter("rate",AnimatorControllerParameterType.Float); var sm=ac.layers[0].stateMachine;

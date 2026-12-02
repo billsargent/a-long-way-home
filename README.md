@@ -13,3 +13,6 @@ WASD walk, Shift jog, Space hop, E use, F drive, M map (click to travel), T skip
 ## Jobs and money
 Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance. Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
 Earnings buy things at shop counters, an apartment (look inside any apartment building), and vehicles. At home, place belongings from the phone; **X** picks them up again. Progress saves automatically.
+
+## Weather
+Clear, cloudy, rain, storm, fog and snow, changing on their own every few game hours. Press **Y** for the next kind, or pick one (or Auto) in Settings; the choice is remembered. Roads get wet and slippery, snow builds up, traffic slows down and leaves more room, and people put up umbrellas.

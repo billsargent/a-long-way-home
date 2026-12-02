@@ -8,7 +8,7 @@ public class Boot : MonoBehaviour {
         var dn=gameObject.AddComponent<DayNight>(); dn.minutesPerDay=PlayerPrefs.GetFloat("day",24); dn.Init(pg.transform,sun); dn.enabled=false;
         var ui=new GameObject("UI").AddComponent<GameUI>(); ui.Build(()=>{ started=true; }); yield return null;
         var root=new GameObject("City").transform; var city=root.gameObject.AddComponent<City>(); var gen=city.Generate(root); while(gen.MoveNext()){ ui.Progress(city.progress,city.status); yield return null; }
-        dn.enabled=true; var st=gameObject.AddComponent<Streamer>(); st.Init(pg.transform); st.onEnter=ui.Enter; gameObject.AddComponent<Home>().Init(); new GameObject("Jobs").AddComponent<Jobs>().Init(); new GameObject("Peds").AddComponent<Peds>().Init(pg.transform); new GameObject("Traffic").AddComponent<Traffic>().Init(pg.transform); gameObject.AddComponent<Ambience>().Init(); gameObject.AddComponent<Quality>();
+        gameObject.AddComponent<Weather>().Init(); dn.enabled=true; var st=gameObject.AddComponent<Streamer>(); st.Init(pg.transform); st.onEnter=ui.Enter; gameObject.AddComponent<Home>().Init(); new GameObject("Jobs").AddComponent<Jobs>().Init(); new GameObject("Peds").AddComponent<Peds>().Init(pg.transform); new GameObject("Traffic").AddComponent<Traffic>().Init(pg.transform); gameObject.AddComponent<Ambience>().Init(); gameObject.AddComponent<Quality>();
         var home=Home.I.place?Home.I.place:city.places[0]; pl.Teleport(home.transform.TransformPoint(new(-4.5f,.2f,-2.4f))); pl.Face(home.transform.eulerAngles.y+52);
         if(Home.I.place) for(int i=0;i<Save.D.cars.Count;i++) Traffic.I.Bring(i); ui.Loaded();
         // gentle orbit behind the title
