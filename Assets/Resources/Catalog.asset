@@ -898,6 +898,8 @@ MonoBehaviour:
     mat: {fileID: 2100000, guid: 4b71fecea3d10724d989b494b9336df3, type: 2}
   - name: sign2
     mat: {fileID: 2100000, guid: de372860238600c43bb26e24d2eccb8f, type: 2}
+  - name: sign3
+    mat: {fileID: 2100000, guid: 8a50f878836791d42815cf1abfa90911, type: 2}
   - name: x_siding
     mat: {fileID: 2100000, guid: 90177614ab0a40e4786c1c5c7ebac6cf, type: 2}
   - name: x_barn

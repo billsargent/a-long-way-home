@@ -1,5 +1,5 @@
-# City Walk
-A walkable city and the countryside around it: 421 enterable, furnished places, traffic, weather and a day/night cycle. Unity 6000.6, URP.
+# Long Way Home
+Two cities, Alderton and Saltmere, the countryside around them and the Coast Highway between: 807 enterable, furnished places, traffic, weather and a day/night cycle. Unity 6000.6, URP.
 
 Open `Assets/Scenes/City.unity` and press Play, or run the build in `Builds/CityWalk`.
 
@@ -8,11 +8,12 @@ WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to m
 - `City.cs` streets, blocks, building shells. Change the seed or `Kinds` to get a different city.
 - `Interiors.cs` one method per shop type. `Place.cs`, `Streamer` (in `World.cs`) load rooms as you approach.
 - `Drivable.cs` player driving, `Semi.cs` tractor and trailer models. `Traffic.cs` signals, cars, pedestrians. `World.cs` sun, sky, lights, audio. `GameUI.cs` menus, quality tiers.
+- `Highway.cs` the Coast Highway and its services, `Coast.cs` sea, beach, pier, big wheel and lighthouse, `Tram.cs` Saltmere's trams. `Subway.cs`, `SubwayBuild.cs` both subway lines.
 - `CityOuter.cs` suburbs, downtown towers, industrial blocks. `Country.cs` land, country roads and streaming; `CountryFlora.cs` trees, grass, rocks; `CountryPlaces.cs` village and farms; `CountryOutposts.cs` cabins, camp, lookout, wind farm; `Herds.cs` animals; `CountryExtras.cs` fields, co-op, cottages, hedges and undergrowth; `Farming.cs` crops and owned farms, `Machines.cs` tractors, tools and combines, `FarmUI.cs` farm screens.
 - Menu **CityWalk** in the editor: rebuild catalog, preview the city without playing, build for Windows.
 
 ## Jobs and money
-Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance, farm runs (needs a pickup), field work (uses the farmer's machines). Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
+Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance, farm runs (needs a pickup), field work (uses the farmer's machines), tram driver (in Saltmere). Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
 Earnings buy things at shop counters, a home, and vehicles. Progress saves automatically.
 
 ## Your own apartment
@@ -23,10 +24,18 @@ Rent or buy from the board inside any of the eight apartment buildings. Rent is 
 Clear, cloudy, rain, storm, fog and snow, changing on their own every few game hours. Press **Y** for the next kind, or pick one (or Auto) in Settings; the choice is remembered. Roads get wet and slippery, snow builds up, traffic slows down and leaves more room, and people put up umbrellas.
 
 ## Subway
-Six stations on a loop under the city, marked by SUBWAY signs and on the map (**M**). A ride costs $2 at the fare gates. Inner loop trains run clockwise and outer loop trains run anticlockwise, about 70 seconds apart; each station entrance serves one direction. Walk on board, move between cars or sit down, and get off at any stop.
+Two lines under Alderton, fourteen stations, marked by SUBWAY signs and on the map (**M**). The **City line** loops the centre; the **Ring line** loops the outer districts, and the two meet at City Park / Park West and Market Plaza / Plaza East, joined by walkways. A ride costs $2 at the fare gates, and the ticket covers a change of line for ten minutes. Walk on board, move between cars or sit down, and get off at any stop.
+
+## Coast Highway
+Leaves the east side of Alderton, crosses over Orchard Lane and runs through the mountains to Saltmere: four lanes, about a mile and a half. Vehicles go faster on it. Summit Pass Services has fuel, food and the only gap to turn round.
+
+## Saltmere and its trams
+The second city is on the sea, with its own streets, shops and houses, a beach, a pier with a big wheel ($5) and the lighthouse at Gull Point. Jobs use whichever city you are in.
+
+A tram loop of eight stops circles the centre. **E** at a stop boards a waiting tram ($2), **E** gets off. **F** takes the controls: **W** go, **S** brake, **Space** brake hard, **H** bell, **C** view, **F** leave the cab once stopped. Trams stop for people and cars, and drive themselves when nobody takes them. Tram driver on the phone pays per passenger, more for stopping square and on time.
 
 ## City and country
-The city is 8 by 8 blocks: the old core, downtown towers to the north, suburbs at the edges and industrial blocks. Four roads lead out to a ring road through forests, farmland and foothills:
+Alderton is 8 by 8 blocks: the old core, downtown towers to the north, suburbs at the edges and industrial blocks. Four roads lead out to a ring road through forests, farmland and foothills:
 
 - **Maple Hollow**, a village with shops, a chapel and houses, on the East Road.
 - Six farms with barns you can walk into, big fields and animals. Every farm can be bought.
