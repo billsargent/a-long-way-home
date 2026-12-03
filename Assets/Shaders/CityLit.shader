@@ -72,7 +72,7 @@ Shader "City/Lit"
                 half3 bt=cross(n,i.t.xyz)*i.t.w;
                 n=normalize(tn.x*i.t.xyz+tn.y*bt+tn.z*n);
                 #endif
-                half3 v=GetWorldSpaceNormalizeViewDir(i.wp); half ug=saturate(-i.wp.y*.8-.05); half indoor=max(_Indoor,ug);
+                half3 v=GetWorldSpaceNormalizeViewDir(i.wp); half ug=(saturate(-i.wp.y*.8-.05)*step(max(min(abs(i.wp.x),abs(i.wp.x-2808)),abs(i.wp.z)),324)); half indoor=max(_Indoor,ug);
                 half smo=_Smoothness; half lum=dot(b.rgb,half3(.3,.6,.1)); half spec=_Spec*(0.4+lum); half wet=0,pud=0;
                 bool hard=_Spec>.03;
                 if(_CityWet>.01&&indoor<.5){

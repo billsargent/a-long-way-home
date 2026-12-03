@@ -10,6 +10,7 @@ WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to m
 - `Drivable.cs` player driving, `Semi.cs` tractor and trailer models. `Traffic.cs` signals, cars, pedestrians. `World.cs` sun, sky, lights, audio. `GameUI.cs` menus, quality tiers.
 - `Highway.cs` the Coast Highway and its services, `Coast.cs` sea, beach, pier, big wheel and lighthouse, `Tram.cs` Saltmere's trams. `Subway.cs`, `SubwayBuild.cs` both subway lines.
 - `CityOuter.cs` suburbs, downtown towers, industrial blocks. `Country.cs` land, country roads and streaming; `CountryFlora.cs` trees, grass, rocks; `CountryPlaces.cs` village and farms; `CountryOutposts.cs` cabins, camp, lookout, wind farm; `Herds.cs` animals; `CountryExtras.cs` fields, co-op, cottages, hedges and undergrowth; `Farming.cs` crops and owned farms, `Machines.cs` tractors, tools and combines, `FarmUI.cs` farm screens.
+- `Harbor.cs` harbor and the land around Saltmere, `Ship.cs` and `ShipDecks.cs` the cruise ship, `Airport.cs`, `Plane.cs` aircraft and flying.
 - Menu **CityWalk** in the editor: rebuild catalog, preview the city without playing, build for Windows.
 
 ## Jobs and money
@@ -33,6 +34,12 @@ Leaves the east side of Alderton, crosses over Orchard Lane and runs through the
 The second city is on the sea, with its own streets, shops and houses, a beach, a pier with a big wheel ($5) and the lighthouse at Gull Point. Jobs use whichever city you are in.
 
 A tram loop of eight stops circles the centre. **E** at a stop boards a waiting tram ($2), **E** gets off. **F** takes the controls: **W** go, **S** brake, **Space** brake hard, **H** bell, **C** view, **F** leave the cab once stopped. Trams stop for people and cars, and drive themselves when nobody takes them. Tram driver on the phone pays per passenger, more for stopping square and on time.
+
+## Harbor and cruise ship
+Saltmere's harbor has a palm promenade, a container yard, a marina and the **MS Wanderlight**, 270 m long, at the cruise terminal. Walk up the gangway and explore all ten decks: engine room and crew quarters, atrium, dining room, casino, shops, cafe, pub, theatre, nightclub, library, arcade, several hundred furnished cabins with balconies, lido pool, buffet, gym, spa, water slide, mini golf, sports court, sky lounge and bridge. Use the stairs or the lifts. Rooms are built as you get near.
+
+## Saltmere Airfield
+South of Saltmere on Airport Road. Walk up to any trainer, biplane, jet or airliner and press **F**. **Shift** / **Ctrl** throttle, **S** pull up, **W** push down, **A** **D** roll, **Q** **E** rudder, **Space** brakes, **C** view, **F** gets out once stopped. Fly anywhere, over both cities, and land on the runway or any flat ground. A crash puts the aircraft back on its stand.
 
 ## City and country
 Alderton is 8 by 8 blocks: the old core, downtown towers to the north, suburbs at the edges and industrial blocks. Four roads lead out to a ring road through forests, farmland and foothills:
