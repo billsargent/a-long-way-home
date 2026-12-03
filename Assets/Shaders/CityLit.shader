@@ -12,6 +12,7 @@ Shader "City/Lit"
         _Indoor("Indoor",Range(0,1))=0
         _Cutoff("Cutoff",Range(0,1))=0.4
         _Wind("Wind",Float)=0
+        _Snow("Snow cover",Float)=1
         _Paint("Car paint mask in alpha",Float)=0
         _PaintColor("Paint",Color)=(1,1,1,1)
         [Enum(UnityEngine.Rendering.CullMode)]_Cull("Cull",Float)=2
@@ -25,10 +26,11 @@ Shader "City/Lit"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
         CBUFFER_START(UnityPerMaterial)
-        float4 _BaseMap_ST; half4 _BaseColor; half4 _PaintColor; half _Paint,_Smoothness,_Spec,_Refl,_Emission,_NightEmission,_Indoor,_Cutoff,_Wind,_Cull,_UseNormal,_AlphaTest;
+        float4 _BaseMap_ST; half4 _BaseColor; half4 _PaintColor; half _Paint,_Smoothness,_Spec,_Refl,_Emission,_NightEmission,_Indoor,_Cutoff,_Wind,_Snow,_Cull,_UseNormal,_AlphaTest;
         CBUFFER_END
+        float _CityWind;
         float3 Windy(float3 wp, float3 os){
-            float k=_Wind*saturate(os.y*0.25);
+            float k=_Wind*saturate(os.y*0.25)*max(1,_CityWind*.6);
             wp.xz += k*0.12*float2(sin(_Time.y*1.3+wp.x*0.6+wp.y),cos(_Time.y*1.1+wp.z*0.7+wp.y));
             return wp;
         }
@@ -64,16 +66,30 @@ Shader "City/Lit"
                 clip(b.a*_BaseColor.a-_Cutoff);
                 #endif
                 half3 alb=b.rgb*_BaseColor.rgb*i.c.rgb; alb*=lerp(half3(1,1,1),_PaintColor.rgb,b.a*_Paint);
-                half3 n=SafeNormalize(i.n); if(!front) n=-n;
+                half3 n=SafeNormalize(i.n); if(!front) n=-n; half3 gn=n;
                 #ifdef _NORMALMAP
                 half3 tn=UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap,sampler_BumpMap,i.uv));
                 half3 bt=cross(n,i.t.xyz)*i.t.w;
                 n=normalize(tn.x*i.t.xyz+tn.y*bt+tn.z*n);
                 #endif
                 half3 v=GetWorldSpaceNormalizeViewDir(i.wp);
-                half gloss=exp2(_Smoothness*9+1);
-                half lum=dot(b.rgb,half3(.3,.6,.1));
-                half spec=_Spec*(0.4+lum);
+                half smo=_Smoothness; half lum=dot(b.rgb,half3(.3,.6,.1)); half spec=_Spec*(0.4+lum); half wet=0,pud=0;
+                bool hard=_Spec>.03;
+                if(_CityWet>.01&&_Indoor<.5){
+                    half flat=smoothstep(.8,.97,gn.y); wet=_CityWet*lerp(.5,1,flat);
+                    #ifndef _ALPHATEST_ON
+                    if(hard&&_Emission+_NightEmission<.01&&_Snow>.75) pud=flat*saturate(smoothstep(.50,.68,ValueNoise(i.wp.xz*.22)*.65+ValueNoise(i.wp.xz*.9)*.35+_CityWet*.12-.12))*_CityWet;
+                    #endif
+                    alb*=lerp(1,.62,wet*saturate(1.2-_Refl)*(1-.35*_CityNight)); smo=lerp(smo,max(smo,.55+.3*pud),wet); spec=lerp(spec,max(spec,.22+.3*pud),wet);
+                    n=normalize(lerp(n,gn,max(pud*.95,wet*.35)));
+                    if(flat>.5&&_CityRain>.02&&_Snow>.75){ float dd=distance(i.wp,_WorldSpaceCameraPos); if(dd<20){ float2 rp=i.wp.xz*2.2; float2 off=0; for(int q=0;q<2;q++){ float2 ce=floor(rp),fr=frac(rp)-.5; float hs=Hash21(ce+q*17.3); float tt=frac(_Time.y*(.9+hs*.5)+hs*7); float2 pp=fr-(float2(hs,frac(hs*13.7))-.5)*.5; float L=length(pp); float ring=sin(saturate(1-abs(L-tt*.42)*14)*3.1416)*(1-tt)*step(hs,_CityRain+.15); off+=pp/max(L,.01)*ring; rp=rp*1.37+4.1; } n.xz+=off*.34*saturate(1.6-dd*.08)*lerp(.45,1,pud); n=normalize(n); } }
+                }
+                if(_CitySnow>.01&&_Indoor<.5&&_Snow>.01){
+                    float nz=_Snow>.9?ValueNoise(i.wp.xz*.8)*.6+ValueNoise(i.wp.xz*3.1)*.4:.5; half cov=smoothstep(.45,.8,gn.y+(nz-.5)*.35)*saturate(_CitySnow*1.7-(1-nz)*.6)*_Snow;
+                    if(_Snow>.9&&gn.y>.9&&i.wp.y<.1){ float2 g=abs(frac(i.wp.xz/78+.5)-.5)*78; bool onX=g.x<7,onZ=g.y<7; float tr=0; float2 w=abs(abs(g-1.9)-.78); if(onX) tr=max(tr,smoothstep(.42,.12,w.x)); if(onZ) tr=max(tr,smoothstep(.42,.12,w.y)); if(onX&&onZ) tr=max(tr,.55); cov*=1-tr*.8; alb=lerp(alb,half3(.42,.42,.43),tr*_CitySnow*.35*(onX||onZ)); }
+                    alb=lerp(alb,half3(.60,.63,.69)*lerp(.86,1.08,nz),cov); spec=lerp(spec,.05,cov); smo=lerp(smo,.3,cov); n=normalize(lerp(n,gn,cov*.6)); pud*=1-cov; wet*=1-cov;
+                }
+                half gloss=exp2(smo*9+1);
                 float4 sc=TransformWorldToShadowCoord(i.wp);
                 Light m=GetMainLight(sc);
                 half indoorUp=n.y*0.5+0.5;
@@ -85,7 +101,7 @@ Shader "City/Lit"
                 lc=m.color*m.shadowAttenuation*saturate(dot(n,m.direction)*0.5+0.4)*0.9;
                 #endif
                 half3 h=SafeNormalize(m.direction+v);
-                col+=lc*(alb+spec*pow(max(saturate(dot(n,h)),1e-4),gloss)*(1+_Smoothness*3));
+                col+=lc*(alb+spec*pow(max(saturate(dot(n,h)),1e-4),gloss)*(1+smo*3));
                 #if defined(_ADDITIONAL_LIGHTS)
                 InputData inputData=(InputData)0; inputData.positionWS=i.wp; inputData.normalizedScreenSpaceUV=GetNormalizedScreenSpaceUV(i.p);
                 uint pc=GetAdditionalLightsCount();
@@ -101,6 +117,7 @@ Shader "City/Lit"
                     half3 rd=reflect(-v,n);
                     col=lerp(col,lerp(CitySky(rd),_CityIndoorAmb.rgb,_Indoor),_Refl*fr);
                 }
+                if(wet>.01&&hard&&gn.y>.6&&_Refl<.01){ half fw=.04+.96*pow(max(1-saturate(dot(n,v)),1e-4),4); float3 rr=reflect(-v,n); col=lerp(col,StreetMirror(i.wp,rr),min(.62,saturate(fw*lerp(.42,1.0,pud)*wet))); }
                 col+=alb*(_Emission+_NightEmission*_CityNight);
                 col=min(max(col,0),24); // keeps one bad normal from blowing up bloom
                 col=MixFog(col,i.fog);

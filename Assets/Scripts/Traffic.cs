@@ -65,9 +65,9 @@ public class Traffic : MonoBehaviour {
     bool lit;
     readonly System.Random rr=new(9);
     void Update(){
-        float dt=Mathf.Min(Time.deltaTime,.05f); Vector3 pp=player.position; Obstacles(); bool onFoot=!Drivable.Current;
+        float dt=Mathf.Min(Time.deltaTime,.05f); Vector3 pp=player.position; Obstacles(); bool onFoot=!Drivable.Current; float grip=Weather.Grip;
         foreach(var c in cars){
-            float want=c.max, look=3f+c.v*.9f+c.v*c.v*.06f;
+            float want=c.max*Mathf.Lerp(.55f,1,Mathf.InverseLerp(.45f,1,grip)), look=3f+c.v*.9f+c.v*c.v*.06f/grip;
             // obstacles ahead
             float gap=999; foreach(var o in cars){ if(o==c) continue; var dv=o.pos-c.pos; if(dv.sqrMagnitude>900) continue; float f=Vector3.Dot(dv,c.fwd); if(f<=0) continue; float lat=Mathf.Abs(dv.x*c.fwd.z-dv.z*c.fwd.x); if(lat>2.1f) continue; float face=Vector3.Dot(o.fwd,c.fwd); if(face<-.4f) continue; gap=Mathf.Min(gap,f-c.len*.5f-(face>.5f?o.back:o.len*.5f)); }
             if(onFoot) gap=Mathf.Min(gap,PathGap(c,pp,look)); foreach(var o in solid) if(o.d!=c.dr) gap=Mathf.Min(gap,PathGap(c,o.p,look)); foreach(var q in Extra.All) gap=Mathf.Min(gap,PathGap(c,q.transform.position,look)); if(Peds.I) foreach(var q in Peds.I.positions) gap=Mathf.Min(gap,PathGap(c,q,look));
@@ -106,7 +106,7 @@ public class Peds : MonoBehaviour {
     readonly List<P> l=new(); System.Random r=new(77); float Fr()=>(float)r.NextDouble();
     const float H=(City.Pitch-City.RoadH*2)/2-2.4f;
     static Vector3 Corner(int bx,int bz,int k){ float cx=City.Street(bx)+City.Pitch/2,cz=City.Street(bz)+City.Pitch/2; float sx=k is 1 or 2?1:-1, sz=k is 2 or 3?1:-1; return new(cx+sx*H,City.CurbH,cz+sz*H); } // 0 SW 1 SE 2 NE 3 NW
-    public void Init(Transform pl){ I=this; player=pl; for(int i=0;i<Count;i++){ var p=new P(); var g=Catalog.I.Spawn(i,transform,false,"walk",r,out p.walk); Destroy(g.GetComponent<Loop>()); p.t=g.transform; p.a=g.GetComponent<Animator>(); p.sr=g.GetComponentInChildren<SkinnedMeshRenderer>(); var il=Catalog.I.Motions(Catalog.I.people[i%Catalog.I.people.Count].female,"idle"); p.idle=il[r.Next(il.Count)]; p.t.localScale=Vector3.one*(.96f+Fr()*.07f); p.v=p.walk.speed*(.92f+Fr()*.2f); p.off=.35f+Fr()*1.3f; var cc=g.AddComponent<CapsuleCollider>(); cc.center=new(0,.9f,0); cc.height=1.75f; cc.radius=.26f; var bl=new MeshKit(); bl.Blob(Vector3.zero,.95f,.95f); bl.Build(p.t,false); Spawn(p,0); l.Add(p); positions.Add(p.t.position); } }
+    public void Init(Transform pl){ I=this; player=pl; for(int i=0;i<Count;i++){ var p=new P(); var g=Catalog.I.Spawn(i,transform,false,"walk",r,out p.walk); Destroy(g.GetComponent<Loop>()); p.t=g.transform; p.a=g.GetComponent<Animator>(); p.sr=g.GetComponentInChildren<SkinnedMeshRenderer>(); var il=Catalog.I.Motions(Catalog.I.people[i%Catalog.I.people.Count].female,"idle"); p.idle=il[r.Next(il.Count)]; p.t.localScale=Vector3.one*(.96f+Fr()*.07f); p.v=p.walk.speed*(.92f+Fr()*.2f); p.off=.35f+Fr()*1.3f; var cc=g.AddComponent<CapsuleCollider>(); cc.center=new(0,.9f,0); cc.height=1.75f; cc.radius=.26f; var bl=new MeshKit(); bl.Blob(Vector3.zero,.95f,.95f); bl.Build(p.t,false); if(i%10<7) Umbrella.Give(g,p.sr,i); Spawn(p,0); l.Add(p); positions.Add(p.t.position); } }
     void Spawn(P p,float minD){ for(int q=0;q<40;q++){ p.bx=r.Next(City.N); p.bz=r.Next(City.N); p.k=r.Next(4); p.px=p.bx; p.pz=p.bz; p.pk=p.k; p.from=Corner(p.bx,p.bz,p.k); int nk=(p.k+(r.Next(2)==0?1:3))&3; p.to=Corner(p.bx,p.bz,nk); p.k=nk; var pos=Vector3.Lerp(p.from,p.to,Fr()); p.cross=false; p.waiting=false; float d=(pos-player.position).magnitude; bool clear=true; foreach(var o in l) if(o!=p&&(o.t.position-pos).sqrMagnitude<2.2f) clear=false; if(clear&&d>minD&&d<105){ p.t.position=pos; p.cur=0; Face(p,1); return; } } p.t.position=Vector3.Lerp(p.from,p.to,Fr()); }
     Vector3 Side(P p){ var d=(p.to-p.from).normalized; return new Vector3(d.z,0,-d.x)*p.off*.5f; }
     void Face(P p,float k){ var d=p.to+Side(p)-p.t.position; d.y=0; if(d.sqrMagnitude>.01f) p.t.rotation=Quaternion.Slerp(p.t.rotation,Quaternion.LookRotation(d),k); }
@@ -118,7 +118,7 @@ public class Peds : MonoBehaviour {
     const float Body=.62f; float honkAt; Vector3 honkP,honkF;
     public void Honk(Vector3 p,Vector3 f){ honkAt=Time.time; honkP=p; honkF=f; }
     void Update(){ float dt=Mathf.Min(Time.deltaTime,.05f); Vector3 pp=player.position;
-        for(int i=0;i<l.Count;i++){ var p=l[i]; float v=p.v; Vector3 at=p.t.position;
+        for(int i=0;i<l.Count;i++){ var p=l[i]; float v=p.v*(1+.2f*Weather.Rain); Vector3 at=p.t.position;
             if(p.waiting){ if(Signal.Walk(p.cx,p.cz)) p.waiting=false; else v=0; } else if(p.cross) v=Mathf.Max(v,1.75f);
             Vector3 line=p.to-p.from; line.y=0; line.Normalize(); if(Vector3.Dot(p.to-at,line)<.5f){ Next(p); line=p.to-p.from; line.y=0; line.Normalize(); }
             Vector3 right=new(line.z,0,-line.x); var dv=p.to+Side(p)*(p.cross?.8f:1f)-at; dv.y=0; Vector3 head=dv.normalized;
