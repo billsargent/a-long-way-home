@@ -1,6 +1,6 @@
 # Credits
 All third-party art and sound is CC0 (public domain) unless noted.
-- Poly Haven (polyhaven.com): furniture, props, surface textures
+- Poly Haven (polyhaven.com): furniture, props, surface textures (ground, cliffs, bark, roofs, metal, fabrics; CC0)
 - Microsoft Rocketbox: people and motion capture. MIT License, Copyright (c) 2020 Microsoft (see Assets/Art/Humans/LICENSE_Rocketbox.md)
 - Open Robotics, Gazebo Fuel: cars, bus, ambulance, fire truck (CC0)
 - Quaternius: trees (via OpenGameArt)

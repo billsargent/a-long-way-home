@@ -91,7 +91,7 @@ public partial class Ship : MonoBehaviour {
         if(what=="horn"){ if(!horn){ horn=gameObject.AddComponent<AudioSource>(); horn.clip=Synth.Horn(true); horn.loop=true; horn.spatialBlend=0; horn.pitch=.42f; } horn.volume=.5f; horn.Play(); hornOff=Time.time+2.6f; GameUI.I.Toast("Every gull in Saltmere takes off at once."); return; }
         if(what=="slide"){ Slide(); return; }
         if(what=="spa"){ Player.I.Boost(60); GameUI.I.Fade(); GameUI.I.Toast("Twenty minutes later you feel brand new."); return; }
-        if(what=="slots"){ if(!Save.Spend(5)) return; Sfx.Ui("machine_01",.4f); float r=Random.value; int win=r<.02f?120:r<.12f?20:r<.3f?10:0; if(win>0){ Save.Earn(win); GameUI.I.Toast(win>100?$"JACKPOT!   ${win}":$"Three in a row.   ${win}"); } else GameUI.I.Toast("Cherry, bell, lemon. So close."); return; }
+        if(what=="slots"){ CasinoUI.Open("slots:Captain's Loot"); return; }
         if(what=="show"){ GameUI.I.Read("TONIGHT IN THE STARLIGHT THEATRE\n\n7.30   The Tide Tables, close harmony\n9.00   Marguerite Vale and Her Remarkable Doves\n10.30  Late film: The Long Way Home"); return; }
         if(what=="map"){ GameUI.I.Read("MS WANDERLIGHT\n\n10  Sports court\n9   Bridge, Sky Lounge, mini golf, water slide\n8   Lido pool, buffet, gym, spa\n7   Cabins\n6   Cabins\n5   Cabins\n4   Library, gallery, nightclub, arcade\n3   Promenade, shops, cafe, theatre\n2   Lobby, dining room, casino\n1   Engine room, galley, crew"); return; } }
     AudioSource horn; float hornOff;

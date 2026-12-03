@@ -207,7 +207,7 @@ public partial class City : MonoBehaviour {
         if(p.twoStory) Col(g,new(0,G+S/2,.15f),new(p.w,S,.3f));
         var bd=new Bounds(g.transform.TransformPoint(new(0,2,p.interiorDepth/2)),Vector3.zero); bd.Encapsulate(g.transform.TransformPoint(new(-W2,0,0))); bd.Encapsulate(g.transform.TransformPoint(new(W2,up,p.interiorDepth))); p.worldBounds=bd;
     }
-    public static void SignQuad(MeshKit mk,string mat,int idx,Vector3 c,float w,float h){ if(idx>=128){ idx-=128; mat="sign3"; } else if(idx>=64){ idx-=64; mat="sign2"; } float x=(idx%4)/4f,y=1-(idx/4+1)/16f; mk.Quad(mat,new(c.x-w/2,c.y-h/2,c.z),new(c.x-w/2,c.y+h/2,c.z),new(c.x+w/2,c.y+h/2,c.z),new(c.x+w/2,c.y-h/2,c.z),W,new Rect(x+.004f,y+.002f,.242f,.0585f)); }
+    public static void SignQuad(MeshKit mk,string mat,int idx,Vector3 c,float w,float h){ if(idx>=192){ idx-=192; mat="sign4"; } else if(idx>=128){ idx-=128; mat="sign3"; } else if(idx>=64){ idx-=64; mat="sign2"; } float x=(idx%4)/4f,y=1-(idx/4+1)/16f; mk.Quad(mat,new(c.x-w/2,c.y-h/2,c.z),new(c.x-w/2,c.y+h/2,c.z),new(c.x+w/2,c.y+h/2,c.z),new(c.x+w/2,c.y-h/2,c.z),W,new Rect(x+.004f,y+.002f,.242f,.0585f)); }
     /// One storey of wall with recessed windows. Local frame: x right, faces -z.
     void WallRun(MeshKit mk,MeshKit fk,Place p,string wall,Color tint,Color trim,float w,float y,float h,float bay,bool real,bool modern,bool sideShop=false){
         int n=Mathf.Max(1,Mathf.FloorToInt((w-.8f)/bay)); float bw=w/n; float ww=modern?bw*.82f:bw*.5f, wh=modern?h*.68f:h*.56f, sill=modern?h*.14f:h*.25f; if(sideShop){ ww=bw*.55f; wh=1.9f; sill=1f; }
