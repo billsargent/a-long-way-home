@@ -8,11 +8,11 @@ WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to m
 - `City.cs` streets, blocks, building shells. Change the seed or `Kinds` to get a different city.
 - `Interiors.cs` one method per shop type. `Place.cs`, `Streamer` (in `World.cs`) load rooms as you approach.
 - `Drivable.cs` player driving, `Semi.cs` tractor and trailer models. `Traffic.cs` signals, cars, pedestrians. `World.cs` sun, sky, lights, audio. `GameUI.cs` menus, quality tiers.
-- `CityOuter.cs` suburbs, downtown towers, industrial blocks. `Country.cs` land, country roads and streaming; `CountryFlora.cs` trees, grass, rocks; `CountryPlaces.cs` village and farms; `CountryOutposts.cs` cabins, camp, lookout, wind farm; `Herds.cs` animals.
+- `CityOuter.cs` suburbs, downtown towers, industrial blocks. `Country.cs` land, country roads and streaming; `CountryFlora.cs` trees, grass, rocks; `CountryPlaces.cs` village and farms; `CountryOutposts.cs` cabins, camp, lookout, wind farm; `Herds.cs` animals; `CountryExtras.cs` fields, co-op, cottages, hedges and undergrowth; `Farming.cs` crops and owned farms, `Machines.cs` tractors, tools and combines, `FarmUI.cs` farm screens.
 - Menu **CityWalk** in the editor: rebuild catalog, preview the city without playing, build for Windows.
 
 ## Jobs and money
-Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance, farm runs (needs a pickup). Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
+Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance, farm runs (needs a pickup), field work (uses the farmer's machines). Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
 Earnings buy things at shop counters, a home, and vehicles. Progress saves automatically.
 
 ## Your own apartment
@@ -29,7 +29,19 @@ Six stations on a loop under the city, marked by SUBWAY signs and on the map (**
 The city is 8 by 8 blocks: the old core, downtown towers to the north, suburbs at the edges and industrial blocks. Four roads lead out to a ring road through forests, farmland and foothills:
 
 - **Maple Hollow**, a village with shops, a chapel and houses, on the East Road.
-- Six farms with barns you can walk into, crops and animals.
+- Six farms with barns you can walk into, big fields and animals. Every farm can be bought.
 - **Stillwater** lake with a dock and campground, cabins in the woods, the **Lookout** at the top of Summit Road, and the Ridge wind farm.
 
 Every road can be driven, and the route line works across town and country. Vehicles are slower off road and stop at deep water and cliffs. Graphics quality in Settings also sets view distance, tree detail and grass.
+
+### Farming
+
+Use the board at a farm's gate to buy it. The price includes the land, animals and machinery in the yard. **J**, My farms shows every field, the silo and hired crews.
+
+1. **Till**: get in the tractor (**F**), back up to the cultivator, **E** to hitch, **R** to lower it in the field.
+2. **Seed**: **E** drops a tool, then hitch the seeder. **X** picks wheat, corn, soybeans or sunflowers.
+3. **Feed** (optional): the sprayer adds a third more grain. Crops then grow with the clock, a little faster in rain; **T** or sleeping skips ahead.
+4. **Harvest**: take the combine, **R** lowers the header. With the trailer on its left, **E** unloads.
+5. **Sell**: empty into your silo and sell by phone, or haul it to the Grain Co-op by Maple Hollow for about a fifth more.
+
+Fields are saved cell by cell. No money yet? Take Field work on the phone.

@@ -16,7 +16,7 @@ Shader "City/Terrain"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fog
             #include "CityCommon.hlsl"
-            TEXTURE2D(_Grass); SAMPLER(sampler_Grass); TEXTURE2D(_Soil); TEXTURE2D(_Rock); TEXTURE2D(_Wood); TEXTURE2D(_CityMask); SAMPLER(sampler_CityMask);
+            TEXTURE2D(_Grass); SAMPLER(sampler_Grass); TEXTURE2D(_Soil); TEXTURE2D(_Rock); TEXTURE2D(_Wood); TEXTURE2D(_CityMask); TEXTURE2D(_CityFarm); SAMPLER(sampler_CityMask);
             CBUFFER_START(UnityPerMaterial)
             float4 _Grass_ST;
             CBUFFER_END
@@ -29,11 +29,10 @@ Shader "City/Terrain"
                 float dist=distance(i.wp,_WorldSpaceCameraPos); half far=saturate(dist/160);
                 half mac=ValueNoise(uv*.013)*.6+ValueNoise(uv*.051)*.4; half mic=ValueNoise(uv*.9);
                 half3 g=lerp(S(_Grass,.28),S(_Grass,.061),.35+.5*far); g=lerp(g,half3(.26,.27,.13),saturate((dist-90)/420)*.75); g=g*half3(.50,.76,.40)*1.12; g*=lerp(half3(.80,.95,.84),half3(1.22,1.10,.86),mac)*lerp(.88,1.1,ValueNoise(uv*.0041+9)); g=lerp(g,dot(g,half3(.3,.6,.1))*half3(.82,1.02,.56),far*.25);
-                half3 wheat=half3(.58,.45,.19)*(.8+.4*mic), corn=half3(.17,.27,.07)*(.7+.6*mic);
-                half cw=smoothstep(.5,.58,m.a)*(1-smoothstep(.7,.8,m.a)), cc=smoothstep(.74,.84,m.a); g=lerp(g,wheat,cw); g=lerp(g,corn,cc);
                 half3 soil=S(_Soil,.22)*half3(1.0,.86,.72); half fur=.8+.2*sin((uv.x+uv.y*.0)*4.2); soil*=lerp(1,fur,saturate(m.r*1.4-.4)*(1-far));
                 half3 wd=lerp(S(_Wood,.24),S(_Wood,.07),far*.6)*half3(.62,.72,.52); half3 rk=lerp(S(_Rock,.12),S(_Rock,.03),far*.6); rk=lerp(rk,dot(rk,half3(.3,.6,.1))*half3(1.25,1.22,1.16),.72);
-                half jag=(mic-.5)*.35*(1-far); half3 alb=g; alb=lerp(alb,wd,smoothstep(.25,.75,m.b+jag)); alb=lerp(alb,soil,smoothstep(.3,.7,m.r+jag)); half rw=smoothstep(.35,.7,m.g+jag); rw=max(rw,smoothstep(.72,.6,n.y)); alb=lerp(alb,rk,rw);
+                half jag=(mic-.5)*.35*(1-far); half3 alb=g; alb=lerp(alb,wd,smoothstep(.25,.75,m.b+jag)); alb=lerp(alb,soil,smoothstep(.3,.7,m.r+jag)); half4 fm=SAMPLE_TEXTURE2D(_CityFarm,sampler_CityMask,(uv+1600)/3200); half4 fp=LOAD_TEXTURE2D_LOD(_CityFarm,clamp(int2((uv+1600)*.64+(mic-.5)*.5),0,2047),0); fm.gb=fp.gb; half fk=fm.b*3; half4 kw=saturate(1-abs(fk-half4(0,1,2,3))); half rows=.82+.18*sin((uv.x*.8+uv.y*.6)*5.2)*(1-far); half3 stub=half3(.47,.39,.20)*(.8+.4*mic)*rows; half3 till=soil*half3(.82,.76,.72)*rows; half3 cg=lerp(half3(.15,.27,.07),kw.x*half3(.56,.43,.18)+kw.y*half3(.34,.31,.12)+kw.z*half3(.40,.31,.15)+kw.w*half3(.55,.44,.08),smoothstep(.6,1,fm.g))*(.8+.4*mic); half3 fc=lerp(lerp(stub,till,smoothstep(.3,.7,fm.r)),cg,smoothstep(.03,.4,fm.g)*lerp(.65,.95,far)); alb=lerp(alb,fc,smoothstep(.3,.7,fm.a+jag*.5));
+                half rw=smoothstep(.35,.7,m.g+jag); rw=max(rw,smoothstep(.72,.6,n.y)); alb=lerp(alb,rk,rw);
                 half wet=_CityWet; alb*=1-.3*wet; half cap=smoothstep(172,205,i.wp.y+mac*24)*smoothstep(.55,.8,n.y);
                 half sn=max(cap*.9,smoothstep(.5,.85,n.y+(mic-.5)*.3)*saturate(_CitySnow*1.7-(1-mic)*.6)); alb=lerp(alb,half3(.60,.63,.69)*lerp(.9,1.06,mic),sn);
                 Light l=GetMainLight(TransformWorldToShadowCoord(i.wp)); half3 col=alb*(SampleSH(n)+l.color*(l.shadowAttenuation*saturate(dot(n,l.direction))));

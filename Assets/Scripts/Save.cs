@@ -4,9 +4,11 @@ public static class Save {
     [System.Serializable] public class Placed { public string item; public Vector3 pos; public float yaw; public bool off; }
     /// -1 keeps what the flat came with; wall2 and floor2 are upstairs.
     [System.Serializable] public class Decor { public int wall=-1,floor=-1,wall2=-1,floor2=-1,kitchen=-1,light; }
-    [System.Serializable] public class Data { public int money=40, earned; public string home=""; public int[] done=new int[7]; public List<string> things=new(), cars=new(); public List<Placed> placed=new(); public bool rent,v2; public int owed,day,rest; public Decor decor=new(); }
+    [System.Serializable] public class FieldS { public int num,crop,hire=-1,hireCrop; public float hireAt; public string cells; }
+    [System.Serializable] public class Farm { public string name; public float[] silo=new float[4]; public int day,stock; public List<FieldS> fields=new(); }
+    [System.Serializable] public class Data { public List<Farm> farms=new(); public float farmClock; public int money=40, earned; public string home=""; public int[] done=new int[8]; public List<string> things=new(), cars=new(); public List<Placed> placed=new(); public bool rent,v2; public int owed,day,rest; public Decor decor=new(); }
     static Data d; const string Key="save1";
-    public static Data D { get { if(d==null){ try{ d=JsonUtility.FromJson<Data>(PlayerPrefs.GetString(Key,"")); }catch{} d??=new Data(); d.decor??=new Decor(); d.done??=new int[7]; if(d.done.Length<7) System.Array.Resize(ref d.done,7); } return d; } }
+    public static Data D { get { if(d==null){ try{ d=JsonUtility.FromJson<Data>(PlayerPrefs.GetString(Key,"")); }catch{} d??=new Data(); d.decor??=new Decor(); d.done??=new int[8]; if(d.done.Length<8) System.Array.Resize(ref d.done,8); d.farms??=new(); } return d; } }
     public static void Write(){ PlayerPrefs.SetString(Key,JsonUtility.ToJson(D)); PlayerPrefs.Save(); }
     public static void Reload()=>d=null;
     public static void Earn(int n){ if(n<=0) return; D.money+=n; D.earned+=n; Write(); Sfx.Ui("confirmation_001",.4f); if(GameUI.I) GameUI.I.Money(n); }
