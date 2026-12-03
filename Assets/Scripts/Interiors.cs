@@ -12,13 +12,13 @@ public partial class Interiors {
         P=p; rng=new System.Random(p.seed); w=p.w-.5f; d=p.interiorDepth-.05f; h=G-.15f;
         var g=new GameObject("Interior"); g.transform.SetParent(p.transform,false); root=g.transform; col=new GameObject("col"); col.transform.SetParent(root,false); mk=new MeshKit(); p.interior=g;
         Reserve(0,1.6f,3.2f,3.4f);
-        if(p.twoStory) Reserve(-w/2+.9f,6.2f,2.0f,8.4f);
+        if(p.twoStory&&p.kind!="Casino") Reserve(-w/2+.9f,6.2f,2.0f,8.4f);
         switch(p.kind){
             case "Bookstore": Bookstore(); break; case "Library": Library(); break; case "Grocery": Grocery(); break; case "Cafe": Cafe(); break; case "Bakery": Bakery(); break;
             case "Restaurant": Restaurant(); break; case "Bar": Bar(); break; case "Clothing": Clothing(); break; case "Electronics": Electronics(); break; case "Records": Records(); break; case "Arcade": Arcade(); break;
             case "Furniture": Furniture(); break; case "Florist": Florist(); break; case "Barber": Barber(); break; case "Toys": Toys(); break; case "Gallery": Gallery(); break; case "Office": Office(); break;
-            case "Hardware": Hardware(); break; case "Laundry": Laundry(); break; case "Hotel": Hotel(); break; case "Bank": Bank(); break; case "Pets": Pets(); break; case "House": House(); break; case "Warehouse": Warehouse(); break; default: Apartment(); break; }
-        if(P.kind!="House") FrontGlass();
+            case "Hardware": Hardware(); break; case "Laundry": Laundry(); break; case "Hotel": Hotel(); break; case "Bank": Bank(); break; case "Pets": Pets(); break; case "House": House(); break; case "Warehouse": Warehouse(); break; case "Casino": Casino(); break; default: Apartment(); break; }
+        if(P.kind is not ("House" or "Casino")) FrontGlass();
         mk.Build(root,false); g.SetActive(false);
     }
     // ------------------------------------------------------------- shell

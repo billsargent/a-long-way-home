@@ -27,8 +27,28 @@ Material:
         m_Texture: {fileID: 2800000, guid: 1756438bf5eed7048b3bb64685d84fa3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Grass2:
+        m_Texture: {fileID: 2800000, guid: 9175b7eb7b53a4a41b7144531e7c84e4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Leaf:
+        m_Texture: {fileID: 2800000, guid: 1116c9e8941f3c24eb17802ee21eb53d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Rock:
         m_Texture: {fileID: 2800000, guid: 040de54dcbed9e04e92d44af0a480bec, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Sand:
+        m_Texture: {fileID: 2800000, guid: c5003a55beb3a8e4fb1bc2431ab10910, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Scree:
+        m_Texture: {fileID: 2800000, guid: 6bc5c25fc6265914bab5c109167131a3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Snow:
+        m_Texture: {fileID: 2800000, guid: 9d1aac7b15e34e843a7b41e3a228c11a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Soil:

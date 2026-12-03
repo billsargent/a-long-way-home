@@ -72,7 +72,12 @@ Shader "City/Lit"
                 half3 bt=cross(n,i.t.xyz)*i.t.w;
                 n=normalize(tn.x*i.t.xyz+tn.y*bt+tn.z*n);
                 #endif
-                half3 v=GetWorldSpaceNormalizeViewDir(i.wp); half ug=(saturate(-i.wp.y*.8-.05)*step(max(min(abs(i.wp.x),abs(i.wp.x-2808)),abs(i.wp.z)),324)); half indoor=max(_Indoor,ug);
+                half3 v=GetWorldSpaceNormalizeViewDir(i.wp);
+                if(_Wind<0&&gn.y>.7){ // open water: two layers of rolling ripples, calmer far away
+                    float wd=distance(i.wp,_WorldSpaceCameraPos); float2 q=i.wp.xz; float t=_Time.y*.8; float amp=(.10+.05*_CityWind)/(1+wd*.012);
+                    float2 w=float2(0,0); float2 d1=float2(.8,.6),d2=float2(-.5,.87),d3=float2(.2,-.98); float nz=ValueNoise(q*.09+t*.12)*6;
+                    w+=d1*cos(dot(q,d1)*.55+t*1.5+nz); w+=d2*cos(dot(q,d2)*1.15+t*2.1+nz*1.7)*.8; w+=d3*cos(dot(q,d3)*2.6+t*3.1+nz*2.3)*.6/(1+wd*.02); float2 e=q*1.9+t*float2(.5,.35); w+=(float2(ValueNoise(e+float2(.15,0))-ValueNoise(e-float2(.15,0)),ValueNoise(e+float2(0,.15))-ValueNoise(e-float2(0,.15))))*3/(1+wd*.03);
+                    n=normalize(half3(w.x*amp,1,w.y*amp)); alb*=lerp(.75,1.25,saturate(.5+.35*(w.x+w.y))*saturate(1.2-wd*.01)+.5*saturate(wd*.01-.2)); } half ug=(saturate(-i.wp.y*.8-.05)*step(max(min(abs(i.wp.x),abs(i.wp.x-2808)),abs(i.wp.z)),324)); half indoor=max(_Indoor,ug);
                 half smo=_Smoothness; half lum=dot(b.rgb,half3(.3,.6,.1)); half spec=_Spec*(0.4+lum); half wet=0,pud=0;
                 bool hard=_Spec>.03;
                 if(_CityWet>.01&&indoor<.5){

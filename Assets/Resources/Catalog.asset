@@ -894,12 +894,50 @@ MonoBehaviour:
     mat: {fileID: 2100000, guid: e44370ec2f9cb884581d54e3e7f10990, type: 2}
   - name: water
     mat: {fileID: 2100000, guid: affa1fac101256c4c8fbe1e22769064c, type: 2}
+  - name: x_factory
+    mat: {fileID: 2100000, guid: 0475866060b60854d8a0aa8aee5fc916, type: 2}
+  - name: x_iron
+    mat: {fileID: 2100000, guid: 847bdad239733dd4c924ed48866e92ef, type: 2}
+  - name: x_cont
+    mat: {fileID: 2100000, guid: 37628084751d9ca43bdeae00369b39a3, type: 2}
+  - name: x_shutter
+    mat: {fileID: 2100000, guid: 1c7d8106c2f99f24a9a640e3529fcb3b, type: 2}
+  - name: x_rust
+    mat: {fileID: 2100000, guid: 463316f7eb92dc24f82a83041375c121, type: 2}
+  - name: x_logs
+    mat: {fileID: 2100000, guid: 609b9ffdbd34e9c4abde706e5f731e08, type: 2}
+  - name: x_pine
+    mat: {fileID: 2100000, guid: d24fd607846217049a0be249574dabfd, type: 2}
+  - name: x_chips
+    mat: {fileID: 2100000, guid: 3192d85b0d606c44e8bcaadc354323f8, type: 2}
+  - name: x_board
+    mat: {fileID: 2100000, guid: 03506a9265c902f42bf6acdb5a131558, type: 2}
+  - name: x_dirt
+    mat: {fileID: 2100000, guid: 96fe0412a0b3f9d4e9db8ad349691a4f, type: 2}
+  - name: x_cabin
+    mat: {fileID: 2100000, guid: 183029ca8aa06714c93adf43823e1996, type: 2}
+  - name: x_clay
+    mat: {fileID: 2100000, guid: 784653893cd7686428cf74ec1ba6621b, type: 2}
+  - name: x_sand
+    mat: {fileID: 2100000, guid: 772a6644a4eb1db4eba761d6dba9870c, type: 2}
+  - name: x_scree
+    mat: {fileID: 2100000, guid: d0dc70f0c33cbd64d9b28961154740cf, type: 2}
   - name: sign
     mat: {fileID: 2100000, guid: 4b71fecea3d10724d989b494b9336df3, type: 2}
   - name: sign2
     mat: {fileID: 2100000, guid: de372860238600c43bb26e24d2eccb8f, type: 2}
   - name: sign3
     mat: {fileID: 2100000, guid: 8a50f878836791d42815cf1abfa90911, type: 2}
+  - name: sign4
+    mat: {fileID: 2100000, guid: 28ff8d71c1191dc499e365bd3cf0d828, type: 2}
+  - name: i_cards
+    mat: {fileID: 2100000, guid: 4e5b1c99f3ca6c4478bf37e3662f018c, type: 2}
+  - name: i_felt
+    mat: {fileID: 2100000, guid: e3f6dc8ebf967e1468f30eaabadc0d38, type: 2}
+  - name: i_slot
+    mat: {fileID: 2100000, guid: 4c78187834f6c054dafdb69dc38fd024, type: 2}
+  - name: i_wheel
+    mat: {fileID: 2100000, guid: f43312a46f5c94f4eb2f1dcbded644f2, type: 2}
   - name: x_siding
     mat: {fileID: 2100000, guid: 90177614ab0a40e4786c1c5c7ebac6cf, type: 2}
   - name: x_barn
@@ -942,6 +980,14 @@ MonoBehaviour:
     mat: {fileID: 2100000, guid: 912304b1bb5695e4fb55e5b301a053e9, type: 2}
   - name: i_carpet
     mat: {fileID: 2100000, guid: ea1d2bc76a0b5b24f9c32524c33343a5, type: 2}
+  - name: i_damask
+    mat: {fileID: 2100000, guid: b8b45cdd14b89e846aafb3d5f7664c95, type: 2}
+  - name: i_floral
+    mat: {fileID: 2100000, guid: 1357422561b1ea4448b34a493a4b253a, type: 2}
+  - name: i_weave
+    mat: {fileID: 2100000, guid: c7850f5abd0d38649a074559033b0178, type: 2}
+  - name: i_redlea
+    mat: {fileID: 2100000, guid: 8c0ccac80ab650f4cace0c75d2b913ba, type: 2}
   - name: i_conc
     mat: {fileID: 2100000, guid: 1bbb551e8130b7b42be2df8ca6674434, type: 2}
   - name: i_check

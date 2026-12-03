@@ -41,13 +41,13 @@ Material:
     - _NightEmission: 0
     - _Paint: 0
     - _Refl: 1
-    - _Smoothness: 0.95
+    - _Smoothness: 0.9
     - _Snow: 1
     - _Spec: 0.8
     - _UseNormal: 0
-    - _Wind: 0
+    - _Wind: -1
     m_Colors:
-    - _BaseColor: {r: 0.24313726, g: 0.43137255, b: 0.5019608, a: 1}
+    - _BaseColor: {r: 0.20784314, g: 0.40784314, b: 0.47843137, a: 1}
     - _PaintColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -1,5 +1,5 @@
 # Long Way Home
-Two cities, Alderton and Saltmere, the countryside around them and the Coast Highway between: 807 enterable, furnished places, traffic, weather and a day/night cycle. Unity 6000.6, URP.
+Two cities, Alderton and Saltmere, the countryside around them and the Coast Highway between: 808 enterable, furnished places, traffic, weather and a day/night cycle. Unity 6000.6, URP.
 
 Open `Assets/Scenes/City.unity` and press Play, or run the build in `Builds/LongWayHome`.
 
@@ -11,10 +11,11 @@ WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to m
 - `Highway.cs` the Coast Highway and its services, `Coast.cs` sea, beach, pier, big wheel and lighthouse, `Tram.cs` Saltmere's trams. `Subway.cs`, `SubwayBuild.cs` both subway lines.
 - `CityOuter.cs` suburbs, downtown towers, industrial blocks. `Country.cs` land, country roads and streaming; `CountryFlora.cs` trees, grass, rocks; `CountryPlaces.cs` village and farms; `CountryOutposts.cs` cabins, camp, lookout, wind farm; `Herds.cs` animals; `CountryExtras.cs` fields, co-op, cottages, hedges and undergrowth; `Farming.cs` crops and owned farms, `Machines.cs` tractors, tools and combines, `FarmUI.cs` farm screens.
 - `Harbor.cs` harbor and the land around Saltmere, `Ship.cs` and `ShipDecks.cs` the cruise ship, `Airport.cs`, `Plane.cs` aircraft and flying.
+- `Timber.cs` logging camps and mills, `CountryGreen.cs` hedges and thickets. `CityCasino.cs` the casino, `CasinoUI.cs` its games.
 - Menu **Long Way Home** in the editor: rebuild catalog, preview the city without playing, build for Windows.
 
 ## Jobs and money
-Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance, farm runs (needs a pickup), field work (uses the farmer's machines), tram driver (in Saltmere). Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
+Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance, farm runs (needs a pickup), field work (uses the farmer's machines), tram driver (in Saltmere), log hauling (needs a log truck). Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
 Earnings buy things at shop counters, a home, and vehicles. Progress saves automatically.
 
 ## Your own apartment
@@ -40,6 +41,12 @@ Saltmere's harbor has a palm promenade, a container yard, a marina and the **MS 
 
 ## Saltmere Airfield
 South of Saltmere on Airport Road. Walk up to any trainer, biplane, jet or airliner and press **F**. **Shift** / **Ctrl** throttle, **S** pull up, **W** push down, **A** **D** roll, **Q** **E** rudder, **Space** brakes, **C** view, **F** gets out once stopped. Fly anywhere, over both cities, and land on the runway or any flat ground. A crash puts the aircraft back on its stand.
+
+## The Golden Gull
+The casino faces the sea in Saltmere. Slots, blackjack (dealer stands on 17, pays 3 to 2), roulette, video poker and the Wheel of Tides, all played with the money you carry: **E** at a machine or table, **Space** deals or spins, **Esc** leaves. It is play money only. The slot machines aboard the cruise ship work the same way.
+
+## Logging country
+Timber Road loops through the pines north-west of Alderton. Log trucks run all day between **Blackpine Camp**, **Larch Ridge Camp**, **Blackpine Sawmill**, the **Alder Paper Mill** and **Hollowell Furniture**. Cut the pines with an orange band behind either camp, work the saw or the bench, or take a log truck and choose Log hauling on the phone.
 
 ## City and country
 Alderton is 8 by 8 blocks: the old core, downtown towers to the north, suburbs at the edges and industrial blocks. Four roads lead out to a ring road through forests, farmland and foothills:
