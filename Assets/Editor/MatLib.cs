@@ -24,6 +24,7 @@ public static class MatLib {
         L("water",null,1,H("3E6E80"),false,.95f,.8f,1f);
         L("sign",null,1,W,false,.4f,.1f,0,false,.25f,1.25f,G("signs"));
         L("sign2",null,1,W,false,.4f,.1f,0,false,.25f,1.25f,G("signs2"));
+        L("sign3",null,1,W,false,.4f,.1f,0,false,.25f,1.25f,G("signs3"));
         L("x_siding","white_planks_clean",2.4f,new Color(1.15f,1.15f,1.15f),false,.25f,.1f,0,true); L("x_barn","weathered_plank_siding",2.6f,new Color(1.2f,1.15f,1.1f),false,.15f,.06f,0,true); L("x_slate","grey_roof_tiles_02",2.6f,new Color(1.1f,1.1f,1.15f),false,.3f,.12f,0,true); L("x_tiles","red_slate_roof_tiles_01",2.6f,new Color(1.15f,1.05f,1f),false,.25f,.1f,0,true); L("x_shingle","wood_planks_grey",2f,new Color(.75f,.68f,.6f),false,.2f,.06f,0,true); L("x_corr","box_profile_metal_sheet",2.4f,new Color(.62f,.64f,.66f),false,.5f,.25f,.1f,true,0,0,T("concrete_wall_008_d")); L("x_wplank","wood_planks_grey",2f,new Color(1.1f,1.02f,.92f),false,.15f,.06f,0,true); L("x_rock","rock_face",4f,new Color(1.1f,1.08f,1.05f),false,.15f,.06f,0,true); L("x_gravel","gravel_road",3.5f,new Color(1.5f,1.42f,1.26f),false,.1f,.05f,0,true,0,0,T("asphalt_02_d")); L("x_mud","brown_mud_dry",3.5f,W,false,.15f,.05f,0,true); L("i_plank","wood_planks_grey",2f,new Color(1.0f,.86f,.7f),true,.25f,.1f,0,true);
         L("sky_tower","concrete_tile_facade",6f,W,false);
         // interiors

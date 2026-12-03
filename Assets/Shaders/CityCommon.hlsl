@@ -14,8 +14,9 @@ float Hash21(float2 p){ p=frac(p*float2(123.34,456.21)); p+=dot(p,p+45.32); retu
 float _CityWet,_CityRain,_CitySnow;
 float ValueNoise(float2 p){ float2 i=floor(p),f=frac(p); f=f*f*(3-2*f); return lerp(lerp(Hash21(i),Hash21(i+float2(1,0)),f.x),lerp(Hash21(i+float2(0,1)),Hash21(i+1),f.x),f.y); }
 // City grid: 8x8 blocks on a 78 m pitch, buildings reach 28 m from each block centre (City.cs). One bit per built-up block.
-float _CityBlocks[8]; float4x4 _CityRoomM; float4 _CityRoomS;
-bool OpenBlock(float2 c){ if(any(c<0)||any(c>7)) return true; return fmod(floor(_CityBlocks[(int)c.y]/exp2(c.x)+.01),2)<.5; }
+float _CityBlocks[16]; // the second city is 36 blocks east of the first
+ float4x4 _CityRoomM; float4 _CityRoomS;
+bool OpenBlock(float2 c){ float k=c.x>18?1:0; c.x-=k*36; if(any(c<0)||any(c>7)) return true; return fmod(floor(_CityBlocks[(int)(c.y+k*8)]/exp2(c.x)+.01),2)<.5; }
 bool InRoom(float3 p){ if(_CityRoomS.x<=0) return false; float3 l=mul(_CityRoomM,float4(p,1)).xyz; return abs(l.x)<_CityRoomS.x&&l.y<_CityRoomS.y&&l.z>0&&l.z<_CityRoomS.z; }
 bool InBlock(float3 p){ if(InRoom(p)) return true; float2 c=floor((p.xz+312)/78); float2 l=abs(p.xz-(c*78-273)); return l.x<28.1&&l.y<28.1&&l.y>7.9&&p.y<30&&!OpenBlock(c); }
 // What a wet street mirrors: the facades across the road, or the sky above them.
