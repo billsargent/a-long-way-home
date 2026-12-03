@@ -27,7 +27,7 @@ public class Player : MonoBehaviour {
     }
     static string Label(Interact.Spot s){ int c=Shop.Cost(s); return c>0?$"{s.prompt}   ${c}":s.prompt; }
     void Use(Interact.Spot s){ Sfx.Ui("click_001",.35f); var ui=GameUI.I; if(s.result=="fare"){ Subway.I.Pay(s.payload); return; } if(s.result=="vend"){ if(Save.Spend(3)){ boost=20; Sfx.Ui("machine_01",.5f); ui.Toast("It dropped on the second try."); } return; } if(s.payload=="shop"&&Streamer.Current){ ui.OpenShop(Streamer.Current.kind,Streamer.Current.title,s.result); return; } int cost=Shop.Cost(s); if(cost>0&&!Save.Spend(cost)) return; switch(s.result){
-        case "sleep": Home.Sleep(); break; case "lease": if(Streamer.Current) ui.OpenLease(Streamer.Current); break; case "home": Home.I.Use(s); break;
+        case "sleep": Home.Sleep(); break; case "lease": if(Streamer.Current) ui.OpenLease(Streamer.Current); break; case "home": Home.I.Use(s); break; case "farm": ui.OpenFarm(Country.I.farms.Find(f=>f.name==s.payload)); break; case "coop": ui.OpenCoop(); break;
         case "sit": standPos=transform.position; seated=true; cc.enabled=false; var p=s.pos; transform.position=new(p.x,p.y-.55f,p.z); cc.enabled=true; Face(s.rot.eulerAngles.y); break;
         case "read": Sfx.Ui("bookOpen",.8f); ui.Read(Interact.Passages[Random.Range(0,Interact.Passages.Length)]); break;
         case "coffee": boost=45; Sfx.Ui("machine_01",.5f); ui.Toast("Excellent. You feel quicker for a while."); break;
