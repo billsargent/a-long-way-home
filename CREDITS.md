@@ -4,6 +4,7 @@ All third-party art and sound is CC0 (public domain) unless noted.
 - Microsoft Rocketbox: people and motion capture. MIT License, Copyright (c) 2020 Microsoft (see Assets/Art/Humans/LICENSE_Rocketbox.md)
 - Open Robotics, Gazebo Fuel: cars, bus, ambulance, fire truck (CC0)
 - Quaternius: trees (via OpenGameArt)
+- Quaternius: animals, from the Farm Animal Pack (poly.pizza/bundle/Farm-Animal-Pack-1kUvRTPLzT) and Animated Animal Pack (poly.pizza/bundle/Animated-Animal-Pack-ILAPXeUYiS), loaded with Unity glTFast
 - Kenney: food, arcade machines, interface and footstep sounds (via OpenGameArt)
 - "100 CC0 SFX" on OpenGameArt: door bells, machines
 - Fonts (SIL Open Font License / Apache): Poppins, Pacifico, Lobster, Abril Fatface, Bebas Neue, Righteous, Monoton, Permanent Marker, Alfa Slab One

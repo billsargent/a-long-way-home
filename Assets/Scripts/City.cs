@@ -1,11 +1,12 @@
-using System.Collections; using System.Collections.Generic; using UnityEngine;
+using System.Collections; using System.Collections.Generic; using System.Linq; using UnityEngine;
 /// Generates the whole city from a seed: roads, sidewalks, buildings, park, plaza, street furniture.
-public class City : MonoBehaviour {
-    public const int N=4; public const float Pitch=78, Half=Pitch*N/2, RoadH=7, Walk=4, CurbH=.15f;
+public partial class City : MonoBehaviour {
+    /// N blocks a side. The old town is the middle 4x4 (CoreHalf); Edge is where the outer pavement ends and the country begins.
+    public const int N=8, C0=2, C1=6; public const float Pitch=78, Half=Pitch*N/2, CoreHalf=Pitch*2, Edge=Half+13, RoadH=7, Walk=4, CurbH=.15f;
     public static City I; public List<Place> places=new(); public float progress; public string status="";
     public List<Vector3> lamps=new(); public List<Vector3[]> parked=new(); public List<(string kind,Vector3 pos,Vector3 dir)> bigParked=new();
     public static float Street(int i)=>i*Pitch-Half;
-    Transform root; System.Random rng=new(20261);
+    Transform root; System.Random rng=new(20261), rngA, rngB=new(777);
     float F(float a,float b)=>a+(float)rng.NextDouble()*(b-a); int Rn(int a,int b)=>rng.Next(a,b); T Pick<T>(params T[] a)=>a[rng.Next(a.Length)];
     static readonly Color W=Color.white;
     public static Color Hex(string h){ ColorUtility.TryParseHtmlString("#"+h,out var c); return c; }
@@ -18,31 +19,33 @@ public class City : MonoBehaviour {
     public static string[] SignNames;
     public IEnumerator Generate(Transform r){
         I=this; root=r; MeshKit.ClearCache(); Interact.All.Clear(); SignNames=Resources.Load<TextAsset>("signs").text.Replace("\r","").Split('\n');
+        rngA=rng; SignNames=SignNames.Take(64).Concat(Resources.Load<TextAsset>("signs2").text.Replace("\r","").Split('\n')).ToArray();
         status="Paving the streets"; Roads(); yield return null;
         int k=0; var used=new Dictionary<string,int>();
-        for(int x=0;x<N;x++) for(int z=0;z<N;z++){
-            float cx=Street(x)+Pitch/2, cz=Street(z)+Pitch/2; status="Raising buildings"; progress=.05f+.45f*(x*N+z)/(N*N);
-            if(x==1&&z==2) Park(cx,cz); else if(x==2&&z==1) Plaza(cx,cz); else Block(cx,cz,x,z,ref k,used);
-            yield return null; }
-        status="Distant skyline"; Skyline(); StreetFurniture(); yield return null;
-        string[] big={"Semi","Bus","Semi","Firetruck","Semi","Ambulance","Bus","Semi"}; for(int i=0;i<8;i++){ int e=i/2; float u=i%2==0?-39:39; Vector3 d=e==0?Vector3.right:e==1?Vector3.forward:e==2?Vector3.left:Vector3.back, o=new Vector3(d.z,0,-d.x); var bp=d*(u+(big[i]=="Semi"?5:0))+o*(Half+5.6f); bigParked.Add((big[i],bp,d)); } parked.RemoveAll(q=>bigParked.Exists(b=>(b.pos-q[0]).sqrMagnitude<19*19));
-        status="Furnishing the shops";
-        for(int i=0;i<places.Count;i++){ Interiors.Build(places[i]); progress=.5f+.5f*i/places.Count; if(i%3==0) yield return null; }
-        progress=1; MeshKit.ClearCache();
+        for(int x=C0;x<C1;x++) for(int z=C0;z<C1;z++){
+            float cx=Street(x)+Pitch/2, cz=Street(z)+Pitch/2; status="Raising buildings"; progress=.04f+.12f*((x-C0)*4+z-C0)/16; Begin();
+            if(x==3&&z==4) Park(cx,cz); else if(x==4&&z==3) Plaza(cx,cz); else Block(cx,cz,x-C0,z-C0,ref k,used);
+            End(cx,cz); yield return null; }
+        rng=rngB; var ob=Outer(); while(ob.MoveNext()) yield return null;
+        StreetFurniture(); yield return null;
+        string[] big={"Semi","Bus","Semi","Firetruck","Semi","Ambulance","Bus","Semi"}; for(int i=0;i<8;i++){ int e=i/2; float u=i%2==0?-39:39; Vector3 d=e==0?Vector3.right:e==1?Vector3.forward:e==2?Vector3.left:Vector3.back, o=new Vector3(d.z,0,-d.x); var bp=d*(u+(big[i]=="Semi"?5:0))+o*(CoreHalf+5.6f); bigParked.Add((big[i],bp,d)); } parked.RemoveAll(q=>bigParked.Exists(b=>(b.pos-q[0]).sqrMagnitude<19*19));
+        var bits=new float[8]; for(int z=0;z<N;z++) for(int x=0;x<N;x++) if(Zone(x,z) is 'C' or 'S' or 'D' or 'I'&&!(x==3&&z==4)&&!(x==4&&z==3)) bits[z]+=1<<x; Shader.SetGlobalFloatArray("_CityBlocks",bits);
+        status="Growing the countryside"; yield return null; var co=gameObject.AddComponent<Country>(); var cg=co.Generate(this); while(cg.MoveNext()){ progress=.5f+.5f*co.progress; yield return null; }
+        progress=1;
     }
     GameObject Node(string n,Transform p=null){ var g=new GameObject(n); g.transform.SetParent(p?p:root,false); return g; }
     static void Col(GameObject g,Vector3 c,Vector3 s){ var b=g.AddComponent<BoxCollider>(); b.center=c; b.size=s; }
     // ------------------------------------------------------------------ ground
     void Roads(){
-        var g=Node("Ground"); float E=Half+RoadH+Walk+40; foreach(var q in Subway.Cut(Rect.MinMaxRect(-E,-E,E,E))) Col(g,new(q.center.x,-.5f,q.center.y),new(q.width,1,q.height));
+        var g=Node("Ground"); float E=Edge; foreach(var q in Subway.Cut(Rect.MinMaxRect(-E,-E,E,E))) Col(g,new(q.center.x,-.5f,q.center.y),new(q.width,1,q.height));
         for(int x=0;x<=N;x++) for(int z=0;z<=N;z++){
             var t=Node("road"+x+z,g.transform); var mk=new MeshKit(); float sx=Street(x),sz=Street(z);
             void Flat(string m,float x0,float z0,float x1,float z1,float y)=>mk.Quad(m,new(x0,y,z0),new(x0,y,z1),new(x1,y,z1),new(x1,y,z0),W);
             Flat("asphalt",sx-RoadH,sz-RoadH,sx+RoadH,sz+RoadH,0);
             float L=Pitch-RoadH*2;
-            if(x<N){ Flat("asphalt",sx+RoadH,sz-RoadH,sx+RoadH+L,sz+RoadH,0); Marks(mk,sx+RoadH,sz,L,true); }
-            if(z<N){ Flat("asphalt",sx-RoadH,sz+RoadH,sx+RoadH,sz+RoadH+L,0); Marks(mk,sz+RoadH,sx,L,false); }
-            for(int a=0;a<4;a++){ var d=Dir(a); if(x+d.x<0||x+d.x>N||z+d.y<0||z+d.y>N) continue;
+            bool cz0=z>=C0&&z<=C1, cx0=x>=C0&&x<=C1; if(x<N){ rng=cz0&&x>=C0&&x<C1?rngA:rngB; Flat("asphalt",sx+RoadH,sz-RoadH,sx+RoadH+L,sz+RoadH,0); Marks(mk,sx+RoadH,sz,L,true); }
+            if(z<N){ rng=cx0&&z>=C0&&z<C1?rngA:rngB; Flat("asphalt",sx-RoadH,sz+RoadH,sx+RoadH,sz+RoadH+L,0); Marks(mk,sz+RoadH,sx,L,false); }
+            for(int a=0;a<4;a++){ var d=Dir(a); if(!Arm(x,z,a)) continue;
                 for(float q=-RoadH+.9f;q<RoadH-.5f;q+=1.1f){ if(d.x!=0){ float px=sx+d.x*(RoadH+1.6f); Flat("paint",px-1.3f,sz+q-.27f,px+1.3f,sz+q+.27f,.012f);} else { float pz=sz+d.y*(RoadH+1.6f); Flat("paint",sx+q-.27f,pz-1.3f,sx+q+.27f,pz+1.3f,.012f);} }
                 // stop line for traffic arriving on this arm (drives on the right)
                 if(d.x!=0){ float px=sx+d.x*(RoadH+3.6f), s=d.x; Flat("paint",px-.2f,Mathf.Min(sz,sz+s*RoadH*.55f),px+.2f,Mathf.Max(sz,sz+s*RoadH*.55f),.012f);} else { float pz=sz+d.y*(RoadH+3.6f), s=-d.y; Flat("paint",Mathf.Min(sx,sx+s*RoadH*.55f),pz-.2f,Mathf.Max(sx,sx+s*RoadH*.55f),pz+.2f,.012f);} }
@@ -52,18 +55,22 @@ public class City : MonoBehaviour {
             mk.Box("curb",new(cx,CurbH/2,cz),new(h*2+.02f,CurbH+.005f,h*2+.02f),W,15);
             for(int s=0;s<4;s++){ mk.Push(new(cx,0,cz),s*90); mk.Quad("curb",new(-h,CurbH+.012f,-h),new(-h+.3f,CurbH+.012f,-h+.3f),new(h-.3f,CurbH+.012f,-h+.3f),new(h,CurbH+.012f,-h),W); mk.Pop(); }
             mk.Build(t.transform,false); foreach(var q in Subway.Cut(Rect.MinMaxRect(cx-h,cz-h,cx+h,cz+h))) Col(t,new(q.center.x,CurbH/2,q.center.y),new(q.width,CurbH,q.height)); }
-        { var t=Node("outerwalk",g.transform); var mk=new MeshKit(); float o=Half+RoadH, w=14;
-          for(int s=0;s<4;s++){ mk.Push(Vector3.zero,s*90); for(int q=-5;q<5;q++){ float u0=q*(o+w)/5,u1=(q+1)*(o+w)/5; mk.Quad("sidewalk",new(u0,CurbH,-o-w),new(u0,CurbH,-o),new(u1,CurbH,-o),new(u1,CurbH,-o-w),W);} mk.Box("curb",new(0,CurbH/2,-o-.1f),new(o*2,CurbH,.2f),W,18); mk.Pop(); }
+        rng=rngA; { var t=Node("outerwalk",g.transform); var mk=new MeshKit(); float o=Half+RoadH, w=Edge-o;
+          for(int s=0;s<4;s++){ mk.Push(Vector3.zero,s*90); foreach(var (a,b) in new[]{(-o-w,-RoadH),(RoadH,o)}){ int n=Mathf.CeilToInt((b-a)/60); for(int q=0;q<n;q++){ float u0=Mathf.Lerp(a,b,q/(float)n),u1=Mathf.Lerp(a,b,(q+1f)/n); mk.Quad("sidewalk",new(u0,CurbH,-o-w),new(u0,CurbH,-o),new(u1,CurbH,-o),new(u1,CurbH,-o-w),W); } mk.Box("curb",new((Mathf.Max(a,-o)+b)/2,CurbH/2,-o-.1f),new(b-Mathf.Max(a,-o),CurbH,.2f),W,18); mk.Box("curb",new((a+b)/2,-.25f,-o-w+.05f),new(b-a,.79f,.1f),W,1); }
+            mk.Quad("asphalt",new(-RoadH,0,-o-w),new(-RoadH,0,-o),new(RoadH,0,-o),new(RoadH,0,-o-w),W); mk.Quad("curb",new(-RoadH,0,-o),new(-RoadH,CurbH,-o),new(-RoadH,CurbH,-o-w),new(-RoadH,0,-o-w),W); mk.Quad("curb",new(RoadH,0,-o-w),new(RoadH,CurbH,-o-w),new(RoadH,CurbH,-o),new(RoadH,0,-o),W); mk.Pop(); }
           mk.Build(t.transform,false);
-          for(int s=0;s<4;s++){ var c=Node("edge",t.transform); c.transform.localEulerAngles=new(0,s*90,0); Col(c,new(0,CurbH/2,-o-w/2),new((o+w)*2,CurbH,w)); Col(c,new(0,5,-o-Walk-1.5f),new((o+w)*2,12,1)); }
-          var f=Node("far",g.transform); var m2=new MeshKit(); float E2=900; float E3=Half+RoadH+5; for(int s=0;s<4;s++){ m2.Push(Vector3.zero,s*90); m2.Quad("curb",new(-E2,-.1f,-E2),new(-E2,-.1f,-E3),new(E3,-.1f,-E3),new(E3,-.1f,-E2),new(.5f,.5f,.5f)); m2.Pop(); } m2.Build(f.transform,false); }
+          for(int s=0;s<4;s++){ var c=Node("edge",t.transform); c.transform.localEulerAngles=new(0,s*90,0); foreach(var (a,b) in new[]{(-o-w,-RoadH),(RoadH,o)}) Col(c,new((a+b)/2,CurbH/2,-o-w/2),new(b-a,CurbH,w)); } }
     }
+    /// The four country roads leave the grid in the middle of each side.
+    public static bool Gate(int x,int z)=>(x==N/2&&(z==-1||z==N+1))||(z==N/2&&(x==-1||x==N+1));
+    /// Is there a street leaving node (x,z) in direction a?
+    public static bool Arm(int x,int z,int a){ var d=Dir(a); int X=x+d.x,Z=z+d.y; return (X>=0&&Z>=0&&X<=N&&Z<=N)||Gate(X,Z); }
     static void Ground(MeshKit mk,string m,float x0,float z0,float x1,float z1,float y,Color c){ foreach(var q in Subway.Cut(Rect.MinMaxRect(x0,z0,x1,z1))) mk.Quad(m,new(q.xMin,y,q.yMin),new(q.xMin,y,q.yMax),new(q.xMax,y,q.yMax),new(q.xMax,y,q.yMin),c); }
     void Marks(MeshKit mk,float a,float c,float L,bool alongX){
         void R(string m,float s0,float s1,float o,float hw){ if(alongX) mk.Quad(m,new(s0,.012f,c+o-hw),new(s0,.012f,c+o+hw),new(s1,.012f,c+o+hw),new(s1,.012f,c+o-hw),W); else mk.Quad(m,new(c+o-hw,.012f,s0),new(c+o-hw,.012f,s1),new(c+o+hw,.012f,s1),new(c+o+hw,.012f,s0),W); }
         R("paintY",a+4,a+L-4,-.14f,.06f); R("paintY",a+4,a+L-4,.14f,.06f);
         for(float s=a+8;s<a+L-8;s+=6){ R("paint",s,s+.12f,-5.6f,1.2f); R("paint",s,s+.12f,5.6f,1.2f); }
-        for(float s=a+8;s<a+L-13;s+=6) foreach(var o in new[]{-5.75f,5.75f}) if(rng.NextDouble()<.45) parked.Add(new[]{ alongX?new Vector3(s+3,0,c+o):new Vector3(c+o,0,s+3), alongX?new Vector3(o<0?1:-1,0,0):new Vector3(0,0,o<0?-1:1) });
+        for(float s=a+8;s<a+L-13;s+=6) foreach(var o in new[]{-5.75f,5.75f}) if(rng.NextDouble()<(Mathf.Max(Mathf.Abs(c),Mathf.Abs(s+3))>CoreHalf+8?.2:.45)) parked.Add(new[]{ alongX?new Vector3(s+3,0,c+o):new Vector3(c+o,0,s+3), alongX?new Vector3(o<0?1:-1,0,0):new Vector3(0,0,o<0?-1:1) });
     }
     // ------------------------------------------------------------------ blocks
     void Block(float cx,float cz,int bx,int bz,ref int k,Dictionary<string,int> used){
@@ -73,19 +80,19 @@ public class City : MonoBehaviour {
             for(int j=0;j<3;j++){
                 float w=ws[j]; var kd=Kinds[k%Kinds.Length]; k++; used.TryGetValue(kd.kind,out int n); used[kd.kind]=n+1;
                 float centerU=u+w/2; u+=w;
-                var g=Node("Building"); g.transform.position=side==0?new Vector3(cx+centerU,CurbH,cz-h):new Vector3(cx-centerU,CurbH,cz+h); g.transform.eulerAngles=new(0,side==0?0:180,0);
+                var g=Node("Building",blockRoot); g.transform.position=side==0?new Vector3(cx+centerU,CurbH,cz-h):new Vector3(cx-centerU,CurbH,cz+h); g.transform.eulerAngles=new(0,side==0?0:180,0);
                 var p=g.AddComponent<Place>(); p.kind=kd.kind; p.sign=kd.signs[n%kd.signs.Length]; p.title=SignNames[p.sign]+(n>=kd.signs.Length?" "+(n/kd.signs.Length+1):""); p.w=w; p.d=20; p.twoStory=kd.two; p.seed=rng.Next();
                 p.floors=Mathf.Max(kd.two?2:1,Rn(2,6)+((bx+bz)%3==0?Rn(1,4):0)); if(kd.kind=="Hotel"||kd.kind=="Office") p.floors=Rn(7,10);
                 p.interiorDepth=kd.kind is "Grocery" or "Furniture" or "Library" or "Bookstore" or "Arcade" or "Hotel"?18.5f:kd.kind is "Apartment" or "Gallery" or "Office"?14.5f:12.5f;
-                Building(p,j==0,j==2); places.Add(p); } }
+                Building(p,j==0,j==2); places.Add(p); Proxy(p); } }
         Courtyard(cx,cz,h);
     }
     void Courtyard(float cx,float cz,float h){
-        var g=Node("Courtyard"); var mk=new MeshKit(); float zh=h-20;
+        var g=Node("Courtyard",blockRoot); var mk=new MeshKit(); float zh=h-20;
         Ground(mk,"plaza",cx-h,cz-zh,cx+h,cz+zh,CurbH+.01f,new(.85f,.83f,.8f));
         for(int i=-1;i<=1;i++){ float x=cx+i*15; mk.Box("curb",new(x,CurbH+.2f,cz),new(6,.45f,3),W); mk.Quad("grass",new(x-2.8f,CurbH+.43f,cz-1.3f),new(x-2.8f,CurbH+.43f,cz+1.3f),new(x+2.8f,CurbH+.43f,cz+1.3f),new(x+2.8f,CurbH+.43f,cz-1.3f),W); Col(g,new(x,CurbH+.2f,cz),new(6,.5f,3)); Tree(g.transform,new(x,CurbH+.4f,cz),.85f); Bench(mk,g,new(x,CurbH,cz-2.3f),0); Bench(mk,g,new(x+1.5f,CurbH,cz+2.3f),180); }
         for(int i=0;i<3;i++){ var q=new Vector3(cx+F(-h+6,h-8),CurbH,cz+(rng.Next(2)==0?-1:1)*(zh-1)); Out("trashbag",g.transform,q,F(0,360)); if(i==0) Out("utility_box_01",g.transform,q+Vector3.right*2,q.z>cz?0:180); if(i==1&&!Subway.Blocked(q+Vector3.right*3)) Dumpster(mk,g,q+Vector3.right*3); }
-        mk.Build(g.transform,true); }
+        mk.Build(g.transform,true); Layer(g,8); }
     void Dumpster(MeshKit mk,GameObject g,Vector3 p){ mk.Box("xmetal",p+Vector3.up*.65f,new(2.2f,1.1f,1.1f),Hex("2F5D46")); mk.Box("xmetal",p+Vector3.up*1.25f,new(2.3f,.1f,1.2f),Hex("262B2A")); mk.Blob(p+Vector3.up*.02f,3f,1.9f); Col(g,p+Vector3.up*.7f,new(2.2f,1.4f,1.1f)); }
     // seat faces local -z, back is at +z
     void Bench(MeshKit mk,GameObject g,Vector3 p,float yaw){ if(Subway.Blocked(p)) return; mk.Push(p,yaw); for(int i=0;i<4;i++) mk.Box("xwood",new(0,.45f,-.2f+i*.14f),new(1.8f,.05f,.11f),W,63); for(int i=0;i<3;i++) mk.Box("xwood",new(0,.62f+i*.14f,.3f+i*.03f),new(1.8f,.1f,.04f),W); foreach(var s in new[]{-.8f,.8f}){ mk.Box("xmetal",new(s,.22f,.02f),new(.06f,.44f,.5f),Hex("222426")); mk.Box("xmetal",new(s,.7f,.36f),new(.06f,.6f,.05f),Hex("222426")); } mk.Pop(); mk.Blob(p,2.3f,1f,yaw);
@@ -93,7 +100,7 @@ public class City : MonoBehaviour {
     GameObject Out(string n,Transform par,Vector3 p,float yaw,float s=1){ if(Subway.Blocked(p)) return null; var it=Catalog.I.Get(n); if(it==null||!it.prefab) return null; var g=Instantiate(it.prefab,par); g.transform.SetPositionAndRotation(p,Quaternion.Euler(0,yaw,0)); g.transform.localScale=Vector3.one*s; return g; }
     void Tree(Transform par,Vector3 p,float s){ string n=Pick("Tree_1","Tree_3","Tree_5","Tree_8","Birch_1","Birch_4"); var t=Out(n,par,p,F(0,360),s*F(.85f,1.15f)*(n.StartsWith("Birch")?.75f:1.1f)); if(t){ var c=Node("tc",par); c.transform.position=p; Col(c,new(0,1.5f,0),new(.5f,3,.5f)); } }
     void Park(float cx,float cz){
-        var g=Node("Park"); var mk=new MeshKit(); float h=(Pitch-RoadH*2)/2-Walk, y=CurbH+.02f;
+        var g=Node("Park",blockRoot); var mk=new MeshKit(); float h=(Pitch-RoadH*2)/2-Walk, y=CurbH+.02f;
         void Flat(string m,float x0,float z0,float x1,float z1,float yy)=>Ground(mk,m,cx+x0,cz+z0,cx+x1,cz+z1,yy,W);
         Flat("grass",-h,-h,h,h,y); Flat("plaza",-2,-h,2,h,y+.012f); Flat("plaza",-h,-2,-2,2,y+.012f); Flat("plaza",2,-2,h,2,y+.012f);
         for(int i=0;i<24;i++){ float a0=i*Mathf.PI/12,a1=(i+1)*Mathf.PI/12; Vector3 c=new(cx,y+.03f,cz); Vector3 d0=new(Mathf.Cos(a0),0,Mathf.Sin(a0)),d1=new(Mathf.Cos(a1),0,Mathf.Sin(a1));
@@ -105,7 +112,7 @@ public class City : MonoBehaviour {
             Out("wooden_picnic_table",g.transform,c+d*19+r*13,a); for(int f=0;f<30;f++){ var fp=c+d*F(12.3f,24)+r*F(3.2f,4.4f); float fs=F(.09f,.14f); var fc=Color.HSVToRGB(Pick(.0f,.13f,.9f,.78f),.6f,.95f); if(Subway.Blocked(fp)) continue; mk.Cyl("xwhite",fp,.02f,.02f,.22f,Hex("4F7B3A"),3,false); mk.Box("xwhite",fp+Vector3.up*.25f,Vector3.one*fs,fc); } }
         mk.Build(g.transform,true); Interact.Add(g.transform,new(cx,y+1,cz-8),"Make a wish","The fountain keeps your coin, and your secret.",default); }
     void Plaza(float cx,float cz){
-        var g=Node("Plaza"); var mk=new MeshKit(); float h=(Pitch-RoadH*2)/2-Walk,y=CurbH+.02f; Vector3 c=new(cx,y,cz); Ground(mk,"plaza",cx-h,cz-h,cx+h,cz+h,y,W);
+        var g=Node("Plaza",blockRoot); var mk=new MeshKit(); float h=(Pitch-RoadH*2)/2-Walk,y=CurbH+.02f; Vector3 c=new(cx,y,cz); Ground(mk,"plaza",cx-h,cz-h,cx+h,cz+h,y,W);
         for(int i=0;i<4;i++) mk.Box("x_stone",c+Vector3.up*(.2f+i*.4f),new(9-i*1.6f,.4f,9-i*1.6f),W); Col(g,c+Vector3.up*.8f,new(6,1.6f,6)); mk.Box("x_stone",c+Vector3.up*4.5f,new(1.8f,6,1.8f),W); mk.Box("x_stone",c+Vector3.up*7.6f,new(2.4f,.4f,2.4f),W); Col(g,c+Vector3.up*4,new(2,7,2)); Out("horse_statue_01",g.transform,c+Vector3.up*7.8f,0,14);
         for(int i=0;i<4;i++){ float a=i*90; Vector3 d=Quaternion.Euler(0,a,0)*Vector3.forward,r=Quaternion.Euler(0,a,0)*Vector3.right;
             for(int s=-1;s<=1;s+=2){ Vector3 p=c+d*15+r*(11*s); mk.Push(p,a); mk.Box("curb",new(0,.25f,0),new(3,.5f,3),W); mk.Quad("grass",new(-1.3f,.51f,-1.3f),new(-1.3f,.51f,1.3f),new(1.3f,.51f,1.3f),new(1.3f,.51f,-1.3f),W); mk.Pop(); Col(g,p+Vector3.up*.25f,new(3,.5f,3)); Tree(g.transform,p+Vector3.up*.5f,1); Bench(mk,g,c+d*10.5f+r*(6f*s),a); }
@@ -117,34 +124,29 @@ public class City : MonoBehaviour {
         mk.Build(g.transform,true); }
     void Lamp(MeshKit mk,GameObject g,Vector3 p){ Color m=Hex("26312E"); mk.Cyl("xmetal",p,.22f,.14f,.5f,m,8); mk.Cyl("xmetal",p+Vector3.up*.5f,.08f,.06f,3.4f,m,6); mk.Box("xmetal",p+Vector3.up*3.9f,new(.5f,.06f,.5f),m,63); mk.Cyl("xemis",p+Vector3.up*3.93f,.16f,.24f,.5f,Hex("FFE7B8"),6,false); mk.Cyl("xmetal",p+Vector3.up*4.43f,.32f,.02f,.25f,m,6); lamps.Add(p+Vector3.up*4.1f); Col(g,p+Vector3.up*1.5f,new(.3f,3,.3f)); }
     void StreetFurniture(){
-        for(int x=0;x<N;x++) for(int z=0;z<N;z++){ var g=Node("Furniture"+x+z); var mk=new MeshKit(); float cx=Street(x)+Pitch/2,cz=Street(z)+Pitch/2,h=(Pitch-RoadH*2)/2-.75f; Vector3 o=new(cx,CurbH,cz);
+        for(int x=0;x<N;x++) for(int z=0;z<N;z++){ var g=Node("Furniture"+x+z); g.layer=8; char zn=Zone(x,z); var mk=new MeshKit(); float cx=Street(x)+Pitch/2,cz=Street(z)+Pitch/2,h=(Pitch-RoadH*2)/2-.75f; Vector3 o=new(cx,CurbH,cz);
             for(int s=0;s<4;s++){ Quaternion q=Quaternion.Euler(0,s*90,0);
-                for(int i=0;i<3;i++) Lamp(mk,g,o+q*new Vector3(-18+i*18,0,-h));
-                for(int i=0;i<4;i++){ float u=-26+i*17.2f+F(-.6f,.6f); if(i==1||i==2) u+=i==1?-.5f:.5f; Vector3 p=o+q*new Vector3(u,0,-h+.05f); mk.Push(p,s*90); mk.Box("xmetal",new(0,.02f,0),new(1.3f,.03f,1.3f),Hex("3A3630")); mk.Pop(); Tree(g.transform,p,.8f); }
+                for(int i=0;i<3;i++) if(i==1||zn!='H') Lamp(mk,g,o+q*new Vector3(-18+i*18,0,-h));
+                for(int i=zn=='H'?1:0;i<(zn=='H'?3:zn=='I'?0:4);i++){ float u=-26+i*17.2f+F(-.6f,.6f); if(i==1||i==2) u+=i==1?-.5f:.5f; Vector3 p=o+q*new Vector3(u,0,-h+.05f); mk.Push(p,s*90); mk.Box("xmetal",new(0,.02f,0),new(1.3f,.03f,1.3f),Hex("3A3630")); mk.Pop(); Tree(g.transform,p,.8f); }
                 { Vector3 p=o+q*new Vector3(F(4,7),0,-h+.1f); Color red=Hex("B8332B"); mk.Cyl("xmetal",p,.14f,.14f,.6f,red,8); mk.Cyl("xmetal",p+Vector3.up*.6f,.17f,.05f,.2f,red,8); mk.Push(p,s*90); mk.Box("xmetal",new(0,.42f,0),new(.46f,.13f,.13f),red); mk.Pop(); Col(g,p+Vector3.up*.4f,new(.4f,.8f,.4f)); }
+                if(zn is 'H' or 'I'){ if(zn=='H'&&s%2==0) Bench(mk,g,o+q*new Vector3(F(-4.5f,-2.5f),0,-h+.35f),s*90); continue; }
                 { Vector3 p=o+q*new Vector3(F(-14.5f,-12),0,-h+.2f); mk.Cyl("xmetal",p,.3f,.34f,.95f,Hex("2C3A35"),10); mk.Cyl("xmetal",p+Vector3.up*.95f,.36f,.2f,.15f,Hex("1E2724"),10); Col(g,p+Vector3.up*.5f,new(.6f,1,.6f)); mk.Blob(p,1.1f,1.1f); }
                 if(s%2==0){ Vector3 p=o+q*new Vector3(13.5f,0,-h+.1f); mk.Push(p,s*90+180); mk.Box("xmetal",new(0,.6f,0),new(.5f,.9f,.45f),Pick(Hex("1F4E8C"),Hex("B8332B"),Hex("D9A326"))); mk.Box("xmetal",new(0,.1f,0),new(.1f,.2f,.1f),Color.black); mk.Pop(); Col(g,p+Vector3.up*.5f,new(.5f,1,.45f)); }
                 Bench(mk,g,o+q*new Vector3(F(-4.5f,-2.5f),0,-h+.35f),s*90); }
-            mk.Build(g.transform,true); }
-        for(int x=0;x<=N;x++) for(int z=0;z<=N;z++) for(int a=0;a<4;a++){ var d=Dir(a); if(x-d.x<0||x-d.x>N||z-d.y<0||z-d.y>N) continue;
+            mk.Build(g.transform,true); Layer(g,8); }
+        for(int x=0;x<=N;x++) for(int z=0;z<=N;z++) for(int a=0;a<4;a++){ var d=Dir(a); if(!Arm(x,z,(a+2)&3)) continue;
             var g=Node("Signal"); Vector3 f=new(d.x,0,d.y), r=new(d.y,0,-d.x); g.transform.position=new Vector3(Street(x),CurbH,Street(z))+f*(RoadH+.5f)+r*(RoadH+.5f); g.transform.rotation=Quaternion.LookRotation(f);
             var mk=new MeshKit(); Color m=Hex("2A2D2E"); mk.Cyl("xmetal",Vector3.zero,.1f,.08f,5.2f,m,7); mk.Box("xmetal",new(-2.6f,5.1f,0),new(5.3f,.1f,.1f),m,63); mk.Box("xmetal",new(-5.2f,4.75f,0),new(.4f,1.1f,.3f),Hex("1C1E1F"),63); mk.Build(g.transform,true); Col(g,new(0,2,0),new(.25f,4,.25f));
-            g.AddComponent<Signal>().Init(a,x,z); }
+            g.AddComponent<Signal>().Init(a,x,z); Layer(g,8); }
     }
     /// 0 north(+z) 1 east(+x) 2 south 3 west
     public static Vector2Int Dir(int a)=>a==0?new(0,1):a==1?new(1,0):a==2?new(0,-1):new(-1,0);
-    void Skyline(){
-        for(int s=0;s<4;s++){ var g=Node("Skyline"+s); var mk=new MeshKit(); float o=Half+RoadH+Walk+2.5f; mk.Push(Vector3.zero,s*90); float u=-o-24;
-            while(u<o+24){ float w=F(14,26),ht=F(12,38),dp=F(14,24); Tower(mk,new(u+w/2,0,-o-dp/2),w-.1f,dp,ht); u+=w; }
-            for(float q=-o;q<o;q+=6.5f){ Color sc=Color.HSVToRGB(F(0,1),F(.1f,.5f),F(.15f,.45f)); mk.Box("xwhite",new(q+3.2f,2.1f,-o+.15f),new(6.2f,4.2f,.4f),sc,31); mk.Quad("shopwin",new(q+5.7f,.6f,-o+.36f),new(q+5.7f,2.9f,-o+.36f),new(q+.7f,2.9f,-o+.36f),new(q+.7f,.6f,-o+.36f),new(F(0,1),F(0,1),0),new Rect(0,0,1,1)); mk.Push(new(q+3.2f,3.5f,-o+.38f),180); SignQuad(mk,"sign",Rn(0,48),Vector3.zero,4,.95f); mk.Pop(); }
-            for(int i=0;i<26;i++) Tower(mk,new(F(-330,330),0,-o-F(50,220)),F(18,34),F(18,34),F(40,130));
-            mk.Pop(); mk.Build(g.transform,false); } }
     void Tower(MeshKit mk,Vector3 p,float w,float d,float h){ Color c=new(F(0,1),F(0,1),F(0,1)); int fl=Mathf.RoundToInt(h/3.4f); h=fl*3.4f; mk.Push(p);
         for(int s=0;s<4;s++){ float ww=s%2==0?w:d, dd=s%2==0?d:w; int bays=Mathf.Max(2,Mathf.RoundToInt(ww/2.8f)); mk.Push(Vector3.zero,s*90); mk.Quad("tower",new(-ww/2,0,-dd/2),new(-ww/2,h,-dd/2),new(ww/2,h,-dd/2),new(ww/2,0,-dd/2),c,new Rect(0,0,bays,fl)); mk.Pop(); }
         mk.Box("x_conc",new(0,h+.3f,0),new(w+.4f,.8f,d+.4f),new(.8f,.78f,.75f)); if(h>40) mk.Box("x_conc",new(0,h+3,0),new(w*.5f,5,d*.5f),new(.7f,.7f,.7f)); mk.Pop(); }
     // ------------------------------------------------------------------ building shell
     static readonly string[] Walls={"x_brick1","x_brick2","x_brick3","x_brick4","x_plaster1","x_plaster2","x_stone","x_tile","x_facade"};
-    void Building(Place p,bool leftEnd,bool rightEnd){
+    public void Building(Place p,bool leftEnd,bool rightEnd){
         var g=p.gameObject; var mk=new MeshKit(); float W2=p.w/2,G=4.2f,S=3.2f,H=G+(p.floors-1)*S,D=p.d; string wall=Pick(Walls); Color tint=Color.Lerp(W,Color.HSVToRGB(F(0,.13f),.18f,1),F(0,1));
         Color trim=Pick(Hex("E9E2D3"),Hex("2E3236"),Hex("6B4A34"),Hex("C9C2B4"),Hex("39453F")); Color store=Pick(Hex("20332E"),Hex("2A2F3A"),Hex("4A2326"),Hex("3A2B20"),Hex("1E3A52"),Hex("E6DFD0"),Hex("5B6B4E"),Hex("151618"));
         bool modern=p.kind is "Office" or "Electronics" or "Bank"||rng.Next(5)==0; float bay=modern?F(2.8f,3.4f):F(2.3f,3.0f);
@@ -186,7 +188,7 @@ public class City : MonoBehaviour {
         if(p.twoStory) Col(g,new(0,G+S/2,.15f),new(p.w,S,.3f));
         var bd=new Bounds(g.transform.TransformPoint(new(0,2,p.interiorDepth/2)),Vector3.zero); bd.Encapsulate(g.transform.TransformPoint(new(-W2,0,0))); bd.Encapsulate(g.transform.TransformPoint(new(W2,up,p.interiorDepth))); p.worldBounds=bd;
     }
-    public static void SignQuad(MeshKit mk,string mat,int idx,Vector3 c,float w,float h){ float x=(idx%4)/4f,y=1-(idx/4+1)/16f; mk.Quad(mat,new(c.x-w/2,c.y-h/2,c.z),new(c.x-w/2,c.y+h/2,c.z),new(c.x+w/2,c.y+h/2,c.z),new(c.x+w/2,c.y-h/2,c.z),W,new Rect(x+.004f,y+.002f,.242f,.0585f)); }
+    public static void SignQuad(MeshKit mk,string mat,int idx,Vector3 c,float w,float h){ if(idx>=64){ idx-=64; mat="sign2"; } float x=(idx%4)/4f,y=1-(idx/4+1)/16f; mk.Quad(mat,new(c.x-w/2,c.y-h/2,c.z),new(c.x-w/2,c.y+h/2,c.z),new(c.x+w/2,c.y+h/2,c.z),new(c.x+w/2,c.y-h/2,c.z),W,new Rect(x+.004f,y+.002f,.242f,.0585f)); }
     /// One storey of wall with recessed windows. Local frame: x right, faces -z.
     void WallRun(MeshKit mk,MeshKit fk,Place p,string wall,Color tint,Color trim,float w,float y,float h,float bay,bool real,bool modern,bool sideShop=false){
         int n=Mathf.Max(1,Mathf.FloorToInt((w-.8f)/bay)); float bw=w/n; float ww=modern?bw*.82f:bw*.5f, wh=modern?h*.68f:h*.56f, sill=modern?h*.14f:h*.25f; if(sideShop){ ww=bw*.55f; wh=1.9f; sill=1f; }

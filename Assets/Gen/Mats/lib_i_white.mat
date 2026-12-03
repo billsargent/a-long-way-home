@@ -42,6 +42,7 @@ Material:
     - _Paint: 0
     - _Refl: 0.15
     - _Smoothness: 0.7
+    - _Snow: 1
     - _Spec: 0.4
     - _UseNormal: 0
     - _Wind: 0

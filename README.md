@@ -1,17 +1,18 @@
 # City Walk
-A walkable city with 84 enterable, furnished buildings, traffic and a day/night cycle. Unity 6000.6, URP.
+A walkable city and the countryside around it: 421 enterable, furnished places, traffic, weather and a day/night cycle. Unity 6000.6, URP.
 
 Open `Assets/Scenes/City.unity` and press Play, or run the build in `Builds/CityWalk`.
 
-WASD walk, Shift jog, Space hop, E use, F drive, M map (click to travel), T skip time, F3 fps, Esc settings. Driving: WASD, Space brake, H horn, C view, F get out. Gamepads are supported (untested).
+WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to move, click to travel), T skip time, F3 fps, Esc settings. Driving: WASD, Space brake, H horn, C view, F get out. Gamepads are supported (untested).
 
 - `City.cs` streets, blocks, building shells. Change the seed or `Kinds` to get a different city.
 - `Interiors.cs` one method per shop type. `Place.cs`, `Streamer` (in `World.cs`) load rooms as you approach.
 - `Drivable.cs` player driving, `Semi.cs` tractor and trailer models. `Traffic.cs` signals, cars, pedestrians. `World.cs` sun, sky, lights, audio. `GameUI.cs` menus, quality tiers.
+- `CityOuter.cs` suburbs, downtown towers, industrial blocks. `Country.cs` land, country roads and streaming; `CountryFlora.cs` trees, grass, rocks; `CountryPlaces.cs` village and farms; `CountryOutposts.cs` cabins, camp, lookout, wind farm; `Herds.cs` animals.
 - Menu **CityWalk** in the editor: rebuild catalog, preview the city without playing, build for Windows.
 
 ## Jobs and money
-Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance. Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
+Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance, farm runs (needs a pickup). Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
 Earnings buy things at shop counters, a home, and vehicles. Progress saves automatically.
 
 ## Your own apartment
@@ -23,3 +24,12 @@ Clear, cloudy, rain, storm, fog and snow, changing on their own every few game h
 
 ## Subway
 Six stations on a loop under the city, marked by SUBWAY signs and on the map (**M**). A ride costs $2 at the fare gates. Inner loop trains run clockwise and outer loop trains run anticlockwise, about 70 seconds apart; each station entrance serves one direction. Walk on board, move between cars or sit down, and get off at any stop.
+
+## City and country
+The city is 8 by 8 blocks: the old core, downtown towers to the north, suburbs at the edges and industrial blocks. Four roads lead out to a ring road through forests, farmland and foothills:
+
+- **Maple Hollow**, a village with shops, a chapel and houses, on the East Road.
+- Six farms with barns you can walk into, crops and animals.
+- **Stillwater** lake with a dock and campground, cabins in the woods, the **Lookout** at the top of Summit Road, and the Ridge wind farm.
+
+Every road can be driven, and the route line works across town and country. Vehicles are slower off road and stop at deep water and cliffs. Graphics quality in Settings also sets view distance, tree detail and grass.

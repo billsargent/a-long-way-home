@@ -653,6 +653,10 @@ MonoBehaviour:
     prefab: {fileID: 2373440064983963517, guid: e246803ae9c3bc043acdb3c20e4f770d, type: 3}
     size: {x: 2.3511875, y: 2.3119435, z: 0.7213184}
     tris: 8396
+  - name: stone_fire_pit
+    prefab: {fileID: 5003220054119019514, guid: 3f16db7d5eea4b14bbaa6bdb96b20fb9, type: 3}
+    size: {x: 1.4485407, y: 0.38837072, z: 1.4332792}
+    tris: 3887
   - name: tea_set_01
     prefab: {fileID: 4334484119213549018, guid: 8e707c93954892d4296fe9a2d58cfaf8, type: 3}
     size: {x: 0.9184874, y: 0.1649994, z: 0.4838835}
@@ -709,6 +713,14 @@ MonoBehaviour:
     prefab: {fileID: 3529293971505346576, guid: 88fd5ad990ea5e041a9a0162e163482f, type: 3}
     size: {x: 0.37467524, y: 0.21816176, z: 0.27068204}
     tris: 17850
+  - name: wooden_axe_02
+    prefab: {fileID: 1738880998558870078, guid: 9ddb636f88db40b48bf7f25e24e887f3, type: 3}
+    size: {x: 0.050925277, y: 0.70422626, z: 0.2257583}
+    tris: 2218
+  - name: wooden_bucket_02
+    prefab: {fileID: 6453847621741751871, guid: e823a3d351b92ca4b896063af49c0cb5, type: 3}
+    size: {x: 0.6153467, y: 0.3504457, z: 0.6163237}
+    tris: 7252
   - name: wooden_crate_02
     prefab: {fileID: 7741767805541977, guid: 092c4a34b8251834ab04fe312f855536, type: 3}
     size: {x: 1.1663613, y: 0.46398818, z: 0.5291366}
@@ -785,6 +797,54 @@ MonoBehaviour:
     prefab: {fileID: 4793440615347482751, guid: 1a6b1dcc3399c1c4686ed52d10168324, type: 3}
     size: {x: 6.9446793, y: 5.5195856, z: 4.3938127}
     tris: 1464
+  - name: animal_Alpaca
+    prefab: {fileID: 2240963724579932948, guid: 2d0a674df78f9ec4b896f0aaa4caf95a, type: 3}
+    size: {x: 0.43843558, y: 1.75, z: 1.5776088}
+    tris: 2060
+  - name: animal_Bull
+    prefab: {fileID: 6583211008091856911, guid: d840ee4f8cb81f94bb61a0580e638351, type: 3}
+    size: {x: 0.8793037, y: 1.75, z: 2.8537846}
+    tris: 2418
+  - name: animal_Cow
+    prefab: {fileID: 5347477041602104880, guid: aaf673e93be7f8c46849c21bcf5741c9, type: 3}
+    size: {x: 0.64270735, y: 1.6, z: 2.551523}
+    tris: 2450
+  - name: animal_Deer
+    prefab: {fileID: 4408212351881505591, guid: a3d1f0d8571be7344a93caaeda2b0754, type: 3}
+    size: {x: 0.56977326, y: 1.55, z: 1.6706566}
+    tris: 2096
+  - name: animal_Dog
+    prefab: {fileID: 5228864400529660605, guid: 86f2c082c14987045bd8985e908b8acd, type: 3}
+    size: {x: 0.34780964, y: 0.8, z: 0.9744053}
+    tris: 1950
+  - name: animal_Donkey
+    prefab: {fileID: 5638757112982132547, guid: ba5c6a8c97d8977449529a5d6d8fbfd4, type: 3}
+    size: {x: 0.5260272, y: 1.7, z: 2.2127764}
+    tris: 2000
+  - name: animal_Fox
+    prefab: {fileID: 5389927044037028728, guid: e5afe631049ae524e9caef58cf22b65b, type: 3}
+    size: {x: 0.34599185, y: 0.75, z: 1.4624555}
+    tris: 1848
+  - name: animal_Horse
+    prefab: {fileID: 2450747941768621595, guid: 0ca0e35778ce5574d973b7d7a1244dc1, type: 3}
+    size: {x: 0.65442926, y: 2.1, z: 2.6844146}
+    tris: 2182
+  - name: animal_Pig
+    prefab: {fileID: 3826262689848415529, guid: 385d1c9144af3e249959769e522fd7f1, type: 3}
+    size: {x: 0.5765982, y: 0.85, z: 1.6709063}
+    tris: 562
+  - name: animal_Sheep
+    prefab: {fileID: 7783430168345319212, guid: 8dfafb63e41068c439db12c44f9ccd90, type: 3}
+    size: {x: 0.47846717, y: 1.05, z: 1.4298521}
+    tris: 610
+  - name: animal_Stag
+    prefab: {fileID: 7066109931272647772, guid: 156db2671691dc0448205b5cada38d02, type: 3}
+    size: {x: 1.020251, y: 2.1, z: 2.0650623}
+    tris: 2051
+  - name: animal_WhiteHorse
+    prefab: {fileID: 4281536532969386792, guid: 6051eb46f5cd676438510e2e1e75e385, type: 3}
+    size: {x: 0.651483, y: 2.1, z: 2.6832802}
+    tris: 2182
   mats:
   - name: x_brick1
     mat: {fileID: 2100000, guid: 4f1319ce684a15848b99006d728bd7df, type: 2}
@@ -836,6 +896,30 @@ MonoBehaviour:
     mat: {fileID: 2100000, guid: affa1fac101256c4c8fbe1e22769064c, type: 2}
   - name: sign
     mat: {fileID: 2100000, guid: 4b71fecea3d10724d989b494b9336df3, type: 2}
+  - name: sign2
+    mat: {fileID: 2100000, guid: de372860238600c43bb26e24d2eccb8f, type: 2}
+  - name: x_siding
+    mat: {fileID: 2100000, guid: 90177614ab0a40e4786c1c5c7ebac6cf, type: 2}
+  - name: x_barn
+    mat: {fileID: 2100000, guid: 880224f0cc76ea649a2a7361d5538c91, type: 2}
+  - name: x_slate
+    mat: {fileID: 2100000, guid: 0ac2d806422484b4291d05548f47ccb0, type: 2}
+  - name: x_tiles
+    mat: {fileID: 2100000, guid: eaa29b7c202bce847a1b9f118f138aca, type: 2}
+  - name: x_shingle
+    mat: {fileID: 2100000, guid: eb488301c137f5b4486946d09cd27f15, type: 2}
+  - name: x_corr
+    mat: {fileID: 2100000, guid: dc24722f3c3564248965ffe9eb0c9dca, type: 2}
+  - name: x_wplank
+    mat: {fileID: 2100000, guid: 4c98a9a903756084db835f07e8854bdf, type: 2}
+  - name: x_rock
+    mat: {fileID: 2100000, guid: d80bf38135721474aad20c5a2d43dc7f, type: 2}
+  - name: x_gravel
+    mat: {fileID: 2100000, guid: 9f281f70840e440478d3fb01077387f7, type: 2}
+  - name: x_mud
+    mat: {fileID: 2100000, guid: b9846c9c9f7c2ca4983a6df8c9cb6952, type: 2}
+  - name: i_plank
+    mat: {fileID: 2100000, guid: 150888783a96cda41b930ea258c869de, type: 2}
   - name: sky_tower
     mat: {fileID: 2100000, guid: 2601505b84fba16459bc8b1ac8ce0839, type: 2}
   - name: i_wood
@@ -902,6 +986,12 @@ MonoBehaviour:
     mat: {fileID: 2100000, guid: c43d1ef5aebb8bb4bb4f07f5db4e19e2, type: 2}
   - name: i_signs
     mat: {fileID: 2100000, guid: 495b7d1040d1c404a9a4ce221f29edd4, type: 2}
+  - name: treecard
+    mat: {fileID: 2100000, guid: 2de0085883ad9cc4d8da34fe3a4be3fb, type: 2}
+  - name: grassblade
+    mat: {fileID: 2100000, guid: f91b11168347ff34b9f2612232793622, type: 2}
+  - name: terrain
+    mat: {fileID: 2100000, guid: b154f2a86a58c14428334d166bad76a6, type: 2}
   - name: window
     mat: {fileID: 2100000, guid: e9ecc19b04d85d84b950de34a15f7cd3, type: 2}
   - name: shopwin

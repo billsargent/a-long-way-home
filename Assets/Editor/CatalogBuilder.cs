@@ -10,10 +10,11 @@ public static class CatalogBuilder {
         cat.items.Clear(); cat.mats.Clear(); cat.clips.Clear();
         var log=new System.Text.StringBuilder();
         foreach(var g in AssetDatabase.FindAssets("t:Model",new[]{"Assets/Art"})){
-            var p=AssetDatabase.GUIDToAssetPath(g); if(p.Contains("/Humans/")||p.Contains("/HumanAnim/")||p.Contains("/Vehicles/")) continue;
+            var p=AssetDatabase.GUIDToAssetPath(g); if(p.Contains("/Humans/")||p.Contains("/HumanAnim/")||p.Contains("/Vehicles/")||p.Contains("/Animals/")) continue;
             var it=MakePrefab(p); if(it==null) continue; cat.items.Add(it);
             log.Append($"{it.name} {it.size.x:F2}x{it.size.y:F2}x{it.size.z:F2} t{it.tris}\n");
         }
+        foreach(var f in Directory.GetFiles("Assets/Art/Animals","*.glb")){ var it=Animal(f.Replace('\\','/')); if(it!=null){ cat.items.Add(it); log.Append($"{it.name} {it.size.x:F2}x{it.size.y:F2}x{it.size.z:F2} t{it.tris}\n"); } }
         BuildMaterials(cat); ActorBuilder.Build(cat,Save);
         foreach(var g in AssetDatabase.FindAssets("t:AudioClip",new[]{"Assets/Art"})) cat.clips.Add(AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(g)));
         EditorUtility.SetDirty(cat); AssetDatabase.SaveAssets();
@@ -68,7 +69,7 @@ public static class CatalogBuilder {
             string l=mn.ToLower(); string f= l.Contains("leave")? (l.Contains("birch")?"Birch_Leaves_Green":l.Contains("pine")?"Pine_Leaves":"Tree_Leaves") : (l.Contains("birch")?"Birch_Bark":"Tree_Bark");
             t=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Trees/"+f+".png"); if(!t)t=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Trees/"+f+".jpg");
             m.SetColor("_BaseColor",Color.white);
-            if(f.Contains("Leaves")){ m.EnableKeyword("_ALPHATEST_ON"); m.SetFloat("_AlphaTest",1); m.SetFloat("_Cull",0); m.SetFloat("_Wind",1); m.renderQueue=2450; m.SetFloat("_Spec",.03f); m.SetColor("_BaseColor",new Color(.95f,.95f,.85f)); }
+            if(f.Contains("Leaves")){ m.EnableKeyword("_ALPHATEST_ON"); m.SetFloat("_AlphaTest",1); m.SetFloat("_Cull",0); m.SetFloat("_Wind",1); m.renderQueue=2450; m.SetFloat("_Spec",.03f); m.SetColor("_BaseColor",new Color(.80f,.86f,.72f)); }
         }
         if(t&&t.name.Contains("_Leaves")&&dir.Contains("/PH/")){ m.EnableKeyword("_ALPHATEST_ON"); m.SetFloat("_AlphaTest",1); m.SetFloat("_Cull",0); m.renderQueue=2450; }
         if(t) m.SetTexture("_BaseMap",t);
@@ -77,5 +78,10 @@ public static class CatalogBuilder {
         m.SetFloat("_Indoor",indoor?1:0); m.enableInstancing=true;
         r=Save(m,key); made[key]=r; return r;
     }
+    static Catalog.Item Animal(string p){
+        var src=AssetDatabase.LoadAssetAtPath<GameObject>(p); if(!src) return null; string kind=Path.GetFileNameWithoutExtension(p); float want=kind switch{ "Cow"=>1.6f,"Bull"=>1.75f,"Horse" or "WhiteHorse"=>2.1f,"Donkey"=>1.7f,"Sheep"=>1.05f,"Alpaca"=>1.75f,"Pig"=>.85f,"Deer"=>1.55f,"Stag"=>2.1f,"Fox"=>.75f,"Dog"=>.8f,_=>1.5f };
+        var root=new GameObject("animal_"+kind); var go=Object.Instantiate(src,root.transform); go.name="m"; int tris=0; Bounds b=default; bool first=true;
+        foreach(var r in go.GetComponentsInChildren<Renderer>()){ var ms=r.sharedMaterials; for(int i=0;i<ms.Length;i++){ string key="animal_"+kind+"_"+(ms[i]?ms[i].name:"none").Replace('.','_').Replace(' ','_'); if(!made.TryGetValue(key,out var m)){ var c=Color.white; if(ms[i]) foreach(var pn in new[]{"baseColorFactor","_BaseColor","_Color"}) if(ms[i].HasProperty(pn)){ c=ms[i].GetColor(pn); break; } m=new Material(lit); m.SetColor("_BaseColor",c); m.SetFloat("_Smoothness",.15f); m.SetFloat("_Spec",.04f); m.enableInstancing=true; m=Save(m,key); made[key]=m; } ms[i]=m; } r.sharedMaterials=ms; if(first){ b=r.bounds; first=false; } else b.Encapsulate(r.bounds); var sm=r as SkinnedMeshRenderer; if(sm&&sm.sharedMesh) tris+=sm.sharedMesh.triangles.Length/3; r.lightProbeUsage=UnityEngine.Rendering.LightProbeUsage.Off; r.reflectionProbeUsage=UnityEngine.Rendering.ReflectionProbeUsage.Off; if(sm) sm.quality=SkinQuality.Bone2; }
+        if(first){ Object.DestroyImmediate(root); return null; } float k=want/b.size.y; go.transform.localScale*=k; go.transform.position=-new Vector3(b.center.x,b.min.y,b.center.z)*k; var pf=PrefabUtility.SaveAsPrefabAsset(root,"Assets/Gen/Prefabs/animal_"+kind+".prefab"); Object.DestroyImmediate(root); return new Catalog.Item{ name="animal_"+kind,prefab=pf,size=b.size*k,tris=tris }; }
     static void BuildMaterials(Catalog c){ MatLib.Build(c,Save); }
 }
