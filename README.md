@@ -3,9 +3,9 @@ A walkable city with 84 enterable, furnished buildings, traffic and a day/night 
 
 Open `Assets/Scenes/City.unity` and press Play, or run the build in `Builds/CityWalk`.
 
-WASD walk, Shift jog, Space hop, E use, M map (click to travel), T skip time, F3 fps, Esc settings. Gamepads work.
+WASD walk, Shift jog, Space hop, E use, F drive, M map (click to travel), T skip time, F3 fps, Esc settings. Driving: WASD, Space brake, H horn, C view, F get out. Gamepads are supported (untested).
 
 - `City.cs` streets, blocks, building shells. Change the seed or `Kinds` to get a different city.
 - `Interiors.cs` one method per shop type. `Place.cs`, `Streamer` (in `World.cs`) load rooms as you approach.
-- `Traffic.cs` signals, cars, pedestrians. `World.cs` sun, sky, lights, audio. `GameUI.cs` menus, quality tiers.
+- `Drivable.cs` player driving, `Semi.cs` tractor and trailer models. `Traffic.cs` signals, cars, pedestrians. `World.cs` sun, sky, lights, audio. `GameUI.cs` menus, quality tiers.
 - Menu **CityWalk** in the editor: rebuild catalog, preview the city without playing, build for Windows.

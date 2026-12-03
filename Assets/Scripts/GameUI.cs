@@ -1,7 +1,7 @@
 using System.Collections; using System.Collections.Generic; using System.Linq; using UnityEngine; using UnityEngine.EventSystems; using UnityEngine.InputSystem; using UnityEngine.InputSystem.UI; using UnityEngine.Rendering.Universal; using UnityEngine.UI;
 /// Title, HUD, map, reader and settings. Built in code with uGUI.
 public class GameUI : MonoBehaviour {
-    public static GameUI I; public static bool Indoors; Canvas cv; RectTransform root; GameObject title,hud,pause,map,reader,loading; Text prompt,toast,place,placeSub,clock,found,loadT,readT,fps,mapInfo; Image loadBar,promptBg,placeBg; float toastT,placeT; RectTransform youDot,mapArea; readonly Dictionary<Place,(Image im,Text tx)> mapCells=new(); bool playing; System.Action onStart; Button startBtn;
+    public static GameUI I; public static bool Indoors; Canvas cv; RectTransform root; GameObject title,hud,pause,map,reader,loading; Text speed,prompt,toast,place,placeSub,clock,found,loadT,readT,fps,mapInfo; Image loadBar,promptBg,placeBg; float toastT,placeT; RectTransform youDot,mapArea; readonly Dictionary<Place,(Image im,Text tx)> mapCells=new(); bool playing; System.Action onStart; Button startBtn;
     static readonly Color Ink=City.Hex("14181C"),Paper=City.Hex("F6EFE2"),Accent=City.Hex("F2B84B"),Dim=new(1,.97f,.9f,.72f);
     Font F=>Catalog.I.uiFont;
     public static string Clock(){ float h=DayNight.I.hour; int hh=(int)h,mm=(int)((h-hh)*60); return $"{(hh+11)%12+1}:{mm/10*10:00} {(hh<12?"am":"pm")}"; }
@@ -20,8 +20,8 @@ public class GameUI : MonoBehaviour {
         { var r=R("HUD",root,O,I1,O,O); hud=r.gameObject; var dot=R("dot",r,C,C,new(-2,-2),new(2,2)); Img(dot,new(1,1,1,.75f)); var pr=R("prompt",r,new(.5f,.5f),new(.5f,.5f),new(-230,-120),new(230,-72)); promptBg=Img(pr,new(.06f,.07f,.08f,.62f)); prompt=T(R("t",pr,O,I1,O,O),"",24,Paper); prompt.supportRichText=true;
           placeBg=Img(R("pbg",r,new(.5f,1),new(.5f,1),new(-360,-244),new(360,-84)),new(.05f,.06f,.07f,0));
           place=T(R("place",r,new(.5f,1),new(.5f,1),new(-700,-190),new(700,-100)),"",60,Paper,TextAnchor.MiddleCenter,Catalog.I.titleFont); Shade(place); placeSub=T(R("sub",r,new(.5f,1),new(.5f,1),new(-700,-230),new(700,-190)),"",24,Accent); Shade(placeSub);
-          toast=T(R("toast",r,new(.5f,0),new(.5f,0),new(-600,110),new(600,200)),"",28,Paper); Shade(toast); clock=T(R("clock",r,I1,I1,new(-260,-64),new(-32,-24)),"",26,Paper,TextAnchor.MiddleRight); Shade(clock); found=T(R("found",r,I1,I1,new(-400,-98),new(-32,-64)),"",20,Dim,TextAnchor.MiddleRight); Shade(found); fps=T(R("fps",r,new(0,1),new(0,1),new(32,-60),new(400,-24)),"",18,Dim,TextAnchor.MiddleLeft); Shade(fps);
-          var hl=T(R("help",r,O,O,new(32,24),new(900,56)),"WASD walk    Shift jog    E use    M map    T skip time    Esc menu",18,Dim,TextAnchor.MiddleLeft); Shade(hl); StartCoroutine(FadeHelp(hl)); hud.SetActive(false); }
+          toast=T(R("toast",r,new(.5f,0),new(.5f,0),new(-600,110),new(600,200)),"",28,Paper); Shade(toast); speed=T(R("speed",r,new(1,0),new(1,0),new(-360,28),new(-40,120)),"",58,Paper,TextAnchor.MiddleRight); Shade(speed); clock=T(R("clock",r,I1,I1,new(-260,-64),new(-32,-24)),"",26,Paper,TextAnchor.MiddleRight); Shade(clock); found=T(R("found",r,I1,I1,new(-400,-98),new(-32,-64)),"",20,Dim,TextAnchor.MiddleRight); Shade(found); fps=T(R("fps",r,new(0,1),new(0,1),new(32,-60),new(400,-24)),"",18,Dim,TextAnchor.MiddleLeft); Shade(fps);
+          var hl=T(R("help",r,O,O,new(32,24),new(900,56)),"WASD walk    Shift jog    E use    F drive    M map    T skip time    Esc menu",18,Dim,TextAnchor.MiddleLeft); Shade(hl); StartCoroutine(FadeHelp(hl)); hud.SetActive(false); }
         // title
         { var r=R("Title",root,O,I1,O,O); title=r.gameObject; Img(R("grad",r,O,new(.42f,1),O,O),new(.05f,.06f,.08f,.72f)); T(R("t",r,new(0,.5f),new(0,.5f),new(110,90),new(800,270)),"City Walk",120,Paper,TextAnchor.MiddleLeft,Catalog.I.titleFont); T(R("s",r,new(0,.5f),new(0,.5f),new(116,10),new(760,60)),"Eighty-four doors. Every one of them opens.",26,Dim,TextAnchor.MiddleLeft); startBtn=Btn(r,new(0,.5f),new(266,-70),new(300,64),"Start walking",Begin,true); Btn(r,new(0,.5f),new(266,-150),new(300,56),"Settings",()=>Show(pause)); Btn(r,new(0,.5f),new(266,-220),new(300,56),"Quit",Quit); title.SetActive(false); }
         BuildPause();
@@ -55,6 +55,7 @@ public class GameUI : MonoBehaviour {
 #endif
     }
     public void Prompt(string key,string s){ bool on=s!=null; if(promptBg.enabled!=on){ promptBg.enabled=on; prompt.enabled=on; } if(on){ string t=$"<color=#F2B84B>{key}</color>   {s}"; if(prompt.text!=t) prompt.text=t; } }
+    public void Speed(float mph){ string t=mph<0?"":$"{mph:0} <size=24>mph</size>"; if(speed.text!=t) speed.text=t; }
     public void Toast(string s){ toast.text=s; toastT=3.4f; }
     public void Enter(Place p){ bool first=!p.visited; p.visited=true; PlayerPrefs.SetInt("v_"+p.title,1); place.text=p.title; placeSub.text=first?$"{p.kind}   -   discovered":p.kind; placeT=3.6f; int n=City.I.places.Count(q=>q.visited); found.text=$"{n} / {City.I.places.Count} places"; if(first) Sfx.Ui("confirmation_001",.3f); if(n==City.I.places.Count&&first) Toast("That's every door in the city. You know this place better than anyone."); }
     public void Read(string s){ readT.text=s; reader.SetActive(true); Player.I.frozen=true; readAt=Time.unscaledTime; } float readAt;
