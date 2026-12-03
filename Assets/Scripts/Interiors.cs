@@ -50,10 +50,18 @@ public partial class Interiors {
     }
     void Stairs(){
         float W2=w/2,x=-W2+.85f; int n=22; float rise=G2/n, run=.265f, z0=10.2f-.1f-n*run; Color c=Hex("B9B2A6");
-        for(int i=0;i<n;i++){ mk.Box("i_oak",new(x,(i+1)*rise-.03f,z0+(i+.5f)*run),new(1.6f,.06f,run+.03f),W,63); mk.Box("i_paint",new(x,(i+.5f)*rise,z0+i*run+.02f),new(1.6f,rise,.03f),Hex("EFEAE0"),1); }
-        for(int i=0;i<n;i+=2){ mk.Box("i_metal",new(x+.8f,(i+1)*rise+.45f,z0+(i+.5f)*run),new(.03f,.9f,.03f),Hex("26282A"),15); }
-        // solid side + sloped handrail
-        Vector3 a=new(x+.8f,.95f,z0),b=new(x+.8f,G2+.95f,z0+n*run); for(int i=0;i<n;i++){ Vector3 p0=Vector3.Lerp(a,b,i/(float)n),p1=Vector3.Lerp(a,b,(i+1f)/n); mk.Quad("i_oak",p0+Vector3.left*.03f,p1+Vector3.left*.03f,p1+Vector3.right*.03f,p0+Vector3.right*.03f,W); mk.Quad("i_oak",p0+new Vector3(.03f,-.05f,0),p0+Vector3.right*.03f,p1+Vector3.right*.03f,p1+new Vector3(.03f,-.05f,0),W); mk.Quad("i_paint",new(x+.8f,i*rise-.2f<0?0:i*rise-.2f,p0.z),new(x+.8f,(i+1)*rise,p0.z),new(x+.8f,(i+1)*rise,p1.z),new(x+.8f,i*rise-.2f<0?0:i*rise-.2f,p1.z),Hex("E8E2D6")); }
+        // the treads overhang the side panel by 3 cm, so no two faces share a plane; everything runs to the wall on the left
+        float xl=-W2, xs=x+.77f, xr=x+.8f, xp=x+.72f; Color side=Hex("E8E2D6"), under=Hex("D9D2C4");
+        for(int i=0;i<n;i++){ float za=z0+i*run,zb=za+run,yt=(i+1)*rise,yb=Mathf.Max(0,i*rise-.2f),back=i==n-1?10.2f:zb+.03f;
+            mk.Box("i_oak",new((xl+xr)/2,yt-.03f,(za-.015f+back)/2),new(xr-xl,.06f,back-za+.015f),W,59);
+            mk.Quad("i_paint",new(xl,i*rise,za+.02f),new(xl,yt-.05f,za+.02f),new(xs,yt-.05f,za+.02f),new(xs,i*rise,za+.02f),Hex("EFEAE0"));
+            mk.Quad("i_paint",new(xs,yb,za+.02f),new(xs,yt-.05f,za+.02f),new(xs,yt-.05f,zb+.02f),new(xs,yb,zb+.02f),side);
+            if(yb>0) mk.Quad("i_paint",new(xl,yb,zb+.02f),new(xl,yb,za+.02f),new(xs,yb,za+.02f),new(xs,yb,zb+.02f),under);
+            float yn=i==n-1?yt-.05f:Mathf.Max(0,(i+1)*rise-.2f); if(yn>yb) mk.Quad("i_paint",new(xs,yb,zb+.02f),new(xs,yn,zb+.02f),new(xl,yn,zb+.02f),new(xl,yb,zb+.02f),under); }
+        for(int i=0;i<n;i+=2) mk.Box("i_metal",new(xp,(i+1)*rise+.405f,z0+(i+.5f)*run),new(.03f,.81f,.03f),Hex("26282A"),15);
+        // sloped handrail, closed on every side
+        { Vector3 a=new(xp,.95f,z0),b=new(xp,G2+.95f,z0+n*run),l=Vector3.left*.03f,r=Vector3.right*.03f,dn=Vector3.down*.06f;
+            mk.Quad("i_oak",a+l,b+l,b+r,a+r,W); mk.Quad("i_oak",a+r+dn,a+r,b+r,b+r+dn,W); mk.Quad("i_oak",b+l+dn,b+l,a+l,a+l+dn,W); mk.Quad("i_oak",b+l+dn,a+l+dn,a+r+dn,b+r+dn,W); mk.Quad("i_oak",a+l+dn,a+l,a+r,a+r+dn,W); mk.Quad("i_oak",b+r+dn,b+r,b+l,b+l+dn,W); }
         var ramp=new GameObject("ramp"); ramp.transform.SetParent(col.transform,false); float L=n*run; float ang=Mathf.Atan2(G2,L)*Mathf.Rad2Deg; ramp.transform.localPosition=new(x,G2/2,z0+L/2); ramp.transform.localEulerAngles=new(-ang,0,0); var bc=ramp.AddComponent<BoxCollider>(); float len=Mathf.Sqrt(L*L+G2*G2)+.2f; bc.size=new(1.6f,.2f,len); bc.center=new(0,-.1f,0);
         Coll(new(x+.82f,G2/2+.5f,z0+L*.75f),new(.06f,G2+1f,L*.5f)); Coll(new(x+.82f,1f,z0+L*.35f),new(.06f,2f,L*.4f));
         // upper floor slab colliders around the hole
