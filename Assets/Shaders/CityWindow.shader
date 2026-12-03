@@ -55,11 +55,11 @@ Shader "City/Window"
                     if(cx>1-cw){ half s=.75+.25*sin(i.uv.x*70); room=lerp(half3(.72,.68,.62),half3(.45,.5,.6),frac(r*5))*s*lerp(.55,.12+.7*lit,_CityNight); }
                     if(i.uv.y>1-0.5*frac(r*3.3)*step(.4,r)) room=half3(.7,.68,.64)*lerp(.6,.1+.7*lit,_CityNight)*(.9+.1*step(.5,frac(i.uv.y*24)));
                 }
-                half fr=0.07+0.75*pow(1-saturate(dot(n,v)),3);
+                half fr=0.07+0.75*pow(max(1-saturate(dot(n,v)),1e-4),3);
                 half3 rd=reflect(-v,n);
                 half3 col=lerp(room,CitySky(rd),fr);
                 Light m=GetMainLight(); half3 hh=normalize(m.direction+v);
-                col+=m.color*pow(saturate(dot(n,hh)),200)*.8;
+                col+=m.color*pow(max(saturate(dot(n,hh)),1e-4),200)*.8;
                 if(_Tower>.5){ half2 f=step(half2(.14,.2),uv0)*step(uv0,half2(.86,.8)); half cb=frac(i.c.b*5.0); half3 w=cb<.2?half3(.46,.20,.14):cb<.4?half3(.62,.52,.40):cb<.6?half3(.36,.38,.42):cb<.8?half3(.66,.63,.58):half3(.30,.17,.13); half3 wc=w*(SampleSH(n)+m.color*saturate(dot(n,m.direction))); col=lerp(wc,col,f.x*f.y);} col=MixFog(col,i.fog);
                 return half4(col,1);
             }

@@ -17,14 +17,14 @@ Shader "City/Glass"
             struct V{float4 p:SV_POSITION;float3 wp:TEXCOORD1;float3 n:TEXCOORD2;half fog:TEXCOORD3;};
             V vert(A i){V o;o.wp=TransformObjectToWorld(i.p.xyz);o.p=TransformWorldToHClip(o.wp);o.n=TransformObjectToWorldNormal(i.n);o.fog=ComputeFogFactor(o.p.z);return o;}
             half4 frag(V i, bool ff:SV_IsFrontFace):SV_Target{
-                float3 n=normalize(i.n); if(!ff)n=-n; float3 v=GetWorldSpaceNormalizeViewDir(i.wp);
-                half fr=pow(1-saturate(dot(n,v)),4);
+                float3 n=SafeNormalize(i.n); if(!ff)n=-n; float3 v=GetWorldSpaceNormalizeViewDir(i.wp);
+                half fr=pow(max(1-saturate(dot(n,v)),1e-4),4);
                 half3 rd=reflect(-v,n);
                 half3 sky=CitySky(rd);
                 half outside=ff?1:0.25;
                 half a=saturate(_Tint.a+fr*.6*outside);
                 half3 col=lerp(_Tint.rgb*(0.25+0.5*(1-_CityNight)),sky,saturate(fr*1.2+.35)*outside);
-                return half4(MixFog(col,i.fog),a);
+                return half4(min(max(MixFog(col,i.fog),0),24),saturate(a));
             }
             ENDHLSL
         }
