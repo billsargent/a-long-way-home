@@ -1,5 +1,5 @@
 using System.Collections.Generic; using UnityEngine;
-/// Every prefab, material and clip the runtime city generator needs. Built by CityWalk > Rebuild Catalog.
+/// Every prefab, material and clip the runtime city generator needs. Built by Long Way Home > Rebuild Catalog.
 public class Catalog : ScriptableObject {
     [System.Serializable] public class Item { public string name; public GameObject prefab; public Vector3 size; public int tris; }
     [System.Serializable] public class Mat { public string name; public Material mat; }

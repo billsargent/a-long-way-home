@@ -1,7 +1,7 @@
 # Long Way Home
 Two cities, Alderton and Saltmere, the countryside around them and the Coast Highway between: 807 enterable, furnished places, traffic, weather and a day/night cycle. Unity 6000.6, URP.
 
-Open `Assets/Scenes/City.unity` and press Play, or run the build in `Builds/CityWalk`.
+Open `Assets/Scenes/City.unity` and press Play, or run the build in `Builds/LongWayHome`.
 
 WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to move, click to travel), T skip time, F3 fps, Esc settings. Driving: WASD, Space brake, H horn, C view, F get out. Gamepads are supported (untested).
 
@@ -11,7 +11,7 @@ WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to m
 - `Highway.cs` the Coast Highway and its services, `Coast.cs` sea, beach, pier, big wheel and lighthouse, `Tram.cs` Saltmere's trams. `Subway.cs`, `SubwayBuild.cs` both subway lines.
 - `CityOuter.cs` suburbs, downtown towers, industrial blocks. `Country.cs` land, country roads and streaming; `CountryFlora.cs` trees, grass, rocks; `CountryPlaces.cs` village and farms; `CountryOutposts.cs` cabins, camp, lookout, wind farm; `Herds.cs` animals; `CountryExtras.cs` fields, co-op, cottages, hedges and undergrowth; `Farming.cs` crops and owned farms, `Machines.cs` tractors, tools and combines, `FarmUI.cs` farm screens.
 - `Harbor.cs` harbor and the land around Saltmere, `Ship.cs` and `ShipDecks.cs` the cruise ship, `Airport.cs`, `Plane.cs` aircraft and flying.
-- Menu **CityWalk** in the editor: rebuild catalog, preview the city without playing, build for Windows.
+- Menu **Long Way Home** in the editor: rebuild catalog, preview the city without playing, build for Windows.
 
 ## Jobs and money
 Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance, farm runs (needs a pickup), field work (uses the farmer's machines), tram driver (in Saltmere). Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
@@ -61,3 +61,8 @@ Use the board at a farm's gate to buy it. The price includes the land, animals a
 5. **Sell**: empty into your silo and sell by phone, or haul it to the Grain Co-op by Maple Hollow for about a fifth more.
 
 Fields are saved cell by cell. No money yet? Take Field work on the phone.
+
+## Releases
+Push a tag such as `v0.2.0`, or run **Release** on the Actions tab with a version. The workflow builds the Windows player and publishes it with notes from the merged pull requests.
+
+It needs a Unity licence in the repository secrets: `UNITY_EMAIL`, `UNITY_PASSWORD`, and either `UNITY_LICENSE` (the contents of a Personal `.ulf` file) or `UNITY_SERIAL`.
