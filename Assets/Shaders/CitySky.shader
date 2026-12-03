@@ -16,7 +16,7 @@ Shader "City/Sky"
                 return lerp(lerp(Hash21(i),Hash21(i+float2(1,0)),f.x),lerp(Hash21(i+float2(0,1)),Hash21(i+float2(1,1)),f.x),f.y);}
             half4 frag(V i):SV_Target{
                 float3 d=normalize(i.d);
-                half3 c=CitySky(d);
+                half3 c=CitySky(float3(d.x,max(d.y,.004),d.z));
                 float s=saturate(dot(d,_CitySunDir.xyz));
                 c+=_CitySunCol.rgb*(pow(s,900)*6+pow(s,24)*.22+pow(s,5)*.10);
                 if(d.y>0.015){

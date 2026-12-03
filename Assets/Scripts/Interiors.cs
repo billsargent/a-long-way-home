@@ -1,6 +1,6 @@
 using System.Collections.Generic; using UnityEngine; using UnityEngine.Rendering;
 /// Builds the furnished inside of a Place. Local frame: front door at z=0, room runs to +z.
-public class Interiors {
+public partial class Interiors {
     Place P; MeshKit mk; Transform root; GameObject col; System.Random rng; float w,d,h,y0; readonly List<(Rect r,float y)> occ=new(); bool upstairs; string upFloor,upWall; Color upCol; readonly List<(Vector2 p,float y)> stood=new();
     float F(float a,float b)=>a+(float)rng.NextDouble()*(b-a); int Rn(int a,int b)=>rng.Next(a,b); T Pick<T>(params T[] a)=>a[rng.Next(a.Length)]; bool Ch(float p)=>rng.NextDouble()<p;
     static Color Hex(string s)=>City.Hex(s); static readonly Color W=Color.white;
@@ -17,8 +17,8 @@ public class Interiors {
             case "Bookstore": Bookstore(); break; case "Library": Library(); break; case "Grocery": Grocery(); break; case "Cafe": Cafe(); break; case "Bakery": Bakery(); break;
             case "Restaurant": Restaurant(); break; case "Bar": Bar(); break; case "Clothing": Clothing(); break; case "Electronics": Electronics(); break; case "Records": Records(); break; case "Arcade": Arcade(); break;
             case "Furniture": Furniture(); break; case "Florist": Florist(); break; case "Barber": Barber(); break; case "Toys": Toys(); break; case "Gallery": Gallery(); break; case "Office": Office(); break;
-            case "Hardware": Hardware(); break; case "Laundry": Laundry(); break; case "Hotel": Hotel(); break; case "Bank": Bank(); break; case "Pets": Pets(); break; default: Apartment(); break; }
-        FrontGlass();
+            case "Hardware": Hardware(); break; case "Laundry": Laundry(); break; case "Hotel": Hotel(); break; case "Bank": Bank(); break; case "Pets": Pets(); break; case "House": House(); break; case "Warehouse": Warehouse(); break; default: Apartment(); break; }
+        if(P.kind!="House") FrontGlass();
         mk.Build(root,false); g.SetActive(false);
     }
     // ------------------------------------------------------------- shell

@@ -86,7 +86,7 @@ Shader "City/Lit"
                 }
                 if(_CitySnow>.01&&indoor<.5&&_Snow>.01){
                     float nz=_Snow>.9?ValueNoise(i.wp.xz*.8)*.6+ValueNoise(i.wp.xz*3.1)*.4:.5; half cov=smoothstep(.45,.8,gn.y+(nz-.5)*.35)*saturate(_CitySnow*1.7-(1-nz)*.6)*_Snow;
-                    if(_Snow>.9&&gn.y>.9&&i.wp.y<.1){ float2 g=abs(frac(i.wp.xz/78+.5)-.5)*78; bool onX=g.x<7,onZ=g.y<7; float tr=0; float2 w=abs(abs(g-1.9)-.78); if(onX) tr=max(tr,smoothstep(.42,.12,w.x)); if(onZ) tr=max(tr,smoothstep(.42,.12,w.y)); if(onX&&onZ) tr=max(tr,.55); cov*=1-tr*.8; alb=lerp(alb,half3(.42,.42,.43),tr*_CitySnow*.35*(onX||onZ)); }
+                    if(_Snow>.9&&gn.y>.9&&i.wp.y<.1&&max(abs(i.wp.x),abs(i.wp.z))<320){ float2 g=abs(frac(i.wp.xz/78+.5)-.5)*78; bool onX=g.x<7,onZ=g.y<7; float tr=0; float2 w=abs(abs(g-1.9)-.78); if(onX) tr=max(tr,smoothstep(.42,.12,w.x)); if(onZ) tr=max(tr,smoothstep(.42,.12,w.y)); if(onX&&onZ) tr=max(tr,.55); cov*=1-tr*.8; alb=lerp(alb,half3(.42,.42,.43),tr*_CitySnow*.35*(onX||onZ)); }
                     alb=lerp(alb,half3(.60,.63,.69)*lerp(.86,1.08,nz),cov); spec=lerp(spec,.05,cov); smo=lerp(smo,.3,cov); n=normalize(lerp(n,gn,cov*.6)); pud*=1-cov; wet*=1-cov;
                 }
                 half gloss=exp2(smo*9+1);

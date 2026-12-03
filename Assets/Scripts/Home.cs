@@ -9,15 +9,15 @@ public class Home : MonoBehaviour {
     public static int Price(Place p){ var v=p.worldBounds.center; float near=Mathf.Min(Vector2.Distance(new(v.x,v.z),new(-39,39)),Vector2.Distance(new(v.x,v.z),new(39,-39))); return Mathf.RoundToInt((1200+(p.w-16)*160+Mathf.Clamp01(1-near/150)*900)/50)*50; }
     public static int Rent(Place p)=>Mathf.RoundToInt(Price(p)/40f/5)*5; public static int Resale(Place p)=>Mathf.RoundToInt(Price(p)*.8f/10)*10;
     // ------------------------------------------------------------- moving
-    public void Init(){ lastHour=DayNight.I.hour; if(D.home=="") return; place=City.I.places.Find(p=>p.title==D.home); if(!place){ D.home=""; return; } if(!D.v2){ foreach(var q in D.placed) if(Homeware.Flip(q.item)||q.item.StartsWith("a_")) q.yaw+=180; AddBed(); } Dress(); }
+    public void Init(){ lastHour=DayNight.I.hour; if(D.home=="") return; place=City.I.places.Find(p=>p.title==D.home); if(!place){ D.home=""; return; } place.owned=true; if(!D.v2){ foreach(var q in D.placed) if(Homeware.Flip(q.item)||q.item.StartsWith("a_")) q.yaw+=180; AddBed(); } Dress(); }
     /// Every flat comes with a plain bed, upstairs against the bedroom wall.
     void AddBed(){ float w=place.w-.5f,d=place.interiorDepth-.05f; D.v2=true; D.placed.Add(new Save.Placed{ item=FreeBed,pos=new(w*.28f,Up+.012f,d*.52f-1.5f),yaw=0 }); Save.Write(); }
     public void MoveIn(Place p,bool rent){ if(p.kind!="Apartment"||D.home==p.title) return; if(!Save.Spend(rent?Rent(p):Price(p))) return; if(D.home!="") Leave(null); D.home=p.title; D.rent=rent; D.owed=0; D.decor=new Save.Decor(); place=p; AddBed(); Rebuild(p); Save.Write(); GameUI.I.Close(); GameUI.I.Fade(); GameUI.I.Toast(rent?$"{p.title} is yours for ${Rent(p)} a day. Press J for My home.":$"{p.title} is yours. Press J for My home."); }
     /// Moves out. Everything you placed goes back to your things; a bought flat is sold.
     public void Leave(string why){ var old=place; if(!old){ D.home=""; return; } Cancel(); foreach(var q in D.placed) D.things.Add(q.item); D.things.RemoveAll(x=>x==FreeBed); D.placed.Clear(); if(!D.rent){ int n=Resale(old); D.money+=n; GameUI.I.Money(n); } D.home=""; D.rent=false; D.owed=0; D.rest=0; place=null; Rebuild(old); Save.Write(); if(why!=null){ GameUI.I.Close(); GameUI.I.Fade(); GameUI.I.Toast(why); } }
     /// Interiors are generated, so a flat is simply generated again: with the tenant's furniture, or bare with yours.
-    void Rebuild(Place p){ p.owned=D.home==p.title; var old=p.interior; bool on=old.activeSelf; foreach(var g in made.Keys) Homeware.Scrap(g); made.Clear(); lit.Clear(); Interact.All.RemoveAll(s=>!s.root||s.root==old.transform||s.root.IsChildOf(old.transform)); foreach(Transform t in old.transform){ var mf=t.GetComponent<MeshFilter>(); if(mf) Destroy(mf.sharedMesh); } old.SetActive(false); Destroy(old); p.lampPos.Clear(); Interiors.Build(p); p.interior.SetActive(on); if(p.owned) Dress(); }
-    void Dress(){ fixtures=new List<Vector3>(place.lampPos); foreach(var q in D.placed) Make(q); Mood(); }
+    void Rebuild(Place p){ p.owned=D.home==p.title; bool on=p.interior&&p.interior.activeSelf; foreach(var g in made.Keys) Homeware.Scrap(g); made.Clear(); lit.Clear(); p.Scrap(); Interiors.Build(p); p.interior.SetActive(on); p.fakeGlass.SetActive(!on); if(p.owned) Dress(); }
+    void Dress(){ place.Ensure(); fixtures=new List<Vector3>(place.lampPos); foreach(var q in D.placed) Make(q); Mood(); }
     public void Redo(){ Save.Write(); Rebuild(place); Sfx.Ui("confirmation_001",.3f); }
     // ------------------------------------------------------------- days and sleep
     public void SyncHour(){ lastHour=DayNight.I.hour; }

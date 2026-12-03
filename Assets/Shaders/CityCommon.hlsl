@@ -13,15 +13,17 @@ float Hash21(float2 p){ p=frac(p*float2(123.34,456.21)); p+=dot(p,p+45.32); retu
 // Weather globals, driven by Weather.cs
 float _CityWet,_CityRain,_CitySnow;
 float ValueNoise(float2 p){ float2 i=floor(p),f=frac(p); f=f*f*(3-2*f); return lerp(lerp(Hash21(i),Hash21(i+float2(1,0)),f.x),lerp(Hash21(i+float2(0,1)),Hash21(i+1),f.x),f.y); }
-// City grid: 4x4 blocks on a 78 m pitch, buildings reach 28 m from each block centre (City.cs).
-bool OpenBlock(float2 c){ return (c.x==1&&c.y==2)||(c.x==2&&c.y==1); }
-bool InBlock(float3 p){ float2 c=floor((p.xz+156)/78); float2 l=abs(p.xz-(c*78-117)); if(any(c<0)||any(c>3)) return any(abs(p.xz)>169.3); return l.x<28.1&&l.y<28.1&&l.y>7.9&&!OpenBlock(c)&&p.y<30; }
+// City grid: 8x8 blocks on a 78 m pitch, buildings reach 28 m from each block centre (City.cs). One bit per built-up block.
+float _CityBlocks[8]; float4x4 _CityRoomM; float4 _CityRoomS;
+bool OpenBlock(float2 c){ if(any(c<0)||any(c>7)) return true; return fmod(floor(_CityBlocks[(int)c.y]/exp2(c.x)+.01),2)<.5; }
+bool InRoom(float3 p){ if(_CityRoomS.x<=0) return false; float3 l=mul(_CityRoomM,float4(p,1)).xyz; return abs(l.x)<_CityRoomS.x&&l.y<_CityRoomS.y&&l.z>0&&l.z<_CityRoomS.z; }
+bool InBlock(float3 p){ if(InRoom(p)) return true; float2 c=floor((p.xz+312)/78); float2 l=abs(p.xz-(c*78-273)); return l.x<28.1&&l.y<28.1&&l.y>7.9&&p.y<30&&!OpenBlock(c); }
 // What a wet street mirrors: the facades across the road, or the sky above them.
 void MirrorBlock(float2 c,float3 p,float3 r,inout float tb,inout float2 cb){
-    if(OpenBlock(c)) return; float2 m=c*78-117, inv=1/(r.xz+1e-4*(abs(r.xz)<1e-4)); float2 t0=(m-28-p.xz)*inv, t1=(m+28-p.xz)*inv; float2 a=min(t0,t1),b=max(t0,t1); float tn=max(a.x,a.y),tf=min(b.x,b.y);
+    if(OpenBlock(c)) return; float2 m=c*78-273, inv=1/(r.xz+1e-4*(abs(r.xz)<1e-4)); float2 t0=(m-28-p.xz)*inv, t1=(m+28-p.xz)*inv; float2 a=min(t0,t1),b=max(t0,t1); float tn=max(a.x,a.y),tf=min(b.x,b.y);
     if(tn>0&&tn<tf&&tn<tb){ tb=tn; cb=c; } }
 half3 StreetMirror(float3 p,float3 r){
-    r.y=max(r.y,.02); half3 sky=CitySky(r); float2 c=floor((p.xz+156)/78), s=sign(p.xz-(c*78-117)); float tb=1e5; float2 cb=0;
+    r.y=max(r.y,.02); half3 sky=CitySky(r); float2 c=floor((p.xz+312)/78), s=sign(p.xz-(c*78-273)); float tb=1e5; float2 cb=0;
     MirrorBlock(c,p,r,tb,cb); MirrorBlock(c+float2(s.x,0),p,r,tb,cb); MirrorBlock(c+float2(0,s.y),p,r,tb,cb);
     if(tb>9e4) return sky; float3 h=p+r*tb; float u=dot(h.xz,float2(1,1)); float part=floor(u/18.7); float k=Hash21(cb+part); float top=9+k*9;
     half3 wall=lerp(half3(.42,.26,.2),half3(.55,.52,.47),frac(k*5.3))*lerp(.55,.10,_CityNight); float2 g=float2(u/2.6,h.y/3.2); float2 f=frac(g); float win=step(.25,f.x)*step(f.x,.75)*step(.25,f.y)*step(f.y,.8); float lit=step(.55,Hash21(floor(g)+cb)); half3 wc=lerp(sky*.35,half3(1.0,.78,.48)*lit*.9,_CityNight);
