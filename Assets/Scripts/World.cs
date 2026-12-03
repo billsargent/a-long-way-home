@@ -64,6 +64,7 @@ public class Ambience : MonoBehaviour {
     AudioSource city,birds,crick,room,music; readonly AudioClip[] tunes=new AudioClip[4]; int want=-1; public static float MusicVol=.55f;
     AudioSource S(AudioClip c){ var a=gameObject.AddComponent<AudioSource>(); a.clip=c; a.loop=true; a.volume=0; a.playOnAwake=false; if(c) a.Play(); return a; }
     public void Init(){ city=S(Synth.CityBed()); birds=S(Synth.Birds()); crick=S(Synth.Crickets()); room=S(Synth.Room()); music=S(null); for(int i=0;i<4;i++) tunes[i]=Synth.Music(11+i*7); }
+    public void Stop(){ want=-1; music.Stop(); music.clip=null; }
     public void Play(int i){ want=i%4; music.clip=tunes[want]; music.Play(); }
     void Update(){ var d=DayNight.I; if(!d) return; bool ind=GameUI.Indoors; float k=1-Mathf.Exp(-3*Time.deltaTime), n=d.Night; void V(AudioSource a,float v)=>a.volume=Mathf.Lerp(a.volume,v,k); V(city,Subway.I&&Subway.I.Deep?.02f:ind?.10f:.42f); float dry=(1-Weather.Rain)*(Weather.I&&Weather.I.snow>.3f?.15f:1); V(birds,ind?.02f*dry:.35f*(1-n)*dry); V(crick,ind?0:.3f*n*dry*(d.hour>19||d.hour<6?1:0)); V(room,ind?.3f:0); var p=Streamer.Current; bool m=p&&!(p.kind is "Library" or "Gallery" or "Office" or "Bank" or "Laundry"); if(m){ int t=Mathf.Abs(p.seed)%4; if(music.clip==null||(want<0&&music.clip!=tunes[t])){ music.clip=tunes[t]; music.Play(); } if(p.kind=="Apartment"&&want<0) m=false; } else if(!p) want=-1; V(music,m?MusicVol*.5f:0); }
 }

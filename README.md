@@ -12,7 +12,11 @@ WASD walk, Shift jog, Space hop, E use, F drive, M map (click to travel), T skip
 
 ## Jobs and money
 Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance. Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
-Earnings buy things at shop counters, an apartment (look inside any apartment building), and vehicles. At home, place belongings from the phone; **X** picks them up again. Progress saves automatically.
+Earnings buy things at shop counters, a home, and vehicles. Progress saves automatically.
+
+## Your own apartment
+
+Rent or buy from the board inside any of the eight apartment buildings. Rent is taken at midnight; four days behind means eviction, with belongings kept. From **J > My home**, place furniture (left click places, wheel or **R** turns, right click cancels, **X** picks up), hang pictures, change walls, floors and kitchen fronts, and set the ceiling lights. Furniture is sold in shops around the city. A more comfortable home makes a full sleep worth up to 25% extra job pay until midnight. The game starts at home once you have one.
 
 ## Weather
 Clear, cloudy, rain, storm, fog and snow, changing on their own every few game hours. Press **Y** for the next kind, or pick one (or Auto) in Settings; the choice is remembered. Roads get wet and slippery, snow builds up, traffic slows down and leaves more room, and people put up umbrellas.

@@ -4,7 +4,7 @@ using UnityEngine; using UnityEngine.InputSystem;
 public class Player : MonoBehaviour {
     public static Player I; public Camera cam; CharacterController cc; float yaw,pitch,vy,bob,stepDist; Vector3 vel; public float sens=.11f; public bool frozen=true; bool seated; Vector3 standPos; Interact.Spot spot; float boost; AudioSource feet; float eye=1.64f;
     void Awake(){ I=this; cc=GetComponent<CharacterController>(); feet=gameObject.AddComponent<AudioSource>(); feet.spatialBlend=0; sens=PlayerPrefs.GetFloat("sens",.11f); yaw=transform.eulerAngles.y; }
-    public bool riding; public void Ride(bool on){ riding=on; cc.enabled=!on; vel=Vector3.zero; vy=0; seated=false; } public void Turn(float d){ yaw+=d; transform.rotation=Quaternion.Euler(0,yaw,0); }
+    public bool Seated=>seated; public bool riding; public void Ride(bool on){ riding=on; cc.enabled=!on; vel=Vector3.zero; vy=0; seated=false; } public void Turn(float d){ yaw+=d; transform.rotation=Quaternion.Euler(0,yaw,0); }
     public bool driving; public void Drive(bool on){ driving=on; cc.enabled=!on; vel=Vector3.zero; seated=false; GameUI.I.Prompt(null,null); }
     public void Boost(float s)=>boost=s; public void Face(float y){ yaw=y; pitch=0; }
     public void Teleport(Vector3 p){ if(Drivable.Current){ var d=Drivable.Current; d.Exit(); if(Drivable.Current) return; } if(Subway.I) Subway.I.EndRide(); cc.enabled=false; transform.position=p; cc.enabled=true; vel=Vector3.zero; vy=0; seated=false; }
@@ -27,7 +27,7 @@ public class Player : MonoBehaviour {
     }
     static string Label(Interact.Spot s){ int c=Shop.Cost(s); return c>0?$"{s.prompt}   ${c}":s.prompt; }
     void Use(Interact.Spot s){ Sfx.Ui("click_001",.35f); var ui=GameUI.I; if(s.result=="fare"){ Subway.I.Pay(s.payload); return; } if(s.result=="vend"){ if(Save.Spend(3)){ boost=20; Sfx.Ui("machine_01",.5f); ui.Toast("It dropped on the second try."); } return; } if(s.payload=="shop"&&Streamer.Current){ ui.OpenShop(Streamer.Current.kind,Streamer.Current.title,s.result); return; } int cost=Shop.Cost(s); if(cost>0&&!Save.Spend(cost)) return; switch(s.result){
-        case "sleep": Home.Sleep(); break; case "buyhome": if(Streamer.Current) Home.I.Buy(Streamer.Current); break;
+        case "sleep": Home.Sleep(); break; case "lease": if(Streamer.Current) ui.OpenLease(Streamer.Current); break; case "home": Home.I.Use(s); break;
         case "sit": standPos=transform.position; seated=true; cc.enabled=false; var p=s.pos; transform.position=new(p.x,p.y-.55f,p.z); cc.enabled=true; Face(s.rot.eulerAngles.y); break;
         case "read": Sfx.Ui("bookOpen",.8f); ui.Read(Interact.Passages[Random.Range(0,Interact.Passages.Length)]); break;
         case "coffee": boost=45; Sfx.Ui("machine_01",.5f); ui.Toast("Excellent. You feel quicker for a while."); break;
