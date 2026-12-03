@@ -13,7 +13,7 @@ public partial class City : MonoBehaviour {
     public static float Loc(float x)=>x>Mid?x-BX:x;
     public static float Street(int i)=>i*Pitch-Half; public static float StreetX(int i)=>i*Pitch-Half+Cur*BX;
     /// Where roads leave the grids: city, the node just outside, the way out.
-    public static readonly (int city,int x,int z,int d)[] Gates={ (0,N/2,N+1,0),(0,N+1,N/2,1),(0,N/2,-1,2),(0,-1,N/2,3),(0,N+1,5,1),(1,-1,N/2,3) };
+    public static readonly (int city,int x,int z,int d)[] Gates={ (0,N/2,N+1,0),(0,N+1,N/2,1),(0,N/2,-1,2),(0,-1,N/2,3),(0,N+1,5,1),(1,-1,N/2,3),(1,N/2,-1,2) };
     public static Vector3 GateAt(int g){ var q=Gates[g]; var d=Dir(q.d); return new((q.x-d.x)*Pitch-Half+q.city*BX,0,(q.z-d.y)*Pitch-Half); }
     /// On one of the roads crossing the outer pavement.
     public static bool GateRoad(Vector3 p){ int c=Of(p.x); float lx=Loc(p.x); if(Mathf.Max(Mathf.Abs(lx),Mathf.Abs(p.z))<=Half) return false; foreach(var q in Gates){ if(q.city!=c) continue; var d=Dir(q.d); if((d.x!=0?lx*d.x:p.z*d.y)>Half&&Mathf.Abs(d.x!=0?p.z-Street(q.z):lx-Street(q.x))<RoadH) return true; } return false; }
@@ -162,9 +162,11 @@ public partial class City : MonoBehaviour {
         for(int s=0;s<4;s++){ float ww=s%2==0?w:d, dd=s%2==0?d:w; int bays=Mathf.Max(2,Mathf.RoundToInt(ww/2.8f)); mk.Push(Vector3.zero,s*90); mk.Quad("tower",new(-ww/2,0,-dd/2),new(-ww/2,h,-dd/2),new(ww/2,h,-dd/2),new(ww/2,0,-dd/2),c,new Rect(0,0,bays,fl)); mk.Pop(); }
         mk.Box("x_conc",new(0,h+.3f,0),new(w+.4f,.8f,d+.4f),new(.8f,.78f,.75f)); if(h>40) mk.Box("x_conc",new(0,h+3,0),new(w*.5f,5,d*.5f),new(.7f,.7f,.7f)); mk.Pop(); }
     // ------------------------------------------------------------------ building shell
+    /// Saltmere is a harbor town: whitewash and pastel render, more of it the nearer you get to the water.
+    static void Seaside(Place p,ref string wall,ref Color tint){ if(p.kind is "Warehouse"||p.floors>9) return; var r=new System.Random(p.seed); float near=Mathf.InverseLerp(BX-250,BX+230,p.transform.position.x); if(r.NextDouble()>.35f+.65f*near) return; wall=r.Next(4)==0?"x_siding":"x_plaster2"; string[] c={"FFFDF6","FFFFFF","FFF3DC","F6D9C4","F3C7B8","CFE6E4","BFDCE8","F7E6A8","D9E8CC","F4D3D8","E4DAF0"}; tint=Hex(c[r.Next(c.Length)])*(wall=="x_siding"?1f:1.18f); tint.a=1; }
     static readonly string[] Walls={"x_brick1","x_brick2","x_brick3","x_brick4","x_plaster1","x_plaster2","x_stone","x_tile","x_facade"};
     public void Building(Place p,bool leftEnd,bool rightEnd){
-        var g=p.gameObject; var mk=new MeshKit(); float W2=p.w/2,G=4.2f,S=3.2f,H=G+(p.floors-1)*S,D=p.d; string wall=Pick(Walls); Color tint=Color.Lerp(W,Color.HSVToRGB(F(0,.13f),.18f,1),F(0,1));
+        var g=p.gameObject; var mk=new MeshKit(); float W2=p.w/2,G=4.2f,S=3.2f,H=G+(p.floors-1)*S,D=p.d; string wall=Pick(Walls); Color tint=Color.Lerp(W,Color.HSVToRGB(F(0,.13f),.18f,1),F(0,1)); if(p.transform.position.x>City.BX-City.Edge) Seaside(p,ref wall,ref tint);
         Color trim=Pick(Hex("E9E2D3"),Hex("2E3236"),Hex("6B4A34"),Hex("C9C2B4"),Hex("39453F")); Color store=Pick(Hex("20332E"),Hex("2A2F3A"),Hex("4A2326"),Hex("3A2B20"),Hex("1E3A52"),Hex("E6DFD0"),Hex("5B6B4E"),Hex("151618"));
         bool modern=p.kind is "Office" or "Electronics" or "Bank"||rng.Next(5)==0; float bay=modern?F(2.8f,3.4f):F(2.3f,3.0f);
         var fake=Node("FakeGlass",g.transform); var fk=new MeshKit(); p.fakeGlass=fake;
