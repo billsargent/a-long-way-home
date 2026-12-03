@@ -2,7 +2,7 @@ using System.Collections.Generic; using System.IO; using System.Linq; using Unit
 public static class CatalogBuilder {
     static Shader lit; static Dictionary<string,Material> made;
     static string[] outdoor={"/Cars/","/Trees/","/Street/"};
-    [MenuItem("CityWalk/Rebuild Catalog")] public static string Build(){
+    [MenuItem("Long Way Home/Rebuild Catalog")] public static string Build(){
         lit=Shader.Find("City/Lit"); made=new();
         Directory.CreateDirectory("Assets/Gen/Mats"); Directory.CreateDirectory("Assets/Gen/Prefabs"); Directory.CreateDirectory("Assets/Resources");
         var cat=AssetDatabase.LoadAssetAtPath<Catalog>("Assets/Resources/Catalog.asset");

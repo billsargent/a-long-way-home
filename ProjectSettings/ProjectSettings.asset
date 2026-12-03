@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: CityWalk
+  companyName: Long Way Home
   productName: Long Way Home
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
@@ -820,14 +820,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: CityWalk
+  metroPackageName: LongWayHome
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: CityWalk
+  metroApplicationDescription: Long Way Home
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0

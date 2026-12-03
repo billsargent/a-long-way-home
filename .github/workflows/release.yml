@@ -1,0 +1,96 @@
+name: Release
+
+# Push a tag such as v0.2.0, or run by hand with a version, to build the Windows player and publish it as a release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, for example 0.2.0
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  UNITY_VERSION: 6000.6.11f1
+
+jobs:
+  build:
+    name: Build Windows player
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check Unity secrets
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if { [ -z "$UNITY_LICENSE" ] && [ -z "$UNITY_SERIAL" ]; } || [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
+            echo "::error::Add the repository secrets UNITY_EMAIL, UNITY_PASSWORD and UNITY_LICENSE (Personal) or UNITY_SERIAL (paid). See README, Releases."
+            exit 1
+          fi
+
+      - name: Work out the version
+        id: v
+        env:
+          INPUT: ${{ inputs.version }}
+        run: |
+          V="${INPUT:-$GITHUB_REF_NAME}"; V="${V#v}"
+          if ! [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::'$V' is not a version like 0.2.0"; exit 1; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Win64-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-Win64-
+
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: StandaloneWindows64
+          unityVersion: ${{ env.UNITY_VERSION }}
+          customImage: unityci/editor:ubuntu-${{ env.UNITY_VERSION }}-windows-mono-4
+          buildName: LongWayHome
+          versioning: Custom
+          version: ${{ steps.v.outputs.version }}
+          allowDirtyBuild: true
+
+      - name: Pack
+        id: pack
+        env:
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          D=build/StandaloneWindows64
+          sudo chown -R "$USER" build
+          test -f "$D/LongWayHome.exe"
+          rm -rf "$D"/*DoNotShip* "$D"/*BackUpThisFolder*
+          cp README.md CREDITS.md "$D/"
+          mkdir -p "$D/licenses"; cp Assets/Art/OFL_*.txt Assets/Art/Humans/LICENSE_Rocketbox.md "$D/licenses/"
+          mv "$D" build/LongWayHome
+          (cd build && zip -qr "../LongWayHome-$V-windows.zip" LongWayHome)
+          sha256sum "LongWayHome-$V-windows.zip" > "LongWayHome-$V-windows.zip.sha256"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          gh release create "v$V" "LongWayHome-$V-windows.zip" "LongWayHome-$V-windows.zip.sha256" --target "$GITHUB_SHA" --title "Long Way Home $V" --generate-notes
