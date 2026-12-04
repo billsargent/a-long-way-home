@@ -88,7 +88,7 @@ public partial class Subway : MonoBehaviour {
     void Carry(){ var c=ride.cars[car]; float y=c.eulerAngles.y; Player.I.Turn(Mathf.DeltaAngle(carYaw,y)); carYaw=y; player.position=c.TransformPoint(lp); Physics.SyncTransforms(); }
     /// Player movement inside the train, in metres of world movement this frame.
     public void Walk(Vector3 move,bool use){ if(ride==null) return; var c=ride.cars[car]; var m=c.InverseTransformDirection(move);
-        if(sitting){ GameUI.I.Prompt("E","Stand up"); if(use||m.magnitude>.02f){ sitting=false; lp.x=Mathf.Sign(lp.x)*.6f; lp.y=0; } player.position=c.TransformPoint(lp); return; }
+        if(sitting){ GameUI.I.Prompt(Controls.Label(Act.Use),"Stand up"); if(use||m.magnitude>.02f){ sitting=false; lp.x=Mathf.Sign(lp.x)*.6f; lp.y=0; } player.position=c.TransformPoint(lp); return; }
         bool doors=DoorsOpen(ride); float z=lp.z+m.z, x=lp.x+m.x; bool door=AtDoor(z); if(Mathf.Abs(z)>CarHalf-.45f){ bool through=(z>0?car>0:car<2)&&Mathf.Abs(x)<.4f; if(!through) z=Mathf.Clamp(z,-CarHalf+.45f,CarHalf-.45f); else x=Mathf.Clamp(x,-.22f,.22f); if(Mathf.Abs(lp.z)>CarHalf-.45f&&through) x=Mathf.Clamp(x,-.22f,.22f); }
         if(Mathf.Abs(z)>CarHalf-.45f) x=Mathf.Clamp(x,-.22f,.22f); else { float lim=door?1.0f:.62f, hi=door&&doors?9:lim; if(Mathf.Abs(lp.x)>lim+.02f&&!(lp.x>0&&hi>2)&&!door){ z=lp.z; x=Mathf.Clamp(x,-1.0f,doors?9:1.0f); } else x=Mathf.Clamp(x,-lim,hi); }
         lp=new(x,0,z);
@@ -96,7 +96,7 @@ public partial class Subway : MonoBehaviour {
         player.position=c.TransformPoint(lp);
         if(lp.x>1.5f&&doors&&ride.dwell>=0){ EndRide(); return; }
         // seats along the walls, between the doors
-        float seat=Mathf.Round((lp.z-.0f)/.55f)*.55f; bool seats=Mathf.Abs(lp.x)>.35f&&SeatZ(seat)&&!Taken(ride,car,Mathf.Sign(lp.x),seat); if(seats){ GameUI.I.Prompt("E","Sit down"); if(use){ sitting=true; lp=new(Mathf.Sign(lp.x)*1.02f,0,seat); Player.I.Face(c.eulerAngles.y-Mathf.Sign(lp.x)*90); } } else GameUI.I.Prompt(null,null); }
+        float seat=Mathf.Round((lp.z-.0f)/.55f)*.55f; bool seats=Mathf.Abs(lp.x)>.35f&&SeatZ(seat)&&!Taken(ride,car,Mathf.Sign(lp.x),seat); if(seats){ GameUI.I.Prompt(Controls.Label(Act.Use),"Sit down"); if(use){ sitting=true; lp=new(Mathf.Sign(lp.x)*1.02f,0,seat); Player.I.Face(c.eulerAngles.y-Mathf.Sign(lp.x)*90); } } else GameUI.I.Prompt(null,null); }
     public bool Sitting=>sitting;
     static bool SeatZ(float z)=>Mathf.Abs(z)<2.0f||(Mathf.Abs(z)>4.0f&&Mathf.Abs(z)<5.4f);
     static bool Taken(Train t,int c,float sx,float z){ foreach(var r in t.riders) if(r.activeSelf&&r.transform.parent==t.cars[c]&&Mathf.Sign(r.transform.localPosition.x)==sx&&Mathf.Abs(r.transform.localPosition.z-z)<.5f) return true; return false; }
