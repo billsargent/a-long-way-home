@@ -15,6 +15,7 @@ Shader "City/Lit"
         _Snow("Snow cover",Float)=1
         _Paint("Car paint mask in alpha",Float)=0
         _PaintColor("Paint",Color)=(1,1,1,1)
+        _Grime("Sign weathering",Float)=0
         [Enum(UnityEngine.Rendering.CullMode)]_Cull("Cull",Float)=2
         [Toggle(_NORMALMAP)]_UseNormal("Normal map",Float)=0
         [Toggle(_ALPHATEST_ON)]_AlphaTest("Alpha test",Float)=0
@@ -26,7 +27,7 @@ Shader "City/Lit"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
         CBUFFER_START(UnityPerMaterial)
-        float4 _BaseMap_ST; half4 _BaseColor; half4 _PaintColor; half _Paint,_Smoothness,_Spec,_Refl,_Emission,_NightEmission,_Indoor,_Cutoff,_Wind,_Snow,_Cull,_UseNormal,_AlphaTest;
+        float4 _BaseMap_ST; half4 _BaseColor; half4 _PaintColor; half _Grime,_Paint,_Smoothness,_Spec,_Refl,_Emission,_NightEmission,_Indoor,_Cutoff,_Wind,_Snow,_Cull,_UseNormal,_AlphaTest;
         CBUFFER_END
         float _CityWind;
         float3 Windy(float3 wp, float3 os){
@@ -66,6 +67,11 @@ Shader "City/Lit"
                 clip(b.a*_BaseColor.a-_Cutoff);
                 #endif
                 half3 alb=b.rgb*_BaseColor.rgb*i.c.rgb; alb*=lerp(half3(1,1,1),_PaintColor.rgb,b.a*_Paint);
+                if(_Grime>0){ // outdoor signs: sun fading that varies sign to sign, rain streaks running down, and the odd chip of bare primer
+                    float2 q=float2(i.wp.x+i.wp.z,i.wp.y); half age=ValueNoise(floor(q*.3)*1.7+3.1)*.75+ValueNoise(q*.11)*.25;
+                    half lum=dot(alb,half3(.3,.59,.11)); alb=lerp(alb,lum*half3(1.05,1.0,.88)+.04,_Grime*(.08+.32*age));
+                    half streak=ValueNoise(float2(q.x*9,q.y*.8))*ValueNoise(float2(q.x*2.6,q.y*.35+5)); alb*=1-_Grime*.32*smoothstep(.22,.55,streak)*(.35+age);
+                    half chip=smoothstep(.80,.86,ValueNoise(q*14+7)*.7+ValueNoise(q*43)*.3); alb=lerp(alb,half3(.74,.72,.68),chip*_Grime*.75*saturate(age*1.4-.2)); }
                 half3 n=SafeNormalize(i.n); if(!front) n=-n; half3 gn=n;
                 #ifdef _NORMALMAP
                 half3 tn=UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap,sampler_BumpMap,i.uv));
