@@ -29,7 +29,7 @@ Shader "City/Grass"
                 float3 w=float3(b.x,y,b.y); w.xz+=i.d.xy*wd*(1-up*.85)*step(.01,ht)+sway+i.d.xy*up*wd*1.5*ht; w.y+=up*ht;
                 o.wp=w; o.p=TransformWorldToHClip(w); o.fog=ComputeFogFactor(o.p.z);
                 half mac=ValueNoise(b*.013)*.6+ValueNoise(b*.051)*.4; half3 g=lerp(half3(.13,.20,.045),half3(.30,.33,.09),mac*.7+rnd*.3); half3 cg=lerp(half3(.15,.30,.06),half3(.11,.24,.05),kw.y); cg=lerp(cg,kw.x*half3(.60,.45,.17)+kw.y*half3(.42,.36,.13)+kw.z*half3(.44,.33,.15)+kw.w*half3(.20,.27,.06),ripe); cg=lerp(cg,half3(.95,.66,.06),kw.w*step(.72,up)*smoothstep(.45,.75,fm.g)); g=lerp(g,cg,crop); g=lerp(g,half3(.55,.45,.22),on*(1-crop)); float fl=grass*step(.985,frac(rnd*91.7))*step(.8,up); g=lerp(g,lerp(half3(.85,.75,.2),half3(.75,.6,.85),step(.5,frac(rnd*31))),fl);
-                g*=lerp(.45,1.1,up); g=lerp(g,half3(.6,.63,.68),_CitySnow*.8*up); g*=1-.25*_CityWet; Light l=GetMainLight(); o.c=g*(SampleSH(half3(0,1,0))+l.color*saturate(l.direction.y*.8+.12)); return o; }
+                g=SeasonGrass(g); g*=lerp(.45,1.1,up); g=lerp(g,half3(.6,.63,.68),_CitySnow*.8*up); g*=1-.25*_CityWet; Light l=GetMainLight(); o.c=g*(SampleSH(half3(0,1,0))+l.color*saturate(l.direction.y*.8+.12)); return o; }
             half4 frag(V i):SV_Target{
                 Light l=GetMainLight(TransformWorldToShadowCoord(i.wp)); half3 c=i.c*lerp(.45,1,l.shadowAttenuation); return half4(MixFog(c,i.fog),1); }
             ENDHLSL

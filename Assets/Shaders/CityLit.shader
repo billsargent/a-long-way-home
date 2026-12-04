@@ -14,6 +14,7 @@ Shader "City/Lit"
         _Wind("Wind",Float)=0
         _Snow("Snow cover",Float)=1
         _Paint("Car paint mask in alpha",Float)=0
+        _Decid("Leaves that change with the seasons",Float)=1
         _PaintColor("Paint",Color)=(1,1,1,1)
         [Enum(UnityEngine.Rendering.CullMode)]_Cull("Cull",Float)=2
         [Toggle(_NORMALMAP)]_UseNormal("Normal map",Float)=0
@@ -26,7 +27,7 @@ Shader "City/Lit"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
         CBUFFER_START(UnityPerMaterial)
-        float4 _BaseMap_ST; half4 _BaseColor; half4 _PaintColor; half _Paint,_Smoothness,_Spec,_Refl,_Emission,_NightEmission,_Indoor,_Cutoff,_Wind,_Snow,_Cull,_UseNormal,_AlphaTest;
+        float4 _BaseMap_ST; half4 _BaseColor; half4 _PaintColor; half _Decid,_Paint,_Smoothness,_Spec,_Refl,_Emission,_NightEmission,_Indoor,_Cutoff,_Wind,_Snow,_Cull,_UseNormal,_AlphaTest;
         CBUFFER_END
         float _CityWind;
         float3 Windy(float3 wp, float3 os){
@@ -64,8 +65,9 @@ Shader "City/Lit"
                 half4 b=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv);
                 #ifdef _ALPHATEST_ON
                 clip(b.a*_BaseColor.a-_Cutoff);
+                if(_Wind>0&&_Indoor<.5) clip(Hash21(floor(i.wp.xz*2.3+i.wp.y*1.7))-SeasonBare(_Decid)); // broadleaf trees drop their leaves in autumn and winter
                 #endif
-                half3 alb=b.rgb*_BaseColor.rgb*i.c.rgb; alb*=lerp(half3(1,1,1),_PaintColor.rgb,b.a*_Paint);
+                half3 alb=b.rgb*_BaseColor.rgb*i.c.rgb; if(_Wind>0&&_Indoor<.5) alb=SeasonLeaf(alb,i.wp,_Decid); else if(_Decid>1.5) alb=SeasonGrass(alb); // lawns alb*=lerp(half3(1,1,1),_PaintColor.rgb,b.a*_Paint);
                 half3 n=SafeNormalize(i.n); if(!front) n=-n; half3 gn=n;
                 #ifdef _NORMALMAP
                 half3 tn=UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap,sampler_BumpMap,i.uv));
