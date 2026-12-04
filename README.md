@@ -139,6 +139,6 @@ Use the board at a farm's gate to buy it. The price includes the land, animals a
 Fields are saved cell by cell. No money yet? Take Field work on the phone.
 
 ## Releases
-Push a tag such as `v0.2.0`, or run **Release** on the Actions tab with a version. The workflow builds the Windows player and publishes it with notes from the merged pull requests.
+Push a tag such as `0.2.0` (no "v"), or run **Release** on the Actions tab with a version. The workflow builds the Windows player and publishes it with notes from the merged pull requests.
 
 It needs a Unity licence in the repository secrets: `UNITY_EMAIL`, `UNITY_PASSWORD`, and either `UNITY_LICENSE` (the contents of a Personal `.ulf` file) or `UNITY_SERIAL`.
