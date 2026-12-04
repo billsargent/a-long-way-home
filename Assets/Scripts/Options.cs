@@ -4,7 +4,7 @@ public partial class GameUI {
     GameObject controlsPanel,helpPanel; Text helpText,listenNote; readonly List<(Act a,Text key,Text pad)> bindRows=new();
     Act listenAct; int listenKind; // 0 none, 1 keyboard, 2 gamepad
     float listenAt;
-    public static string HelpLine()=>$"{Controls.KeyName(Controls.KeyOf(Act.Forward))}{Controls.KeyName(Controls.KeyOf(Act.Left))}{Controls.KeyName(Controls.KeyOf(Act.Back))}{Controls.KeyName(Controls.KeyOf(Act.Right))} walk    {Controls.KeyName(Controls.KeyOf(Act.Run))} jog    {Controls.KeyName(Controls.KeyOf(Act.Use))} use    {Controls.KeyName(Controls.KeyOf(Act.Drive))} drive    {Controls.KeyName(Controls.KeyOf(Act.Phone))} phone    {Controls.KeyName(Controls.KeyOf(Act.Map))} map    Esc menu and help";
+    public static string HelpLine()=>$"{Controls.KeyName(Controls.KeyOf(Act.Forward))}{Controls.KeyName(Controls.KeyOf(Act.Left))}{Controls.KeyName(Controls.KeyOf(Act.Back))}{Controls.KeyName(Controls.KeyOf(Act.Right))} walk    {Controls.KeyName(Controls.KeyOf(Act.Run))} jog    {Controls.KeyName(Controls.KeyOf(Act.Use))} use    {Controls.KeyName(Controls.KeyOf(Act.Drive))} drive    {Controls.KeyName(Controls.KeyOf(Act.Phone))} phone    {Controls.KeyName(Controls.KeyOf(Act.Map))} map    {Controls.KeyName(Controls.KeyOf(Act.Photo))} photo    Esc menu and help";
     Text hudHelp;
     void BuildOptions(){ Vector2 O=Vector2.zero,I1=Vector2.one,C=new(.5f,.5f);
         { var r=R("Controls",root,O,I1,O,O); Img(r,new(.04f,.05f,.06f,.9f),true); controlsPanel=r.gameObject; T(R("t",r,C,C,new(-400,330),new(400,430)),"Controls",64,Paper,TextAnchor.MiddleCenter,Catalog.I.titleFont);
@@ -48,6 +48,8 @@ public partial class GameUI {
         $"<size=26><b>Home and farms</b></size>\n"+
         $"Once you own a home, furniture you buy goes into My things on the phone. While placing it, {K(Act.Rotate)} or the mouse wheel turns it; aim at something you've placed and press {K(Act.Remove)} to pick it up again. On a farm machine, {K(Act.Rotate)} raises or lowers the implement and {K(Act.Use)} runs it.\n\n"+
         $"<size=26><b>Time and weather</b></size>\n"+
-        $"{K(Act.SkipTime)} skips ahead three hours and {K(Act.Weather)} changes the weather (keyboard only). The pause menu sets the time, the length of a day and the weather for good.\n\n"+
+        $"{K(Act.SkipTime)} skips ahead three hours and {K(Act.Weather)} changes the weather (keyboard only). The pause menu sets the time, the length of a day, the weather and the season for good. Seasons turn every six days on their own.\n\n"+
+        $"<size=26><b>Out and about</b></size>\n"+
+        $"Fish from the end of Saltmere Pier or the Stillwater jetty with {K(Act.Use)}, then press it again when the float dips. The pier carousel is $3 a ride. {K(Act.Photo)} opens photo mode: fly the camera, change the look and save pictures. Food and rest drain slowly and only slow you down when low; the pause menu can switch them off.\n\n"+
         $"<size=20><color=#FFFFFFB8>Every key and button can be changed under Controls in this menu. Progress saves on its own.</color></size>"; }
 }

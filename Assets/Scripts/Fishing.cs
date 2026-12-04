@@ -9,7 +9,7 @@ public class Fishing : MonoBehaviour {
     public bool Busy=>st!=St.Idle;
     public void Use(Interact.Spot s){ var p=Player.I; if(st==St.Bite){ Catch(); return; } if(st==St.Wait){ Stop("You reel in. Nothing on the hook."); return; }
         lake=s.pos.x<0; water=lake?Country.Water:Country.Sea; var f=p.transform.forward; f.y=0; f.Normalize(); var at=p.transform.position+f*8.5f; float g=Country.I.Ground(at.x,at.z); if(g>water-.3f){ GameUI.I.Toast("Face the water to cast."); return; }
-        bob=new Vector3(at.x,water+.02f,at.z); standAt=p.transform.position; st=St.Wait; timer=4+(float)rng.NextDouble()*12; Show(true); Sfx.Ui("click_003",.4f); GameUI.I.Toast($"You cast out. Wait for the float to dip, then press E."); }
+        bob=new Vector3(at.x,water+.02f,at.z); standAt=p.transform.position; st=St.Wait; timer=4+(float)rng.NextDouble()*12; Show(true); Sfx.Ui("click_003",.4f); GameUI.I.Toast($"You cast out. Wait for the float to dip, then press {Controls.Label(Act.Use)}."); }
     void Catch(){ var t=lake?Lake:Sea; int sum=0; foreach(var f in t) sum+=f.w; int q=rng.Next(sum); var c=t[0]; foreach(var f in t){ q-=f.w; if(q<0){ c=f; break; } }
         int n=PlayerPrefs.GetInt("fishCaught",0); if(c.v>0){ Save.D.money+=c.v; GameUI.I.Money(c.v); Save.Write(); PlayerPrefs.SetInt("fishCaught",n+1); Sfx.Ui("confirmation_001",.5f); Stop($"A {c.n}! Sold for ${c.v}. That's {n+1} caught."); } else Stop($"A {c.n}. Back it goes."); }
     void Stop(string msg){ st=St.Idle; Show(false); if(msg!=null) GameUI.I.Toast(msg); }
@@ -17,7 +17,7 @@ public class Fishing : MonoBehaviour {
             var fl=GameObject.CreatePrimitive(PrimitiveType.Sphere); Destroy(fl.GetComponent<Collider>()); fl.transform.localScale=Vector3.one*.12f; fl.GetComponent<Renderer>().material=Catalog.I.M("xpaint"); fl.GetComponent<Renderer>().material.color=new Color(.9f,.2f,.15f); floatT=fl.transform; }
         line.gameObject.SetActive(on); floatT.gameObject.SetActive(on); }
     void Update(){ if(st==St.Idle) return; var p=Player.I; if(!p||(p.transform.position-standAt).sqrMagnitude>4||Drivable.Current){ Stop("You pack the line away."); return; }
-        float dt=Time.deltaTime; float dip=0; if(st==St.Wait){ timer-=dt; if(timer<=0){ st=St.Bite; biteLeft=1.3f; Sfx.Ui("click_005",.6f); GameUI.I.Toast($"Bite! Press E now!"); } } else { biteLeft-=dt; dip=.18f; if(biteLeft<=0){ st=St.Wait; timer=3+(float)rng.NextDouble()*9; GameUI.I.Toast("It got away. Wait for the next one."); } }
+        float dt=Time.deltaTime; float dip=0; if(st==St.Wait){ timer-=dt; if(timer<=0){ st=St.Bite; biteLeft=1.3f; Sfx.Ui("click_005",.6f); GameUI.I.Toast($"Bite! Press {Controls.Label(Act.Use)} now!"); } } else { biteLeft-=dt; dip=.18f; if(biteLeft<=0){ st=St.Wait; timer=3+(float)rng.NextDouble()*9; GameUI.I.Toast("It got away. Wait for the next one."); } }
         float t=Time.time; floatT.position=bob+Vector3.up*(Mathf.Sin(t*2.1f)*.025f-dip*(.6f+.4f*Mathf.Sin(t*30)));
         var cam=p.cam.transform; Vector3 tip=cam.position+cam.right*.35f+cam.forward*.9f+Vector3.up*.55f; for(int i=0;i<line.positionCount;i++){ float k=i/(line.positionCount-1f); var pt=Vector3.Lerp(tip,floatT.position,k); pt.y-=Mathf.Sin(k*Mathf.PI)*.6f; line.SetPosition(i,pt); } }
 }

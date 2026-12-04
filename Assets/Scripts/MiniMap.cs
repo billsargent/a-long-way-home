@@ -20,7 +20,7 @@ public partial class GameUI {
         var you=R("you",m,C,C,new(-7,-9),new(7,9)); Img(you,City.Hex("E5352B")); Img(R("nose",you,C,C,new(-3,6),new(3,17)),City.Hex("E5352B"));
         miniGoal=R("goal",rim,C,C,new(-9,-9),new(9,9)); Img(miniGoal,Accent); miniGoal.localEulerAngles=new(0,0,45);
         miniNorth=R("north",rim,C,C,new(-14,-14),new(14,14)); Img(miniNorth,new(.05f,.06f,.07f,.9f)).sprite=Circle(); Shade(T(R("n",miniNorth,Vector2.zero,Vector2.one,Vector2.zero,Vector2.zero),"N",17,Paper)); }
-    void MiniTick(){ if(!mini) return; var k=Keyboard.current; if(k!=null&&k.nKey.wasPressedThisFrame&&!map.activeSelf&&!pause.activeSelf) MiniOn=!MiniOn;
+    void MiniTick(){ if(!mini) return; var k=Keyboard.current; if(Controls.Down(Act.Minimap)&&!map.activeSelf&&!pause.activeSelf) MiniOn=!MiniOn;
         bool show=MiniOn&&!map.activeSelf&&!pause.activeSelf&&!phone.activeSelf&&!reader.activeSelf; if(mini.gameObject.activeSelf!=show) mini.gameObject.SetActive(show); if(!show) return;
         var p=Player.I.transform.position; float yaw=Player.I.cam?Player.I.cam.transform.eulerAngles.y:Player.I.transform.eulerAngles.y; float su=MiniSpan*1.5f/MapW,sv=MiniSpan*1.5f/MapH;
         miniImg.uvRect=new Rect((p.x+Country.Size)/MapW-su/2,(p.z+Country.Size)/MapH-sv/2,su,sv); miniLand.localEulerAngles=new(0,0,yaw);

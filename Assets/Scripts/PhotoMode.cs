@@ -11,9 +11,9 @@ public class PhotoMode : MonoBehaviour {
     void Awake(){ I=this; }
     public static bool Blocking=>On||LeftFrame>=Time.frameCount-1;
     void Update(){ var k=Keyboard.current; var g=Gamepad.current;
-        if(!On){ if(k!=null&&k.pKey.wasPressedThisFrame&&GameUI.I&&GameUI.I.CanPhoto) Enter(); return; }
+        if(!On){ if(Controls.Down(Act.Photo)&&GameUI.I&&GameUI.I.CanPhoto) Enter(); return; }
         if(saving) return;
-        bool exit=(k!=null&&(k.pKey.wasPressedThisFrame||k.escapeKey.wasPressedThisFrame))||(g!=null&&(g.buttonEast.wasPressedThisFrame||g.startButton.wasPressedThisFrame));
+        bool exit=Controls.KeyDown(Act.Photo)||(k!=null&&k.escapeKey.wasPressedThisFrame)||(g!=null&&(g.buttonEast.wasPressedThisFrame||g.startButton.wasPressedThisFrame));
         if(exit){ Exit(); return; }
         float dt=Mathf.Min(Time.unscaledDeltaTime,.05f);
         // look
@@ -42,7 +42,7 @@ public class PhotoMode : MonoBehaviour {
         Hint(); }
     void LateUpdate(){ if(!On||!cam) return; cam.transform.SetPositionAndRotation(pos,Quaternion.Euler(pitch,yaw,0)); cam.fieldOfView=fov; }
     void Hint(){ ui.SetActive(true); hintT.gameObject.SetActive(hints); string tm=DayNight.I?GameUI.Clock():"";
-        hintT.text=$"<b>PHOTO MODE</b>   {tm}\nWASD move   Q/E down/up   Shift faster   Mouse look   Scroll zoom ({fov:0}°)\n[ ] time of day   F look: {Looks[look]}   G focus blur: {(blur?"on":"off")}   H hide this\nEnter or click to save   P or Esc to leave";
+        hintT.text=$"<b>PHOTO MODE</b>   {tm}\nWASD move   Q/E down/up   Shift faster   Mouse look   Scroll zoom ({fov:0}°)\n[ ] time of day   F look: {Looks[look]}   G focus blur: {(blur?"on":"off")}   H hide this\nEnter or click to save   {Controls.KeyName(Controls.KeyOf(Act.Photo))} or Esc to leave";
         float a=Mathf.Clamp01((msgUntil-Time.unscaledTime)*1.5f); msgT.color=new Color(1,.97f,.9f,a); }
     void Enter(){ cam=Player.I.cam; if(!cam) return; On=true; camParent=cam.transform.parent; camLocalPos=cam.transform.localPosition; camLocalRot=cam.transform.localRotation; fov0=cam.fieldOfView; fov=fov0;
         pos=home=cam.transform.position; var e=cam.transform.eulerAngles; yaw=e.y; pitch=e.x>180?e.x-360:e.x; cam.transform.SetParent(null,true);
