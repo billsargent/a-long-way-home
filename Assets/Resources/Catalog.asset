@@ -884,6 +884,8 @@ MonoBehaviour:
     mat: {fileID: 2100000, guid: a43da89431cc8d345b32c7be51460a55, type: 2}
   - name: xwhite
     mat: {fileID: 2100000, guid: bc24cc72c2a079643a22ac5f8d398acf, type: 2}
+  - name: xhull
+    mat: {fileID: 2100000, guid: d4b9744b2d27f2e4ebf84953df71af8d, type: 2}
   - name: xmetal
     mat: {fileID: 2100000, guid: 700f21528c5bfe44da18cc671c5b5c6c, type: 2}
   - name: xwood

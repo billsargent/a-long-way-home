@@ -14,6 +14,7 @@ Shader "City/Lit"
         _Wind("Wind",Float)=0
         _Snow("Snow cover",Float)=1
         _Paint("Car paint mask in alpha",Float)=0
+        _Wear("Wear 1 metal 2 paint 3 hull 4 tyre",Float)=0
         _PaintColor("Paint",Color)=(1,1,1,1)
         [Enum(UnityEngine.Rendering.CullMode)]_Cull("Cull",Float)=2
         [Toggle(_NORMALMAP)]_UseNormal("Normal map",Float)=0
@@ -26,13 +27,45 @@ Shader "City/Lit"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
         CBUFFER_START(UnityPerMaterial)
-        float4 _BaseMap_ST; half4 _BaseColor; half4 _PaintColor; half _Paint,_Smoothness,_Spec,_Refl,_Emission,_NightEmission,_Indoor,_Cutoff,_Wind,_Snow,_Cull,_UseNormal,_AlphaTest;
+        float4 _BaseMap_ST; half4 _BaseColor; half4 _PaintColor; half _Paint,_Wear,_Smoothness,_Spec,_Refl,_Emission,_NightEmission,_Indoor,_Cutoff,_Wind,_Snow,_Cull,_UseNormal,_AlphaTest;
         CBUFFER_END
         float _CityWind;
         float3 Windy(float3 wp, float3 os){
             float k=_Wind*saturate(os.y*0.25)*max(1,_CityWind*.6);
             wp.xz += k*0.12*float2(sin(_Time.y*1.3+wp.x*0.6+wp.y),cos(_Time.y*1.1+wp.z*0.7+wp.y));
             return wp;
+        }
+
+        // Procedural wear so flat metal, paint, hull and rubber read as real surfaces without extra textures
+        half3 Wear(half3 alb,float3 wp,float3 op,half3 on,half3 gn,inout half smo,inout half spec){
+            float3 an=abs(normalize(on)); float2 uv=an.y>.6?op.xz:(an.x>an.z?op.zy:op.xy); // object space, so moving vehicles keep their marks
+            float n1=ValueNoise(uv*3.1),n2=ValueNoise(uv*13.7),big=ValueNoise(uv*.6+7.1);
+            half low=saturate(1-op.y*.8);
+            if(_Wear<1.5){
+                float br=ValueNoise(float2(uv.x*2.5,uv.y*60))*.5+ValueNoise(float2(uv.x*9,uv.y*170))*.5;
+                alb*=lerp(.84,1.08,br*.55+n1*.45);
+                half rust=saturate(((big*.6+n2*.4)-.66+low*.22)*3);
+                alb=lerp(alb,alb*half3(.62,.42,.30)+half3(.06,.025,0),rust*.7);
+                smo*=lerp(lerp(.85,1.1,br),.35,rust); spec*=lerp(1,.45,rust);
+            } else if(_Wear<2.5){
+                alb*=lerp(.93,1.03,n1);
+                half dirt=saturate(low*.55+(big-.55)*.6)*.55; alb=lerp(alb,alb*half3(.58,.52,.44),dirt);
+                half chip=smoothstep(.84,.89,n2*.65+n1*.35)*(.15+low*.85); alb=lerp(alb,half3(.30,.29,.28),chip*.8);
+                smo*=lerp(1,.45,saturate(dirt*1.5+chip)); spec*=lerp(1,.6,dirt);
+            } else if(_Wear<3.5){
+                float2 pc=float2(an.y>.6?uv.x:uv.x,uv.y)/float2(7.5,2.2); float2 f=abs(frac(pc)-.5);
+                half seam=smoothstep(.488,.497,max(f.x*1.0,f.y)); half rivet=0;
+                float2 rv=frac(float2(uv.x*2.5,uv.y)/float2(1,2.2)); rivet=step(abs(rv.y-.5)*2.2,.04)*step(abs(rv.x-.5),.08)*(1-step(.03,abs(frac(pc.y)-.5)-.47));
+                half streak=saturate(ValueNoise(float2(uv.x*5,floor(pc.y)))*1.6-.9)*saturate(1-frac(pc.y)*1.4)*(1-an.y);
+                alb*=lerp(.94,1.02,n1)*(1-seam*.28)*(1-rivet*.15);
+                alb=lerp(alb,alb*half3(.66,.5,.38),streak*.55);
+                smo*=1-streak*.5;
+            } else {
+                half3 n=normalize(on); float a=atan2(op.y,op.z);
+                if(abs(n.x)<.6){ float g=frac(a*7.64+abs(op.x)*2.2); half groove=step(.62,g)*step(abs(op.x),.9); alb*=lerp(1,.55,groove)*lerp(.9,1.06,n2); smo=lerp(smo,.08,groove); }
+                else { float r=length(op.yz); alb*=lerp(.92,1.06,ValueNoise(float2(a*20,r*30))); alb*=1-.12*step(.5,frac(r*9)); }
+            }
+            return alb;
         }
         ENDHLSL
         Pass{
@@ -51,14 +84,14 @@ Shader "City/Lit"
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
             struct A{float4 p:POSITION;float3 n:NORMAL;float4 t:TANGENT;float2 uv:TEXCOORD0;half4 c:COLOR;UNITY_VERTEX_INPUT_INSTANCE_ID};
-            struct V{float4 p:SV_POSITION;float2 uv:TEXCOORD0;float3 wp:TEXCOORD1;half3 n:TEXCOORD2;half4 t:TEXCOORD3;half fog:TEXCOORD4;half4 c:COLOR;};
+            struct V{float4 p:SV_POSITION;float2 uv:TEXCOORD0;float3 wp:TEXCOORD1;half3 n:TEXCOORD2;half4 t:TEXCOORD3;half fog:TEXCOORD4;half4 c:COLOR;float3 op:TEXCOORD5;half3 on:TEXCOORD6;};
             V vert(A i){
                 UNITY_SETUP_INSTANCE_ID(i);
                 V o; float3 wp=TransformObjectToWorld(i.p.xyz);
                 if(_Wind>0) wp=Windy(wp,i.p.xyz);
                 o.wp=wp; o.p=TransformWorldToHClip(wp); o.n=TransformObjectToWorldNormal(i.n);
                 o.t=half4(TransformObjectToWorldDir(i.t.xyz),i.t.w*GetOddNegativeScale());
-                o.uv=TRANSFORM_TEX(i.uv,_BaseMap); o.fog=ComputeFogFactor(o.p.z); o.c=i.c; return o;
+                o.uv=TRANSFORM_TEX(i.uv,_BaseMap); o.fog=ComputeFogFactor(o.p.z); o.c=i.c; o.op=i.p.xyz; o.on=i.n; return o;
             }
             half4 frag(V i, bool front:SV_IsFrontFace):SV_Target{
                 half4 b=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv);
@@ -73,12 +106,13 @@ Shader "City/Lit"
                 n=normalize(tn.x*i.t.xyz+tn.y*bt+tn.z*n);
                 #endif
                 half3 v=GetWorldSpaceNormalizeViewDir(i.wp);
+                half smoW=_Smoothness,specW=1; if(_Wear>.5) alb=Wear(alb,i.wp,i.op,i.on,gn,smoW,specW);
                 if(_Wind<0&&gn.y>.7){ // open water: two layers of rolling ripples, calmer far away
                     float wd=distance(i.wp,_WorldSpaceCameraPos); float2 q=i.wp.xz; float t=_Time.y*.8; float amp=(.10+.05*_CityWind)/(1+wd*.012);
                     float2 w=float2(0,0); float2 d1=float2(.8,.6),d2=float2(-.5,.87),d3=float2(.2,-.98); float nz=ValueNoise(q*.09+t*.12)*6;
                     w+=d1*cos(dot(q,d1)*.55+t*1.5+nz); w+=d2*cos(dot(q,d2)*1.15+t*2.1+nz*1.7)*.8; w+=d3*cos(dot(q,d3)*2.6+t*3.1+nz*2.3)*.6/(1+wd*.02); float2 e=q*1.9+t*float2(.5,.35); w+=(float2(ValueNoise(e+float2(.15,0))-ValueNoise(e-float2(.15,0)),ValueNoise(e+float2(0,.15))-ValueNoise(e-float2(0,.15))))*3/(1+wd*.03);
                     n=normalize(half3(w.x*amp,1,w.y*amp)); alb*=lerp(.75,1.25,saturate(.5+.35*(w.x+w.y))*saturate(1.2-wd*.01)+.5*saturate(wd*.01-.2)); } half ug=(saturate(-i.wp.y*.8-.05)*step(max(min(abs(i.wp.x),abs(i.wp.x-2808)),abs(i.wp.z)),324)); half indoor=max(_Indoor,ug);
-                half smo=_Smoothness; half lum=dot(b.rgb,half3(.3,.6,.1)); half spec=_Spec*(0.4+lum); half wet=0,pud=0;
+                half smo=smoW; half lum=dot(b.rgb,half3(.3,.6,.1)); half spec=_Spec*(0.4+lum)*specW; half wet=0,pud=0;
                 bool hard=_Spec>.03;
                 if(_CityWet>.01&&indoor<.5){
                     half flat=smoothstep(.8,.97,gn.y); wet=_CityWet*lerp(.5,1,flat);
