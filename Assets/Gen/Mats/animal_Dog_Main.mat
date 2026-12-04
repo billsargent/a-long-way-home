@@ -45,6 +45,7 @@ Material:
     - _Snow: 1
     - _Spec: 0.04
     - _UseNormal: 0
+    - _Wear: 0
     - _Wind: 0
     m_Colors:
     - _BaseColor: {r: 0.54183626, g: 0.39450976, b: 0.21025991, a: 1}
