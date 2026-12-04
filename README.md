@@ -1,7 +1,7 @@
 # Long Way Home
 Two cities, Alderton and Saltmere, the countryside around them and the Coast Highway between: 814 enterable places, traffic, weather and a day/night cycle. Unity 6000.6, URP.
 
-![The pier and big wheel at Saltmere at sunset](docs/screenshots/pier.jpg)
+![Saltmere Pier and the big wheel at dusk](docs/screenshots/pier.jpg)
 
 ## Screenshots
 | | |
@@ -20,6 +20,10 @@ Two cities, Alderton and Saltmere, the countryside around them and the Coast Hig
 | Hollow Farm | Blackpine Sawmill |
 | ![Snow in Maple Hollow](docs/screenshots/snow.jpg) | ![Inside a bookstore](docs/screenshots/bookstore.jpg) |
 | Snow in Maple Hollow | Inside a bookstore |
+| ![The carousel on Saltmere Pier](docs/screenshots/carousel.jpg) | ![Fishing off the pier head](docs/screenshots/fishing.jpg) |
+| The carousel on Saltmere Pier | Fishing off the pier head |
+| ![Autumn woods](docs/screenshots/autumn.jpg) | ![The Corner Market](docs/screenshots/grocery.jpg) |
+| Autumn woods | The Corner Market |
 
 ## The world in numbers
 Counted from the running game.
@@ -56,7 +60,7 @@ There are also 11,975 things to use or look at inside the buildings.
 
 Open `Assets/Scenes/City.unity` and press Play, or run the build in `Builds/LongWayHome`.
 
-WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to move, click to travel), T skip time, F3 fps, Esc settings. Driving: WASD, Space brake, H horn, C view, F get out. Gamepads are supported (untested).
+WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to move, click to travel), N minimap, P photo mode, T skip time, F3 fps, Esc settings. Driving: WASD, Space brake, H horn, C view, F get out. Every key and gamepad button can be changed under **Settings > Controls**, which also has field of view and invert look; **Settings > Help** explains everything in game. Gamepads are supported.
 
 - `City.cs` streets, blocks, building shells. Change the seed or `Kinds` to get a different city.
 - `Interiors.cs` one method per shop type. `Place.cs`, `Streamer` (in `World.cs`) load rooms as you approach.
@@ -66,6 +70,18 @@ WASD walk, Shift jog, Space hop, E use, F drive, M map (wheel to zoom, drag to m
 - `Harbor.cs` harbor and the land around Saltmere, `Ship.cs` and `ShipDecks.cs` the cruise ship, `Airport.cs`, `Plane.cs` aircraft and flying.
 - `Timber.cs` logging camps and mills, `CountryGreen.cs` hedges and thickets. `CityCasino.cs` the casino, `CasinoUI.cs` its games.
 - Menu **Long Way Home** in the editor: rebuild catalog, preview the city without playing, build for Windows.
+
+## Out and about
+- **Minimap**: a round, heading-up map in the corner shows the streets, your next stop and north. **N** hides it.
+- **Photo mode**: **P** freezes the world and frees the camera. Fly with WASD, Q/E, zoom with the wheel, **[ ]** shifts the time of day, **F** cycles looks (warm, black and white, faded film, cool night), **G** adds focus blur, **Enter** saves a PNG to Pictures/Long Way Home.
+- **People** notice you: they glance your way, say hello now and then, and complain if you bump into them or lean on the horn.
+- **Map travel** fades out and back, and the clock moves on by about the length of the trip.
+- **Fishing**: from the end of Saltmere Pier or the Stillwater jetty, **E** casts and **E** again strikes when the float dips. Catches sell on the spot.
+- **Carousel**: $3 a ride on Saltmere Pier.
+- **Food and rest** drain slowly. Snacks, coffee, meals, showers and sleep top them up; running low only slows you down. Settings has a *Food & rest: off* switch for a relaxed game.
+
+## Seasons and sound
+Seasons turn every six game days (or pick one in Settings): spring blossom, summer green, autumn colour with leaves thinning, and bare winter trees. Weather follows the season. After dark, windows light up and go out one by one through the evening. Surf, gulls, lapping lake water, the sawmill and a calliope by the pier carousel play when you are near them. The sea has shallows and foam along every beach and lake shore.
 
 ## Jobs and money
 Press **J** for the phone. Jobs: taxi, bus, freight, food courier, fire response, ambulance, farm runs (needs a pickup), field work (uses the farmer's machines), tram driver (in Saltmere), log hauling (needs a log truck). Follow the blue route to the gold beacon and stop there. **G** toggles the siren in emergency vehicles.
