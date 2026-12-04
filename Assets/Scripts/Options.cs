@@ -20,7 +20,7 @@ public partial class GameUI {
             Btn(r,C,new(-180,-395),new(300,54),"Reset to defaults",()=>{ Controls.Reset(); RefreshBinds(); }); Btn(r,C,new(180,-395),new(300,54),"Back",CloseOptions,true);
             controlsPanel.SetActive(false); }
         { var r=R("Help",root,O,I1,O,O); Img(r,new(.04f,.05f,.06f,.92f),true); helpPanel=r.gameObject; T(R("t",r,C,C,new(-400,390),new(400,480)),"How to play",64,Paper,TextAnchor.MiddleCenter,Catalog.I.titleFont);
-            helpText=T(R("b",r,C,C,new(-900,-420),new(900,370)),"",20,Paper,TextAnchor.UpperLeft); helpText.supportRichText=true; helpText.horizontalOverflow=HorizontalWrapMode.Wrap; helpText.verticalOverflow=VerticalWrapMode.Overflow; helpText.lineSpacing=1.08f;
+            helpText=T(R("b",r,C,C,new(-900,-420),new(900,370)),"",20,Paper,TextAnchor.UpperLeft); helpText.supportRichText=true; helpText.horizontalOverflow=HorizontalWrapMode.Wrap; helpText.verticalOverflow=VerticalWrapMode.Truncate; helpText.lineSpacing=1.08f; helpText.resizeTextForBestFit=true; helpText.resizeTextMinSize=14; helpText.resizeTextMaxSize=20; // shrinks to fit as the help grows
             Btn(r,C,new(700,420),new(240,50),"Back",CloseOptions,true); helpPanel.SetActive(false); } }
     void RefreshBinds(){ foreach(var (a,k,p) in bindRows){ k.text=listenKind==1&&listenAct==a?"press a key…":Controls.KeyName(Controls.KeyOf(a)); p.text=a<=Act.Right?"left stick":listenKind==2&&listenAct==a?"press a button…":Controls.PadName(Controls.PadOf(a)); } if(hudHelp) hudHelp.text=HelpLine(); }
     void Listen(Act a,int kind){ listenAct=a; listenKind=kind; listenAt=Time.unscaledTime; listenNote.text=kind==1?"Press the new key, Backspace to clear, Esc to cancel":"Press the new gamepad button, B to cancel"; RefreshBinds(); }

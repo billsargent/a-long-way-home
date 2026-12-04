@@ -26,6 +26,6 @@ public class Needs : MonoBehaviour {
         foodBar=Bar("Food",0); energyBar=Bar("Energy",-24); }
 }
 public partial class GameUI {
-    public bool HudVisible=>hud&&hud.activeSelf&&!map.activeSelf&&!pause.activeSelf&&!phone.activeSelf&&!reader.activeSelf;
+    public bool HudVisible=>hud&&hud.activeSelf&&!map.activeSelf&&!pause.activeSelf&&!phone.activeSelf&&!reader.activeSelf&&!(helpPanel&&helpPanel.activeSelf)&&!(controlsPanel&&controlsPanel.activeSelf);
     public Transform HudRoot=>hud?hud.transform:null;
 }
