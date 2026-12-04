@@ -44,7 +44,12 @@ Shader "City/Window"
                 } else if(tm==ty) room=d.y<0? lerp(half3(.30,.22,.16),half3(.4,.36,.32),r2):half3(.8,.78,.74);
                 else { room=wall*.8; room=lerp(room,room*.45,step(.35,frac(h.z*1.1+r))*step(h.y,.2)); }
                 room*=lerp(1.0,0.55,depth);
-                float lit=step(0.55-_Shop,frac(r*7.7+r2));
+                float lr=frac(r*7.7+r2); float lit;
+                if(_Shop>.5) lit=step(0.55-_Shop,lr);
+                else { // each flat switches on some time in the evening and off late at night; a few are up early, a few never sleep
+                    float hh=_CityHour<12?_CityHour+24:_CityHour; float on=17.0+lr*4.2, off=22.0+frac(r2*13.1+r*3.7)*4.2;
+                    float eve=step(on,hh)*step(hh,off)*step(.18,lr); float morn=step(.7,frac(r*3.1+r2*5.3))*step(5.2+lr*1.6,_CityHour)*step(_CityHour,8.3); float owl=step(.94,frac(r2*7.3+r*2.1));
+                    lit=max(max(eve,morn),owl); }
                 half3 day=room*(0.30+0.35*_Shop);
                 half3 nightc=room*half3(1.9,1.5,1.0)*lerp(.06,1.1,lit);
                 room=lerp(day,nightc,_CityNight);

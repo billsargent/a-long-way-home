@@ -69,7 +69,7 @@ public static class CatalogBuilder {
             string l=mn.ToLower(); string f= l.Contains("leave")? (l.Contains("birch")?"Birch_Leaves_Green":l.Contains("pine")?"Pine_Leaves":"Tree_Leaves") : (l.Contains("birch")?"Birch_Bark":"Tree_Bark");
             t=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Trees/"+f+".png"); if(!t)t=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Trees/"+f+".jpg");
             m.SetColor("_BaseColor",Color.white);
-            if(f.Contains("Leaves")){ m.EnableKeyword("_ALPHATEST_ON"); m.SetFloat("_AlphaTest",1); m.SetFloat("_Cull",0); m.SetFloat("_Wind",1); m.renderQueue=2450; m.SetFloat("_Spec",.03f); m.SetColor("_BaseColor",new Color(.80f,.86f,.72f)); }
+            if(f.Contains("Leaves")){ m.SetFloat("_Decid",f.Contains("Pine")?0:1); m.EnableKeyword("_ALPHATEST_ON"); m.SetFloat("_AlphaTest",1); m.SetFloat("_Cull",0); m.SetFloat("_Wind",1); m.renderQueue=2450; m.SetFloat("_Spec",.03f); m.SetColor("_BaseColor",new Color(.80f,.86f,.72f)); }
         }
         if(t&&t.name.Contains("_Leaves")&&dir.Contains("/PH/")){ m.EnableKeyword("_ALPHATEST_ON"); m.SetFloat("_AlphaTest",1); m.SetFloat("_Cull",0); m.renderQueue=2450; }
         if(t) m.SetTexture("_BaseMap",t);

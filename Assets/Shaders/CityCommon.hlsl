@@ -14,6 +14,15 @@ float Hash21(float2 p){ p=frac(p*float2(123.34,456.21)); p+=dot(p,p+45.32); retu
 float _CityWet,_CityRain,_CitySnow;
 TEXTURE2D(_CityShore); SAMPLER(sampler_CityShore); float4 _CityShoreST;
 float ValueNoise(float2 p){ float2 i=floor(p),f=frac(p); f=f*f*(3-2*f); return lerp(lerp(Hash21(i),Hash21(i+float2(1,0)),f.x),lerp(Hash21(i+float2(0,1)),Hash21(i+1),f.x),f.y); }
+
+// Seasons: x spring, y summer, z autumn, w winter (weights sum to 1). decid 0 keeps evergreens as they are.
+half4 _CitySeason; float _CityHour;
+half3 SeasonLeaf(half3 c,float3 wp,half decid){ half l=dot(c,half3(.3,.59,.11)); float h=Hash21(floor(wp.xz/5)+3.7);
+    half3 aut=h<.4?half3(.95,.60,.16):(h<.75?half3(.86,.34,.12):half3(.86,.76,.26)); half3 spr=c*half3(.92,1.12,.80); if(h>.86) spr=lerp(spr,half3(1,.80,.86)*l*2.2,.55);
+    half3 win=lerp(c*half3(.82,.86,.80),l*half3(1.05,.78,.50)*1.25,decid);
+    return spr*_CitySeason.x+c*_CitySeason.y+lerp(c,aut*l*2.1,decid)*_CitySeason.z+win*_CitySeason.w; }
+half SeasonBare(half decid){ return decid*(_CitySeason.w*.82+_CitySeason.z*.18); }
+half3 SeasonGrass(half3 c){ half l=dot(c,half3(.3,.59,.11)); return c*half3(.94,1.08,.88)*_CitySeason.x+c*_CitySeason.y+lerp(c,l*half3(1.25,1.05,.55),.62)*_CitySeason.z+lerp(c,l*half3(.95,.93,.78),.7)*_CitySeason.w; }
 // City grid: 8x8 blocks on a 78 m pitch, buildings reach 28 m from each block centre (City.cs). One bit per built-up block.
 float _CityBlocks[16]; // the second city is 36 blocks east of the first
  float4x4 _CityRoomM; float4 _CityRoomS;

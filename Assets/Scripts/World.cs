@@ -1,5 +1,16 @@
 using System.Collections.Generic; using UnityEngine; using UnityEngine.Rendering;
 /// Sun, sky, fog, indoor ambience and the pooled street/room lights.
+/// A slow cycle of seasons: six in-game days each, blending into the next over the last day. Leaves, grass and the weather follow it.
+public static class Season {
+    public static readonly string[] Names={"Spring","Summer","Autumn","Winter"}; public const float DaysPer=6;
+    static float days=-1; static float savedAt;
+    public static int Choice{ get=>PlayerPrefs.GetInt("season",-1); set{ PlayerPrefs.SetInt("season",value); Apply(); } }
+    public static float Days{ get{ if(days<0) days=PlayerPrefs.GetFloat("days",DaysPer*1.3f); return days; } }
+    public static float Pos=>Choice>=0?Choice:Mathf.Repeat(Days/DaysPer,4);
+    public static int Current=>(int)Pos;
+    public static void Pass(float hours){ if(hours<=0||hours>12) return; days=Days+hours/24; if(Time.unscaledTime>savedAt+20){ savedAt=Time.unscaledTime; PlayerPrefs.SetFloat("days",days); } }
+    public static void Apply(){ float p=Pos; int a=(int)p%4; float f=Choice>=0?0:Mathf.Clamp01((p-(int)p)*DaysPer-(DaysPer-1)); var w=new float[4]; w[a]=1-f; w[(a+1)%4]+=f; Shader.SetGlobalVector("_CitySeason",new Vector4(w[0],w[1],w[2],w[3])); }
+}
 public class DayNight : MonoBehaviour {
     public static DayNight I; public float hour=9.5f, minutesPerDay=24; public bool running=true; public Light sun; public Transform player; Light[] lamps=new Light[10], rooms=new Light[6];
     static readonly int Top=Shader.PropertyToID("_CitySkyTop"),Hor=Shader.PropertyToID("_CitySkyHor"),Gnd=Shader.PropertyToID("_CityGround"),Ind=Shader.PropertyToID("_CityIndoorAmb"),Nig=Shader.PropertyToID("_CityNight"),SD=Shader.PropertyToID("_CitySunDir"),SC=Shader.PropertyToID("_CitySunCol");
@@ -10,7 +21,7 @@ public class DayNight : MonoBehaviour {
         for(int i=0;i<lamps.Length;i++) lamps[i]=L("lamp"+i,13,Color.white); for(int i=0;i<rooms.Length;i++) rooms[i]=L("room"+i,8.5f,Color.white);
         RenderSettings.skybox=Catalog.I.M("sky"); RenderSettings.ambientMode=AmbientMode.Trilight; RenderSettings.fog=true; RenderSettings.fogMode=FogMode.ExponentialSquared; RenderSettings.fogDensity=.0034f; Apply(); }
     Light L(string n,float range,Color c){ var l=new GameObject(n).AddComponent<Light>(); l.transform.SetParent(transform); l.type=LightType.Point; l.range=range; l.color=c; l.shadows=LightShadows.None; l.enabled=false; return l; }
-    float next; void Update(){ if(running) hour=Mathf.Repeat(hour+Time.deltaTime*24/(minutesPerDay*60),24); Apply(); if(Time.time>next){ next=Time.time+.25f; Pool(); } }
+    float next,lastHour=-1; void Update(){ if(running) hour=Mathf.Repeat(hour+Time.deltaTime*24/(minutesPerDay*60),24); if(lastHour>=0) Season.Pass(Mathf.Repeat(hour-lastHour,24)); lastHour=hour; Shader.SetGlobalFloat("_CityHour",hour); Season.Apply(); Apply(); if(Time.time>next){ next=Time.time+.25f; Pool(); } }
     public void Apply(){ float t=hour/24; Color a=top.Evaluate(t),h=hor.Evaluate(t),s=sunc.Evaluate(t); float el=Mathf.Sin((t-.25f)*Mathf.PI*2); Night=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.16f,-.08f,el)); float oc=Weather.Overcast, dark=1-.38f*Weather.Rain, fg=Weather.I?Weather.I.fog:0, fl=Weather.I?Weather.I.flash*(Mathf.Repeat(Time.time*9,1)<.6f?1:.35f):0; { float ga=a.grayscale,gh=h.grayscale; var ta=new Color(ga*.95f+gh*.3f,ga*.98f+gh*.31f,ga*1.02f+gh*.33f)*dark; var th=new Color(gh*.88f,gh*.91f,gh*.95f)*dark; a=Color.Lerp(a,ta,oc); h=Color.Lerp(h,th,oc); a=Color.Lerp(a,h,fg*.85f); } Night=Mathf.Max(Night,Weather.Gloom); Shader.SetGlobalFloat("_CityFlash",fl); bool day=el>-.06f;
         float elev=day?Mathf.Max(6,el*58):35; float az=day?(t-.25f)*250-110:70; sun.transform.rotation=Quaternion.Euler(elev,az,0); sun.color=s; sun.intensity=day?Mathf.Lerp(.0f,1.75f,Mathf.InverseLerp(-.06f,.25f,el)):.16f; sun.shadowStrength=(day?.92f:.6f)*(1-.8f*oc); sun.intensity*=1-.78f*oc; RenderSettings.fogDensity=Mathf.Lerp(.0034f,.00105f,Country.Away)*(1-.38f*Plane.High)+fg*.024f+Weather.Rain*.0045f+(Weather.I?Weather.I.snowfall*.008f:0);
         Shader.SetGlobalColor(Top,a.linear); Shader.SetGlobalColor(Hor,h.linear); Shader.SetGlobalColor(Gnd,Color.Lerp(City.Hex("6E6A63"),City.Hex("0A0B12"),Night).linear); Shader.SetGlobalFloat(Nig,Night); Shader.SetGlobalColor(Ind,(Color.Lerp(new Color(.66f,.62f,.56f),new Color(.40f,.35f,.30f),Night)).linear*1.35f); Shader.SetGlobalVector(SD,-sun.transform.forward); Shader.SetGlobalColor(SC,(day?(s*Mathf.InverseLerp(-.06f,.1f,el)).linear:new Color(.35f,.4f,.5f)*.4f)*(1-oc));

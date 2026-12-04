@@ -37,6 +37,7 @@ Material:
     - _AlphaTest: 1
     - _Cull: 0
     - _Cutoff: 0.35
+    - _Decid: 1
     - _Emission: 0
     - _Indoor: 0
     - _NightEmission: 0

@@ -16,7 +16,9 @@ public class Weather : MonoBehaviour {
         mesh=new Mesh{ vertices=v,uv=u,triangles=t,bounds=new Bounds(Vector3.zero,Vector3.one*2000) }; mat=new Material(Resources.Load<Shader>("CityPrecip"));
         AudioSource S(string n,AudioClip c){ var g=new GameObject(n); g.transform.SetParent(transform); var a=g.AddComponent<AudioSource>(); a.clip=c; a.loop=c!=null; a.volume=0; a.spatialBlend=0; if(c) a.Play(); return a; }
         rainA=S("rain",Synth.Rain()); lpf=rainA.gameObject.AddComponent<AudioLowPassFilter>(); lpf.cutoffFrequency=22000; windA=S("wind",Synth.Wind()); boom=S("thunder",null); boom.clip=Synth.Thunder(); }
-    Kind Roll(){ int q=rng.Next(100); return q<40?Kind.Clear:q<60?Kind.Cloudy:q<76?Kind.Rain:q<83?Kind.Storm:q<91?Kind.Fog:Kind.Snow; }
+    // Odds per season, out of 100, for clear, cloudy, rain, storm, fog and snow.
+    static readonly int[][] Odds={ new[]{38,22,22,6,8,4}, new[]{55,20,12,9,4,0}, new[]{30,24,22,8,14,2}, new[]{26,24,8,3,11,28} };
+    Kind Roll(){ var o=Odds[Season.Current]; int q=rng.Next(100); for(int i=0;i<o.Length;i++){ q-=o[i]; if(q<0) return (Kind)i; } return Kind.Clear; }
     float Hold()=>2.5f+(float)rng.NextDouble()*4.5f; // game hours
     public void Choose(int c){ choice=c; PlayerPrefs.SetInt("weather",c); if(c>=0) kind=(Kind)c; else { kind=Roll(); next=Hold(); } if(GameUI.I) GameUI.I.Toast(c<0?"Weather: changing on its own":"Weather: "+Names[c]); }
     public void Cycle(){ Choose(((int)kind+1)%6); }
