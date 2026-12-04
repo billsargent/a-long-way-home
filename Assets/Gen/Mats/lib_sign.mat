@@ -38,6 +38,7 @@ Material:
     - _Cutoff: 0.4
     - _Decid: 1
     - _Emission: 0.25
+    - _Grime: 1
     - _Indoor: 0
     - _NightEmission: 1.25
     - _Paint: 0
