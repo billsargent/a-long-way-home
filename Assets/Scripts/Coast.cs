@@ -1,7 +1,7 @@
 using System.Collections.Generic; using UnityEngine;
 /// The second city's shore: sea, beach, pier with a big wheel, and a lighthouse.
 public partial class Country {
-    public const float Sea=-1.2f, XMax=4000; static float Shore(float z)=>City.BX+City.Edge+42+16*(Mathf.PerlinNoise(z/140+7,3.3f)-.5f)*2;
+    public const float Sea=-1.2f, XMax=4000; public static float Shore(float z)=>City.BX+City.Edge+42+16*(Mathf.PerlinNoise(z/140+7,3.3f)-.5f)*2;
     /// Outside the part of the world you can reach.
     public static bool Beyond(Vector3 p,float pad)=>!(Drivable.Current&&Drivable.Current.plane)&&BeyondOnFoot(p,pad); static bool BeyondOnFoot(Vector3 p,float pad)=>p.x<-Size+pad||p.x>City.BX+City.Edge+330||Mathf.Abs(p.z)>(p.x>1900?1130:Size-pad);
     public static Vector3 Within(Vector3 p,float pad){ p.x=Mathf.Clamp(p.x,-Size+pad,City.BX+City.Edge+329); float l=p.x>1900?1129:Size-pad; p.z=Mathf.Clamp(p.z,-l,l); return p; }
