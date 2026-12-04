@@ -73,11 +73,22 @@ Shader "City/Lit"
                 n=normalize(tn.x*i.t.xyz+tn.y*bt+tn.z*n);
                 #endif
                 half3 v=GetWorldSpaceNormalizeViewDir(i.wp);
+                half foam=0;
                 if(_Wind<0&&gn.y>.7){ // open water: two layers of rolling ripples, calmer far away
                     float wd=distance(i.wp,_WorldSpaceCameraPos); float2 q=i.wp.xz; float t=_Time.y*.8; float amp=(.10+.05*_CityWind)/(1+wd*.012);
                     float2 w=float2(0,0); float2 d1=float2(.8,.6),d2=float2(-.5,.87),d3=float2(.2,-.98); float nz=ValueNoise(q*.09+t*.12)*6;
                     w+=d1*cos(dot(q,d1)*.55+t*1.5+nz); w+=d2*cos(dot(q,d2)*1.15+t*2.1+nz*1.7)*.8; w+=d3*cos(dot(q,d3)*2.6+t*3.1+nz*2.3)*.6/(1+wd*.02); float2 e=q*1.9+t*float2(.5,.35); w+=(float2(ValueNoise(e+float2(.15,0))-ValueNoise(e-float2(.15,0)),ValueNoise(e+float2(0,.15))-ValueNoise(e-float2(0,.15))))*3/(1+wd*.03);
-                    n=normalize(half3(w.x*amp,1,w.y*amp)); alb*=lerp(.75,1.25,saturate(.5+.35*(w.x+w.y))*saturate(1.2-wd*.01)+.5*saturate(wd*.01-.2)); } half ug=(saturate(-i.wp.y*.8-.05)*step(max(min(abs(i.wp.x),abs(i.wp.x-2808)),abs(i.wp.z)),324)); half indoor=max(_Indoor,ug);
+                    n=normalize(half3(w.x*amp,1,w.y*amp)); alb*=lerp(.75,1.25,saturate(.5+.35*(w.x+w.y))*saturate(1.2-wd*.01)+.5*saturate(wd*.01-.2));
+                    float2 su=(i.wp.xz+_CityShoreST.zw)*_CityShoreST.xy; float dep=10;
+                    if(all(su>0)&&all(su<1)) dep=i.wp.y-SAMPLE_TEXTURE2D_LOD(_CityShore,sampler_CityShore,su,0).r;
+                    if(dep<2.2){ // shallows turn clear turquoise, then foam rolls in to the shoreline
+                        alb=lerp(half3(.30,.58,.56)*lerp(.85,1.1,ValueNoise(q*.4+t*.2)),alb,smoothstep(.3,2.2,dep));
+                        float bn=ValueNoise(q*.12+float2(t*.05,0)); float band=frac(dep*.9-t*.22+bn*.7);
+                        half lines=smoothstep(.78,.95,band)*saturate(1-dep/1.1); half edge=smoothstep(.55,0,dep);
+                        half br=ValueNoise(q*1.6+float2(t*.4,t*.25))*.6+ValueNoise(q*5.3-t*.3)*.4;
+                        foam=saturate(edge*(.55+.6*br)+lines*smoothstep(.35,.7,br))*saturate(1.3-wd*.006);
+                        alb=lerp(alb,half3(.92,.95,.96),foam); n=normalize(lerp(n,gn,foam));
+                    } } half ug=(saturate(-i.wp.y*.8-.05)*step(max(min(abs(i.wp.x),abs(i.wp.x-2808)),abs(i.wp.z)),324)); half indoor=max(_Indoor,ug);
                 half smo=_Smoothness; half lum=dot(b.rgb,half3(.3,.6,.1)); half spec=_Spec*(0.4+lum); half wet=0,pud=0;
                 bool hard=_Spec>.03;
                 if(_CityWet>.01&&indoor<.5){
@@ -120,7 +131,7 @@ Shader "City/Lit"
                 if(_Refl>0){
                     half fr=0.06+0.94*pow(max(1-saturate(dot(n,v)),1e-4),5);
                     half3 rd=reflect(-v,n);
-                    col=lerp(col,lerp(CitySky(rd),lerp(_CityIndoorAmb.rgb,half3(.3,.3,.3),ug),indoor),_Refl*fr);
+                    col=lerp(col,lerp(CitySky(rd),lerp(_CityIndoorAmb.rgb,half3(.3,.3,.3),ug),indoor),_Refl*fr*(1-foam));
                 }
                 if(wet>.01&&hard&&gn.y>.6&&_Refl<.01){ half fw=.04+.96*pow(max(1-saturate(dot(n,v)),1e-4),4); float3 rr=reflect(-v,n); col=lerp(col,StreetMirror(i.wp,rr),min(.62,saturate(fw*lerp(.42,1.0,pud)*wet))); }
                 col+=alb*(_Emission+_NightEmission*_CityNight);

@@ -12,6 +12,7 @@ half3 CitySky(half3 r){
 float Hash21(float2 p){ p=frac(p*float2(123.34,456.21)); p+=dot(p,p+45.32); return frac(p.x*p.y); }
 // Weather globals, driven by Weather.cs
 float _CityWet,_CityRain,_CitySnow;
+TEXTURE2D(_CityShore); SAMPLER(sampler_CityShore); float4 _CityShoreST;
 float ValueNoise(float2 p){ float2 i=floor(p),f=frac(p); f=f*f*(3-2*f); return lerp(lerp(Hash21(i),Hash21(i+float2(1,0)),f.x),lerp(Hash21(i+float2(0,1)),Hash21(i+1),f.x),f.y); }
 // City grid: 8x8 blocks on a 78 m pitch, buildings reach 28 m from each block centre (City.cs). One bit per built-up block.
 float _CityBlocks[16]; // the second city is 36 blocks east of the first
