@@ -85,7 +85,7 @@ Two lines under Alderton, fourteen stations, marked by SUBWAY signs and on the m
 Leaves the east side of Alderton, crosses over Orchard Lane and runs through the mountains to Saltmere: four lanes, about a mile and a half. Vehicles go faster on it. Summit Pass Services has fuel, food and the only gap to turn round.
 
 ## Saltmere and its trams
-The second city is on the sea, with its own streets, shops and houses, a beach, a pier with a big wheel ($5) and the lighthouse at Gull Point. Jobs use whichever city you are in.
+The second city is on the sea, with its own streets, shops and houses, a beach, a pier with a big wheel (buy a ticket at the booth, $5, and ride once round) and the lighthouse at Gull Point. Jobs use whichever city you are in.
 
 A tram loop of eight stops circles the centre. **E** at a stop boards a waiting tram ($2), **E** gets off. **F** takes the controls: **W** go, **S** brake, **Space** brake hard, **H** bell, **C** view, **F** leave the cab once stopped. Trams stop for people and cars, and drive themselves when nobody takes them. Tram driver on the phone pays per passenger, more for stopping square and on time.
 
